@@ -1,0 +1,55 @@
+/* 华太云 · 购物车页样式 */
+html, body { background: #f5f8ff !important; }
+.htc-page { max-width: 1180px; margin: 0 auto; padding: 76px 20px 40px; }
+.htc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 8px 0 20px; }
+.htc-head h1 { margin: 0; font-size: 24px; color: #10233f; }
+.htc-head p { margin: 6px 0 0; color: #6b7a90; font-size: 13px; }
+.htc-head > a { color: #0057fe; font-size: 13px; text-decoration: none; }
+.htc-skeleton i { display: block; height: 84px; margin-bottom: 12px; border-radius: 12px; background: linear-gradient(90deg,#eef3fb,#f7faff,#eef3fb); background-size: 200% 100%; animation: htc-shine 1.2s infinite linear; }
+@keyframes htc-shine { to { background-position: -200% 0; } }
+.htc-bar { display: flex; align-items: center; gap: 18px; padding: 12px 18px; background: #fff; border: 1px solid #e8eef7; border-radius: 12px; margin-bottom: 12px; color: #5a6b85; font-size: 13px; }
+.htc-bar label { display: inline-flex; align-items: center; gap: 8px; color: #10233f; cursor: pointer; }
+.htc-bar input[type=checkbox] { width: 16px; height: 16px; accent-color: #0057fe; }
+.htc-bar .htc-actions { margin-left: auto; display: flex; gap: 10px; }
+.htc-bar .htc-actions button { height: 30px; padding: 0 14px; border: 1px solid #dbe4f0; border-radius: 8px; background: #fff; color: #5a6b85; font-size: 12px; cursor: pointer; }
+.htc-bar .htc-actions button:hover { border-color: #b9cdf1; color: #0057fe; }
+.htc-list { display: flex; flex-direction: column; gap: 12px; }
+.htc-item { display: grid; grid-template-columns: 32px minmax(280px,1fr) 150px 150px 130px 60px; align-items: center; gap: 14px; padding: 18px 20px; background: #fff; border: 1px solid #e8eef7; border-radius: 14px; box-shadow: 0 6px 18px rgba(20,70,140,.04); }
+.htc-item:hover { box-shadow: 0 12px 28px rgba(20,70,140,.08); }
+.htc-check input { width: 16px; height: 16px; accent-color: #0057fe; }
+.htc-name h3 { margin: 0 0 6px; font-size: 15px; color: #10233f; }
+.htc-desc { margin: 0 0 8px; color: #6b7a90; font-size: 12px; line-height: 1.7; }
+.htc-config { display: flex; flex-wrap: wrap; gap: 6px; }
+.htc-config span { font-size: 11px; color: #5a6b85; background: #f2f7ff; border: 1px solid #e2ecff; border-radius: 6px; padding: 2px 8px; }
+.htc-config b { font-weight: 500; color: #8a97ab; }
+.htc-edit { display: inline-block; margin-top: 8px; color: #0057fe; font-size: 12px; text-decoration: none; }
+.htc-unit { display: flex; flex-direction: column; gap: 2px; }
+.htc-price { color: #f5405e; font-weight: 700; font-size: 16px; }
+.htc-cycle { color: #8a97ab; font-size: 12px; }
+.htc-stock { color: #8a97ab; font-size: 11px; }
+.htc-qty { display: inline-flex; align-items: center; border: 1px solid #dbe4f0; border-radius: 8px; overflow: hidden; }
+.htc-qty button { width: 30px; height: 32px; border: 0; background: #f7faff; color: #5a6b85; font-size: 15px; cursor: pointer; }
+.htc-qty button:hover { color: #0057fe; }
+.htc-qty input { width: 46px; height: 32px; border: 0; border-left: 1px solid #eef2f9; border-right: 1px solid #eef2f9; text-align: center; font-size: 13px; color: #10233f; }
+.htc-subtotal { color: #10233f; font-weight: 600; font-size: 14px; display: flex; flex-direction: column; gap: 2px; }
+.htc-subtotal small { color: #8a97ab; font-weight: 400; font-size: 11px; }
+.htc-del { border: 0; background: transparent; color: #8a97ab; font-size: 12px; cursor: pointer; }
+.htc-del:hover { color: #f5405e; }
+.htc-foot { position: sticky; bottom: 16px; z-index: 5; display: flex; align-items: center; gap: 20px; margin-top: 16px; padding: 16px 22px; background: #fff; border: 1px solid #e8eef7; border-radius: 14px; box-shadow: 0 14px 34px rgba(20,70,140,.12); color: #5a6b85; font-size: 13px; }
+.htc-foot > span:first-child { color: #10233f; }
+.htc-total-wrap { margin-left: auto; display: flex; align-items: baseline; gap: 10px; }
+.htc-total { color: #f5405e; font-weight: 700; font-size: 24px; }
+.htc-total small { font-size: 14px; margin-right: 2px; }
+.htc-settle { height: 44px; padding: 0 30px; border: 0; border-radius: 10px; background: linear-gradient(135deg,#ff8a1f,#ff6a00); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+.htc-settle:disabled { opacity: .5; cursor: not-allowed; }
+.htc-state { padding: 70px 24px; text-align: center; background: #fff; border: 1px solid #e8eef7; border-radius: 14px; }
+.htc-state strong { display: block; font-size: 17px; color: #10233f; margin-bottom: 8px; }
+.htc-state div { color: #6b7a90; font-size: 13px; margin-bottom: 18px; }
+.htc-btn { display: inline-block; padding: 10px 24px; margin: 0 6px; border-radius: 8px; background: #0057fe; color: #fff; text-decoration: none; font-size: 13px; }
+.htc-btn--ghost { background: #eef4ff; color: #0057fe; }
+@media (max-width: 1100px) {
+  .htc-item { grid-template-columns: 28px 1fr 140px; grid-template-areas: "chk name unit" "chk name qty" "chk name sub"; }
+  .htc-check { grid-area: chk; } .htc-name { grid-area: name; } .htc-unit { grid-area: unit; }
+  .htc-item > div:nth-child(4) { grid-area: qty; } .htc-subtotal { grid-area: sub; }
+  .htc-del { display: none; }
+}

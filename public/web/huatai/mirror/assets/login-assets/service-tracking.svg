@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --icon-background: #152B46;
+        --icon-stroke: #78B7FF;
+        --icon-fill: #213F62;
+      }
+    }
+  </style>
+  <g stroke="var(--icon-stroke, #006EFF)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="14" y="14" width="32" height="38" rx="5"/>
+    <rect x="23" y="11" width="14" height="7" rx="3" fill="var(--icon-fill, #DCEAFF)"/>
+    <path d="M22 29v12M29 28h9M29 39h4"/>
+    <circle cx="22" cy="28" r="2" fill="var(--icon-fill, #DCEAFF)"/>
+    <circle cx="22" cy="39" r="2" fill="var(--icon-fill, #DCEAFF)"/>
+    <circle cx="44" cy="44" r="10" fill="var(--icon-fill, #DCEAFF)"/>
+    <path d="m39.5 44 3 3 6-6"/>
+  </g>
+</svg>

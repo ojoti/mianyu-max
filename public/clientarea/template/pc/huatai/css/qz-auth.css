@@ -1,0 +1,340 @@
+/* 华太云 · 登录 / 注册页（统一视觉规范） */
+.template { display: block; }
+
+.qz-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1d2129;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background:
+    radial-gradient(circle at 12% 16%, rgba(0, 87, 254, .16), rgba(0, 0, 0, 0) 26%),
+    radial-gradient(circle at 86% 78%, rgba(57, 178, 255, .12), rgba(0, 0, 0, 0) 28%),
+    linear-gradient(180deg, #f7fbff 0%, #edf3fb 100%);
+  position: relative;
+}
+.qz-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(29, 33, 41, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 33, 41, .035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 30%, #000 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at 50% 30%, #000 30%, transparent 78%);
+}
+
+/* ---------- 顶栏 ---------- */
+.qz-header {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 72px;
+  flex: none;
+  box-sizing: border-box;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.qz-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.qz-brand img { height: 30px; width: auto; display: block; }
+.qz-brand-text { font-size: 20px; font-weight: 600; color: #165dff; letter-spacing: .5px; }
+.qz-header-right { display: flex; align-items: center; gap: 18px; }
+.qz-lang { display: flex; gap: 12px; font-size: 13px; color: #86909c; }
+.qz-lang span { cursor: pointer; }
+.qz-lang span.active { color: #165dff; font-weight: 500; }
+.qz-ghost-btn {
+  height: 32px;
+  line-height: 30px;
+  padding: 0 14px;
+  font-size: 13px;
+  color: #165dff;
+  background: #fff;
+  border: 1px solid rgba(22, 93, 255, .35);
+  border-radius: 4px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* ---------- 主体 ---------- */
+.qz-main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  max-width: 1264px;
+  margin: 0 auto;
+  padding: 10px 48px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  box-sizing: border-box;
+}
+
+/* ---------- 左侧介绍 ---------- */
+.qz-intro { width: 620px; max-width: 54%; }
+.qz-eyebrow { font-size: 14px; font-weight: 500; color: #165dff; margin-bottom: 14px; }
+.qz-intro h1 {
+  margin: 0 0 22px;
+  font-size: 42px;
+  line-height: 1.22;
+  font-weight: 700;
+  color: #101828;
+  letter-spacing: .2px;
+}
+.qz-desc {
+  margin: 0 0 38px;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #4e5969;
+}
+.qz-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.qz-feature {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px 18px;
+  box-shadow: 0 8px 28px rgba(31, 50, 84, .07);
+}
+.qz-feature .iconfont { font-size: 26px; color: #165dff; display: block; margin-bottom: 16px; }
+.qz-feature h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: #1d2129; }
+.qz-feature p { margin: 0; font-size: 13px; line-height: 1.7; color: #86909c; }
+
+/* ---------- 右侧登录卡片 ---------- */
+.qz-panel {
+  width: 420px;
+  flex: none;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, .94);
+  border: 1px solid #e3ecf8;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(31, 50, 84, .14);
+  padding: 34px;
+}
+.qz-panel-head h2 { margin: 0 0 6px; font-size: 24px; font-weight: 500; color: #1d2129; }
+.qz-panel-head p { margin: 0 0 20px; font-size: 14px; color: #86909c; }
+
+.qz-tabs { display: flex; gap: 28px; border-bottom: 1px solid #f2f3f5; margin-bottom: 16px; }
+.qz-tab {
+  position: relative;
+  padding: 0 0 11px;
+  font-size: 14px;
+  color: #4e5969;
+  cursor: pointer;
+  user-select: none;
+}
+.qz-tab.active { color: #165dff; font-weight: 500; }
+.qz-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: #165dff;
+  border-radius: 2px;
+}
+
+.qz-seg { display: flex; gap: 4px; padding: 3px; background: #f2f3f5; border-radius: 4px; margin-bottom: 16px; }
+.qz-seg-item {
+  flex: 1;
+  text-align: center;
+  line-height: 30px;
+  font-size: 14px;
+  color: #4e5969;
+  border-radius: 3px;
+  cursor: pointer;
+  user-select: none;
+}
+.qz-seg-item.active { background: #fff; color: #165dff; font-weight: 500; box-shadow: 0 1px 3px rgba(29, 33, 41, .08); }
+
+/* ---------- 表单控件 ---------- */
+.qz-field { margin-bottom: 14px; }
+.qz-page .el-input__inner {
+  height: 40px;
+  line-height: 40px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: #1d2129;
+  background: #f2f3f5;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  box-shadow: none;
+}
+.qz-page .el-input__inner::placeholder { color: #a9aeb8; }
+.qz-page .el-input__inner:focus,
+.qz-page .el-input.is-active .el-input__inner {
+  background: #fff;
+  border-color: #165dff;
+}
+.qz-page .el-input__prefix,
+.qz-page .el-input__suffix { line-height: 40px; }
+.qz-page .el-input-group__prepend {
+  background: #f2f3f5;
+  border: 1px solid transparent;
+  border-right: 1px solid #e5e6eb;
+  border-radius: 4px 0 0 4px;
+  padding: 0 8px;
+  color: #4e5969;
+}
+.qz-page .el-input-group__prepend .el-select { width: 78px; }
+.qz-page .el-input-group__prepend .el-select .el-input__inner {
+  background: transparent;
+  padding: 0 18px 0 0;
+  border: none;
+  color: #4e5969;
+}
+.qz-page .el-input-group > .el-input__inner { border-radius: 0 4px 4px 0; }
+
+.qz-code-row { display: flex; gap: 8px; }
+.qz-code-row .el-input { flex: 1; }
+.qz-page .qz-code-row .el-button,
+.qz-page .qz-code-row .el-button--primary,
+.qz-page .code-btn,
+.qz-page .code-btn.el-button--primary {
+  height: 40px !important;
+  width: 112px !important;
+  flex: none;
+  padding: 0 !important;
+  font-size: 14px !important;
+  color: #165dff !important;
+  background: #fff !important;
+  border: 1px solid #e5e6eb !important;
+  border-radius: 4px !important;
+}
+.qz-page .qz-code-row .el-button span,
+.qz-page .code-btn span { color: #165dff !important; }
+.qz-page .qz-code-row .el-button:hover,
+.qz-page .code-btn:hover { color: #165dff !important; border-color: #165dff !important; background: #f7faff !important; }
+.qz-page .qz-code-row .el-button.is-disabled { color: #a9aeb8 !important; border-color: #e5e6eb !important; background: #fff !important; }
+.qz-page .qz-code-row .el-button.is-disabled span { color: #a9aeb8 !important; }
+
+.qz-agree {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 18px;
+  font-size: 13px;
+  color: #4e5969;
+  line-height: 20px;
+}
+.qz-agree .el-checkbox { margin-right: 0; flex: none; }
+.qz-agree .el-checkbox__label { display: none; }
+.qz-agree a { color: #165dff; text-decoration: none; }
+.qz-agree a:hover { text-decoration: underline; }
+.qz-forget { margin-left: auto; color: #165dff; font-size: 13px; cursor: pointer; white-space: nowrap; }
+
+.qz-error { margin: 0 0 12px; }
+.qz-error .el-alert { border-radius: 4px; }
+
+.qz-submit.el-button--primary,
+.qz-page .qz-submit {
+  width: 100%;
+  height: 40px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  background: #165dff;
+  border: 1px solid #165dff;
+  border-radius: 4px;
+}
+.qz-submit.el-button--primary:hover { background: #4080ff; border-color: #4080ff; }
+
+.qz-switch { margin-top: 14px; text-align: center; font-size: 13px; color: #86909c; }
+.qz-switch a { color: #165dff; cursor: pointer; }
+.qz-switch a:hover { text-decoration: underline; }
+
+.qz-oauth { margin-top: 18px; text-align: center; }
+.qz-oauth .el-divider { margin: 12px 0 16px; }
+.qz-oauth .login-type { display: flex; justify-content: center; gap: 18px; }
+.qz-oauth .oauth-item { cursor: pointer; }
+.qz-oauth .oauth-img { width: 32px; height: 32px; border-radius: 50%; }
+
+.qz-qr-entry {
+  position: absolute;
+  right: 26px;
+  bottom: 22px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #165dff;
+  border-radius: 6px;
+}
+.qz-qr-entry:hover { background: #eef4ff; }
+.qz-qr-box { text-align: center; padding: 8px 0 4px; }
+.qz-qr-box .qr-box-img { width: 180px; height: 180px; margin: 0 auto 10px; position: relative; }
+.qz-qr-box .qr-box-img img { width: 100%; height: 100%; }
+.qz-qr-box .qr-expire-time {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, .92); color: #165dff; font-size: 13px; cursor: pointer;
+}
+.qz-qr-box .qr-box-tips { font-size: 13px; color: #86909c; }
+
+/* ---------- 页脚 ---------- */
+.qz-footer {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  text-align: center;
+  font-size: 13px;
+  color: #86909c;
+  padding: 12px 0 28px;
+}
+
+/* ---------- 注册页（居中单卡） ---------- */
+.qz-regist { background: #f2f3f5; }
+.qz-regist::before { display: none; }
+.qz-regist .qz-main { justify-content: center; align-items: flex-start; padding-top: 50px; }
+.qz-card {
+  width: 440px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #e5e6eb;
+  box-shadow: 0 1px 4px rgba(38, 47, 62, .2);
+  padding: 28px;
+}
+.qz-card h2 { margin: 0 0 6px; font-size: 24px; font-weight: 500; color: #1d2129; }
+.qz-card .qz-sub { margin: 0 0 18px; font-size: 14px; color: #86909c; }
+.qz-card .qz-tabs { margin-bottom: 18px; }
+.qz-label { display: block; margin: 0 0 8px; font-size: 14px; color: #4e5969; }
+.qz-label .qz-req { color: #f53f3f; margin-right: 4px; }
+.qz-card .qz-field { margin-bottom: 18px; }
+.qz-card .qz-agree { margin: 2px 0 18px; }
+
+/* 密码强度浮层 */
+.qz-page .password-rule-popover {
+  position: absolute;
+  z-index: 20;
+  margin-top: 6px;
+  background: #fff;
+  border: 1px solid #e5e6eb;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(29, 33, 41, .12);
+  padding: 10px 14px;
+  font-size: 12px;
+}
+.qz-page .password-rule-title { font-weight: 600; margin-bottom: 6px; color: #1d2129; }
+.qz-page .password-rule-item { color: #86909c; line-height: 20px; }
+.qz-page .password-rule-item.is-pass { color: #00b42a; }
+.qz-page .password-form-item { position: relative; }
+
+@media (max-width: 1080px) {
+  .qz-main { flex-direction: column; justify-content: flex-start; gap: 28px; padding: 10px 24px 32px; }
+  .qz-intro { width: 100%; max-width: 100%; }
+  .qz-intro h1 { font-size: 30px; }
+  .qz-panel { width: 100%; max-width: 460px; }
+  .qz-features { grid-template-columns: 1fr; }
+  .qz-header { padding: 0 24px; }
+}

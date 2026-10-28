@@ -1,0 +1,287 @@
+﻿/*!
+ * huatai 主题 - 控制器适配补充样式（v1.4.0）
+ * 只放「接口数据渲染」需要的最小样式，主题原有视觉样式一律不改。
+ * 依赖 CSS 变量由 index.css / entry.css 提供，缺失时回退到字号/颜色字面值。
+ */
+
+/* 接口空态 / 加载态（商品、新闻、公告、下载等 JS 渲染区块共用） */
+.ht-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 160px;
+  padding: 32px 20px;
+  color: #6b7a90;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: center;
+  border: 1px dashed rgba(15, 78, 176, .18);
+  border-radius: 12px;
+  background: rgba(15, 78, 176, .02);
+}
+
+.ht-empty a {
+  color: #0057fe;
+  font-weight: 600;
+}
+
+.ht-empty strong {
+  display: block;
+  color: #1f2a3d;
+  font-size: 15px;
+}
+
+/* 接口失败时的重试按钮，尽量与主题按钮风格一致 */
+.ht-empty button {
+  margin-top: 4px;
+  padding: 8px 20px;
+  color: #0057fe;
+  font-size: 13px;
+  border: 1px solid rgba(0, 87, 254, .35);
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.ht-empty button:hover {
+  color: #fff;
+  border-color: #0057fe;
+  background: #0057fe;
+}
+
+/* 商品接口渲染出的价格（core 卡片用主题自带 .core-product-price 样式，这里只兜底） */
+.ht-product-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  color: #f5405e;
+  font-weight: 700;
+}
+
+.ht-product-price small {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* products.html 的 .core-product-grid 空态（grid 内需要跨列，避免被挤成一格） */
+.core-product-grid .core-product-empty {
+  grid-column: 1 / -1;
+  padding: 28px 30px;
+  color: #98a3b5;
+  font-size: 14px;
+  line-height: 1.9;
+  border: 1px dashed #dfe8f5;
+  background: var(--sr-soft, #f7fafd);
+}
+
+
+
+/* ===== 首页轮播图空态提示 ===== */
+.hero-carousel-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #eef5ff 0%, #f7fbff 60%, #eaf2ff 100%);
+}
+.hero-carousel-empty-card {
+  max-width: 460px;
+  width: 100%;
+  padding: 28px 26px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 12px 36px rgba(20, 70, 140, .12);
+  text-align: center;
+}
+.hero-carousel-empty-card strong { display: block; font-size: 19px; color: #10233f; }
+.hero-carousel-empty-card p { margin: 10px 0 18px; color: #6b7a90; font-size: 13px; line-height: 1.9; }
+.hero-carousel-empty-card a {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 8px;
+  background: #0057fe;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* ===== 首页轮播图空态（后台未配置 banner 时） ===== */
+.hero-empty { min-height: 420px; }
+.hero-empty .hero-carousel-empty {
+  position: relative;
+  inset: auto;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #eef5ff 0%, #f7fbff 60%, #eaf2ff 100%);
+}
+.hero-empty .hero-carousel-empty-card { margin: 40px auto; }
+.hero-empty .hero-copy,
+.hero-empty .hero-tabs,
+.hero-empty .hero-arrow,
+.hero-empty .hero-playback,
+.hero-empty .hero-mobile-index { display: none !important; }
+
+/* ===== 轮播图空态：不要跟随 hero 视差层固定，正常随页面滚动 ===== */
+.hero-empty {
+  position: relative !important;
+  min-height: 0 !important;
+}
+.hero-empty .hero-backdrop {
+  position: relative !important;
+  inset: auto !important;
+  height: auto !important;
+  transform: none !important;
+  background: none !important;
+}
+.hero-empty .hero-carousel-empty {
+  position: static !important;
+  inset: auto !important;
+  padding: 56px 24px 40px;
+  background: linear-gradient(135deg, #eef5ff 0%, #f7fbff 60%, #eaf2ff 100%);
+}
+.hero-empty .hero-carousel-empty-card { margin: 0 auto; }
+
+/* ===== 轮播图空态：折叠 hero 高度，避免大块空白 ===== */
+.hero-empty {
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+}
+.hero-empty .hero-inner,
+.hero-empty .hero-content,
+.hero-empty .hero-tabs-wrap,
+.hero-empty .hero-mobile-index {
+  display: none !important;
+}
+.hero-empty .hero-backdrop {
+  min-height: 0 !important;
+  height: auto !important;
+}
+.hero-empty .hero-carousel-empty {
+  min-height: 0 !important;
+  padding: 84px 24px 30px !important;
+}
+.hero-empty .hero-carousel-empty-card {
+  margin: 0 auto !important;
+  padding: 22px 24px !important;
+}
+
+
+/* ===== 侧边浮窗（后台「侧边浮窗管理」数据渲染） ===== */
+.ht-side-tools {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.ht-side-tool { position: relative; }
+.ht-side-tool-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(20, 70, 140, .16);
+  color: #3a4a63;
+  text-decoration: none;
+  transition: transform .18s ease;
+}
+.ht-side-tool-link:hover { transform: translateY(-2px); }
+.ht-side-tool-link img { width: 22px; height: 22px; object-fit: contain; }
+.ht-side-tool-name { font-size: 10px; line-height: 1.2; color: #6b7a90; }
+.ht-side-tool-pop {
+  position: absolute;
+  right: 66px;
+  top: 50%;
+  transform: translateY(-50%) scale(.96);
+  width: 210px;
+  padding: 14px 16px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(20, 70, 140, .18);
+  opacity: 0;
+  visibility: hidden;
+  transition: all .18s ease;
+  text-align: left;
+}
+.ht-side-tool:hover .ht-side-tool-pop { opacity: 1; visibility: visible; transform: translateY(-50%) scale(1); }
+.ht-side-tool-pop h5 { margin: 0 0 8px; font-size: 14px; color: #10233f; }
+.ht-side-tool-pop p { margin: 0 0 8px; font-size: 12px; color: #6b7a90; line-height: 1.7; }
+.ht-side-tool-pop a {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: #0057fe;
+  color: #fff;
+  font-size: 12px;
+  text-decoration: none;
+}
+@media (max-width: 820px) {
+  .ht-side-tools { right: 8px; gap: 8px; }
+  .ht-side-tool-link { width: 46px; height: 46px; }
+  .ht-side-tool-pop { display: none; }
+}
+
+/* ===== 有轮播图时：浅色图片上 hero 文案改为深色，避免白字看不清 ===== */
+.hero-has-banner .hero-copy,
+.hero-has-banner .hero-copy h1,
+.hero-has-banner .hero-copy p { color: #0b2545 !important; }
+.hero-has-banner .hero-copy p { color: #41536e !important; }
+.hero-has-banner .hero-tab-item { color: #41536e !important; }
+.hero-has-banner .hero-tab-item.is-active,
+.hero-has-banner .hero-tab-item:hover { color: #0057fe !important; }
+
+/* 浅色 banner 上 hero 标题不要用白色渐变字（会不可见） */
+.hero-has-banner .hero-copy h1,
+.hero-has-banner .hero-copy .eyebrow,
+.hero-has-banner .hero-copy p {
+  -webkit-text-fill-color: currentColor !important;
+  background-image: none !important;
+}
+
+/* show hero copy when banner present */
+.hero-has-banner .hero-copy .eyebrow,
+.hero-has-banner .hero-copy h1,
+.hero-has-banner .hero-copy .hero-description,
+.hero-has-banner .hero-copy .hero-actions {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+.hero-has-banner .hero-progress { display: none !important; }
+
+/* ===== 轮播图/hero 背景改为随页面滚动（主题原本是 fixed，会一直固定在视口） ===== */
+.hero-backdrop {
+  position: absolute !important;
+  height: 100% !important;
+  transform: none !important;
+}
+.page-transition-view:has(.hero-backdrop) { transform: none !important; }
+
+/* 有轮播图时隐藏底部黑色进度条（视觉上像一条黑线） */
+.hero-has-banner .hero-tab-progress { display: none !important; }
+
+/* ===== 侧边浮窗胶囊样式（替换 4 个独立小圆） ===== */
+.ht-side-tools { right: 14px; gap: 0; padding: 6px; background: #fff; border-radius: 18px; box-shadow: 0 10px 30px rgba(20, 70, 140, .14); border: 1px solid #eef2f9; }
+.ht-side-tool + .ht-side-tool { border-top: 1px solid #f2f6fc; }
+.ht-side-tool-link { width: 52px; height: 50px; border-radius: 13px; background: transparent; box-shadow: none; gap: 3px; color: #5a6b85; }
+.ht-side-tool-link:hover { background: #eef4ff; color: #0057fe; transform: none; }
+.ht-side-tool-link img { width: 20px; height: 20px; opacity: .9; }
+.ht-side-tool-name { font-size: 10px; color: inherit; }

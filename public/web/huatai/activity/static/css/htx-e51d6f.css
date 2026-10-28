@@ -1,0 +1,65 @@
+﻿#slides {
+  position: relative;
+}
+#slides .htx-a344fa09 {
+  display: none;
+}
+#slides .htx-3a61b62b {
+  *zoom: 1;
+  position: relative;
+  top: 0;
+  left: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  height: 100%;
+}
+#slides .htx-3a61b62b:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.htx-c9816edf {
+  margin: 0 auto;
+  position: absolute;
+  z-index: 3;
+  top: 46%;
+  width: 100%;
+}
+.htx-c9816edf a {
+  position: absolute;
+  display: block;
+}
+.htx-c9816edf a.htx-fcb08b16 {
+  left: 0;
+}
+.htx-c9816edf a.htx-d0cab90d {
+  right: 0;
+}
+
+.htx-2686020a {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  text-align: center;
+  width: 100%;
+}
+.htx-2686020a a {
+  border: 2px solid #222;
+  border-radius: 15px;
+  width: 10px;
+  height: 10px;
+  display: -moz-inline-stack;
+  display: inline-block;
+  vertical-align: middle;
+  *vertical-align: auto;
+  zoom: 1;
+  *display: inline;
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGP6zwAAAgcBApocMXEAAAAASUVORK5CYII=");
+  margin: 2px;
+  overflow: hidden;
+  text-indent: -100%;
+}
+.htx-2686020a a.htx-43b5c917 {
+  background: #222;
+}

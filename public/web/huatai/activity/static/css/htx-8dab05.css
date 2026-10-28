@@ -1,0 +1,675 @@
+﻿.htx-e15abae6 {
+    display: flex;
+}
+
+
+#elementDom {
+    font-family: 'Alibaba PuHuiTi 2.0';
+}
+
+.htx-b0274e2c  {
+    background: #E3F1FF;
+}
+
+.htx-b0274e2c.htx-faceb6a4  {
+    background: #F3F9FF;
+}
+
+.htx-6c399b8f  {
+    font-family: AlimamaShuHeiTi-Bold;
+    font-weight: bold;
+    font-size: 52px;
+    line-height: 62px;
+}
+
+
+.htx-db667f44 .htx-8bece6d1 .htx-21b3e767 {
+    color: #281618;
+    font-size: 14px;
+    border-color: #5B6786;
+    background: #fff;
+    flex: 1;
+}
+
+.htx-db667f44 .htx-8bece6d1 .htx-21b3e767.htx-68c4737d {
+    border-color: #006efc;
+    background: #006efc;
+    color: #fff;
+}
+
+.htx-db667f44 .htx-8bece6d1 .htx-21b3e767.htx-68c4737d:active, .htx-db667f44 .htx-8bece6d1   .htx-21b3e767.htx-68c4737d:hover {
+    background: linear-gradient(90deg, #118efc 0%, #006efc 100%);
+    background: linear-gradient(90deg, var(--viceColor) 0%, var(--mainColor) 100%);
+}
+
+.htx-b1c8d365 .htx-b3133269 {
+    border-radius: 8px;
+}
+
+.htx-b1c8d365 .htx-b3133269 .htx-12027265 .htx-45a883d5 .htx-6932b44f {
+    margin-bottom: 0px;
+    font-size: 24px;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.htx-b1c8d365 .htx-b3133269 .htx-12027265 .htx-45a883d5::before {
+    display: none;
+}
+
+.htx-b3133269 .htx-ff817190 {
+    display: flex;
+    align-items: center;
+}
+
+.htx-8bece6d1  .htx-1c28c696  {
+    line-height: 22px;
+    font-size: 16px;
+    color: #5B6786;
+}
+
+.htx-b1c8d365 .htx-b3133269 .htx-a4f6e5d0 .htx-616917bf .htx-473ed484 {
+    text-align: right;
+}
+
+.htx-45a883d5 .htx-2098d589 .htx-91150669 {
+    box-sizing: border-box;
+    height: 21px;
+    line-height: 21px;
+    color: #FF3B20;
+    border: 1px solid #FF3B20;
+    border-left: none;
+    font-size: 12px;
+    padding: 0 8px;
+}
+
+.htx-45a883d5 .htx-2098d589 .htx-a70a41ba {
+    width: 21px;
+    height: 21px;
+    background: url(../image/sponsorshipProgram_icon02.png);
+    display: inline-block;
+}
+
+.htx-b3133269 .htx-616917bf  {
+    color: #FF3B20;
+    font-size: 16px;
+}
+
+.htx-b3133269 .htx-616917bf   .htx-2ef1414f  {
+    font-weight: normal;
+    font-size: 12px;
+    color: #5B6786;
+    text-align: right;
+    font-style: normal;
+    text-transform: none;
+    position: relative;
+    top: -2px;
+}  
+
+.htx-2adf5f94 {
+    align-items: center;
+}
+
+
+.htx-2adf5f94 .htx-233651b8 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #5B6786;
+    line-height: 20px;
+}
+
+.htx-fe6da4c3 {
+    color: #FF3B20;
+    width: 18px;
+    height: 16px;
+    background: url(../image/20231111_icon-li.png);
+    background-size: cover;
+}
+
+
+.htx-b3133269 .htx-616917bf  .htx-87291872 {
+    display: inline-flex;
+    border: 1px solid #FF3B20;
+    color: #FF3B20;
+    padding: 0px 8px;
+    box-sizing: border-box;
+    font-size: 12px;
+}
+
+.htx-b3133269 .htx-616917bf .htx-02729487  {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.htx-b3133269 .htx-616917bf .htx-edba4914.htx-ed3628e2 {
+    color: #281618;
+}
+
+.htx-ec4bfd8a.htx-b5630a23 .htx-b1c8d365.el-col--4n:nth-child(n + 5) .htx-b3133269 , 
+.htx-ec4bfd8a.htx-b5630a23 .htx-b1c8d365.el-col--3n:nth-child(n + 4) .htx-b3133269 {
+    margin-top: 16px;
+}
+
+.htx-b3133269 .htx-eca6b933 .htx-8bece6d1 {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.htx-b3133269 .htx-eca6b933  {
+    margin-bottom: -16px;
+    margin-top: 32px;
+}
+
+.htx-b3133269 .htx-1a631c65  {
+    flex: 1;
+    margin-left: 32px;
+}
+
+.htx-b3133269 .htx-1a631c65 .htx-21b3e767   {
+    margin-right: 8px;
+}
+
+.htx-b3133269 .htx-1a631c65 .htx-21b3e767:last-child {
+    margin-right: 0px;
+}
+
+.htx-ff817190  .htx-8bece6d1  {
+    margin-right: 36px;
+}
+
+.htx-ff817190  .htx-8bece6d1:last-child {
+    margin-right: 0px;
+}
+
+.htx-ff817190  .htx-8bece6d1  .htx-1c28c696  {
+    margin-bottom: 16px;
+}
+
+.htx-ff817190  .htx-8bece6d1 .htx-19770ea8 {
+    font-family: Alibaba PuHuiTi 2.0, Alibaba PuHuiTi 20;
+    font-weight: normal;
+    font-size: 16px;
+    color: #281618;
+    line-height: 22px;
+    text-align: left;
+    font-style: normal;
+    text-transform: none;
+    white-space: nowrap;
+}
+
+.htx-b1c8d365 .htx-b3133269 .htx-a4f6e5d0 .htx-616917bf .htx-473ed484  {
+    line-height: normal;
+}
+
+.htx-1aab1054  {
+    font-family: DingTalk JinBuTi, DingTalk JinBuTi;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 38px;
+    font-style: normal;
+    text-transform: none;
+    background: linear-gradient(0deg, #0E22FF 0%, #006EFF 50%, #0796FD 100%);
+    -webkit-background-clip: text;  
+    color: transparent;   
+}
+
+.htx-f4344d35  .htx-61844463  {
+    margin: 0  -8px;
+    height: 495px;
+    background: url(../image/largeBandwidth_img03.webp) no-repeat center;
+    background-size: cover;
+} 
+
+.htx-f4344d35.htx-cfb1df22  .htx-61844463  {
+    margin: 0  -8px;
+    height: 495px;
+    background: url(../image/largeBandwidth_img06.webp) no-repeat center;
+    background-size: cover;
+} 
+
+.htx-f4344d35 .htx-b1c8d365 {
+    padding: 0 8px;
+}
+
+.htx-f4344d35  .htx-61844463  .htx-ec4bfd8a  {
+    padding: 0 28px;
+    margin-top: 82px;
+}
+
+.htx-f4344d35  .htx-ee6ec723 {
+    color: #281618;
+}
+
+.htx-f4344d35 .htx-9875667b  {
+    font-size: 16px;
+    color: #5B6786;
+    line-height: 22px;
+    max-width: 300px;
+}
+
+.htx-f4344d35 .htx-b1c8d365:nth-child(n+4) {
+    margin-top: 40px;
+}
+
+.htx-d429a2a4 {
+    font-size: 16px;
+    color: #5B6786;
+    line-height: 22px;
+    font-style: normal;
+    text-transform: none;
+    text-align: center;
+    padding-top: 114px;
+}
+
+.htx-aeaaa1a4 .htx-27ac9c59  {
+    flex: 1;
+    margin-right: 16px;
+    height: 174px;
+}
+
+.htx-aeaaa1a4 .htx-27ac9c59:last-child {
+    margin-right: 0px;
+}
+
+.htx-aeaaa1a4 .htx-ec4bfd8a  {
+    padding: 0px 28px;
+    margin-top: 75px;
+}
+
+.swiper-container  {
+    background: url(../image/largeBandwidth_img05.png) no-repeat center;
+    background-size: cover;
+    padding-bottom: 32px;
+}
+
+.htx-4200c1ac .swiper-container .swiper-wrapper .swiper-slide {  
+      
+    width: 33.33%;   
+    display: flex;  
+    align-items: center;  
+    justify-content: center;  
+    padding: 0 12px;
+    padding-top: 64px;
+    padding-bottom: 12px;
+      
+}  
+
+.htx-4200c1ac .swiper-container .swiper-wrapper .swiper-slide.swiper-slide-active  {
+    padding-top: 12px;
+}
+ 
+.swiper-slide-active .htx-c6ad8dee  {
+    background: #fff;
+}
+
+
+.htx-c6ad8dee .htx-38eada47 .htx-c5237045  {
+    position: relative;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 32px;
+}
+
+.htx-c6ad8dee  .swiper-item-title  {
+    text-align: center;
+    position: relative;
+    font-size: 20px;
+    color: #686869;
+    line-height: 24px;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+
+.htx-c6ad8dee .swiper-item-title::after {
+    content: '';
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0 auto;
+    width: calc(100% - 48px);
+    height: 0px;
+    border: 1px solid;
+    border-image: linear-gradient(90deg, rgba(0, 110, 255, 0), rgba(0, 110, 255, 1), rgba(0, 110, 255, 0)) 1 1;
+}
+
+.swiper-slide-active .htx-c6ad8dee .swiper-item-title  {
+    color: #281618;
+}
+
+.swiper-item-advantage-title  {
+    font-size: 16px !important;
+    color: #686869 !important;
+}
+
+.swiper-slide-active .swiper-item-advantage-title  {
+    color: #281618 !important;
+}
+
+.swiper-slide-active .htx-c6ad8dee .swiper-item-title::after {
+    width: calc(100% + 16px);
+}
+
+.htx-c6ad8dee  {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 24px;
+}
+
+.swiper-item-advantage-title  {
+    font-family: Alibaba PuHuiTi 2.0, Alibaba PuHuiTi 20;
+    font-weight: normal;
+    font-size: 16px;
+    color: #686869;
+    line-height: 22px;
+}
+
+.swiper-item-advantage-desc {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #5B6786;
+    line-height: 20px;
+    padding-left: 24px;
+    text-align: left;
+}
+
+.htx-c6ad8dee .htx-21b3e767  {
+    width: 100%;
+    background: #fff;
+    border-color: #006eff;
+    color: #006eff;
+    margin-top: 96px;
+    display: none;
+}
+
+
+.swiper-slide-active  .htx-c6ad8dee .htx-21b3e767  {
+    display: block;
+}
+
+
+.htx-404a5762 .swiper-pagination-bullet.swiper-pagination-bullet-active {
+    background: #006eff;
+}
+
+
+.htx-4b7275d7  {
+    position: relative;
+    background: url(../image/largeBandwidth_img04.png) no-repeat center;
+    background-size: cover;
+    width: 1208px;
+    margin: auto;
+    height: 490px;
+}
+
+.htx-4b7275d7 .htx-2c94884f  {
+    position: absolute;
+}
+
+.htx-4b7275d7 .htx-2c94884f:nth-child(1)  {
+    left: 60px;
+    top: 47px;
+}
+
+
+.htx-4b7275d7 .htx-2c94884f:nth-child(2)  {
+    right: 60px;
+    top: 47px;
+}
+
+.htx-4b7275d7 .htx-2c94884f:nth-child(3)  {
+    left: 60px;
+    bottom: 118px;
+}
+
+.htx-4b7275d7 .htx-2c94884f:nth-child(4)  {
+    right: 60px;
+    bottom: 118px;
+}
+
+.htx-4b7275d7 .htx-2c94884f:nth-child(2n) {
+    text-align: right;
+}
+ 
+
+
+.htx-4b7275d7 .htx-2c94884f  .htx-6932b44f {
+    font-weight: normal;
+    font-size: 18px;
+    color: #281618;
+    line-height: 25px;
+    margin-bottom: 32px;
+}
+
+.htx-4b7275d7 .htx-2c94884f  .htx-11d4d5e5 {
+    font-weight: normal;
+    font-size: 16px;
+    line-height: 22px;
+    color: #5B6786;
+    max-width: 360px;
+}
+
+#elementDom .htx-ea39d8c2.htx-699ff9c1  {
+    color: #5B6786;
+    margin-top: 32px;
+}
+
+.htx-ea39d8c2.htx-699ff9c1 .htx-59bdd4d3 ,.htx-ea39d8c2.htx-699ff9c1  .el-icon {
+    color: #006eff;
+}
+
+.htx-b3133269 .htx-a4f6e5d0 .htx-21b3e767 {
+    font-family: DingTalk JinBuTi;  
+}
+
+.htx-b3133269 .htx-82f0efe7 {
+    width: 137px;
+    height: 37px;
+    background: url(../image/2025wideBandwidth_img02.png) no-repeat center;
+    background-size: cover;
+    position: absolute;
+    right: 2px;
+    top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding-left: 10px;
+    padding-bottom: 5px;
+}
+
+.htx-b3133269 .htx-82f0efe7 .htx-82182267 {
+    font-size: 12px;
+    color: #FFFFFF;
+}
+
+.htx-b1c8d365 .htx-b3133269 .htx-12027265 .htx-2ba322e6 .htx-e15b4ec4 .htx-d5b9fcf9  {
+    margin: 8px 0;
+}
+
+.htx-b1c8d365 .htx-b3133269 .htx-12027265 .htx-2ba322e6 .htx-e15b4ec4 {
+    border-bottom: 1px solid #F2F2F2;
+}
+
+.htx-b1c8d365 .htx-b3133269.htx-b9329953::before  {
+    background: url(../image/limit_num_tag.webp) center no-repeat;
+    background-size: cover;
+}
+
+
+    .htx-7f4ea0ba {
+        visibility: hidden;
+        width: 300px;
+        -webkit-transition: .3s ease;
+        transition: .3s ease;
+        -webkit-transition-delay: 0s;
+        transition-delay: 0s;
+        text-align: center;
+        pointer-events: none;
+        opacity: 0;
+        position: absolute;
+           color: #404a58;
+        left: -150%;
+        top: -50px;
+    }
+
+    .htx-940e5bb6:hover .htx-7f4ea0ba {
+        z-index: 9999;
+        visibility: visible;
+        -webkit-transition-delay: .1s;
+        transition-delay: .1s;
+        opacity: 1;
+        -webkit-transition: .3s ease;
+        transition: .3s ease;
+    }
+
+    .htx-940e5bb6:hover .htx-48d95469{
+        -webkit-transform: translateY(0);
+            transform: translateY(0);
+    }
+
+
+    .htx-8df6ab2a {
+        text-wrap: initial;
+        font-size: 12px;
+        box-sizing: border-box;
+        padding: 8px 10px;
+        border: 1px solid #b3b7bf;
+        border-radius: 2px;
+        background-color: #fff;
+        line-height: 18px;
+        box-shadow: 1px 1px 3px rgba(0,0,0,.15);
+        position: static !important;
+        display: inline-block;
+        overflow-y: auto;
+        max-width: 100%;
+        max-height: 100%;
+        text-align: left;
+        vertical-align: middle;
+        pointer-events: auto;
+        left:50%;
+        top: 50%;
+    }
+
+    .htx-7f4ea0ba .htx-8df6ab2a:after, .htx-7f4ea0ba .htx-8df6ab2a:before {
+        font-size: 0;
+        position: absolute;
+        width: 0;
+        height: 0;
+        content: '';
+        border: 7px dashed transparent;
+    }
+
+    .htx-48d95469 .htx-8df6ab2a:after, .htx-48d95469 .htx-8df6ab2a:before {
+        top: 100%;
+        left: inherit;
+        right: inherit;
+        margin-top: -1px;
+        border-top-style: solid;
+    }
+
+    .htx-48d95469 .htx-8df6ab2a:after {
+        margin-left: -7px;
+        border-top-color: #fff;
+    }
+
+    .htx-48d95469 .htx-8df6ab2a:before {
+        margin-left: -6px;
+        border-top-color: #b3b7bf;
+        margin-top: 0px;
+    }
+
+    .htx-940e5bb6:hover {
+        color: #006eff;
+    }
+
+@media screen and (max-width: 768px) { 
+    .htx-4b7275d7  {
+        width: 100%;
+        height: auto;
+    }
+
+    .htx-4200c1ac .swiper-container .swiper-wrapper .swiper-slide {
+        width: 100%;
+    }
+
+    .htx-6c399b8f {
+        font-size: 32px;
+    }
+
+    .htx-b1c8d365 .htx-b3133269 .htx-a4f6e5d0 {
+        position: relative;
+        top: 0px;
+        right: 0px;
+    }
+
+    .htx-b3133269 .htx-1a631c65 .htx-21b3e767 {
+        min-width: auto;
+        padding: 0px;
+    }
+
+    .htx-b3133269 .htx-eca6b933 {
+        margin-bottom: 0px;
+    }
+
+    .htx-ec4bfd8a.htx-b5630a23 .htx-b1c8d365:nth-child(n + 2) .htx-b3133269 {
+        margin-top: 16px;
+    }
+
+    .htx-b3133269::before  {
+        background-size: cover;
+    }
+
+    .htx-f4344d35 .htx-61844463  {
+        width: 360px;
+        margin: auto;
+        height: 1048px;
+        background: url(../image/m_largeBandwidth_img01@2x.png) no-repeat center;
+        background-size: cover;
+    }
+
+
+    .htx-b0274e2c.htx-f4344d35 .htx-aeaaa1a4 {
+        flex-direction: column;
+    }
+
+    .htx-aeaaa1a4 .htx-27ac9c59  {
+        height: auto;
+        margin-right: 0px;
+    }
+
+    .htx-aeaaa1a4 .htx-27ac9c59:nth-child(1) {
+        padding: 114px 32px 0px;
+    }
+
+    .htx-aeaaa1a4 .htx-27ac9c59:nth-child(2) {
+        padding: 152px 32px 0px;
+    }
+
+    
+    .htx-d429a2a4  {
+        padding: 0px;
+    }
+
+    .htx-f4344d35 .htx-b1c8d365:nth-child(n+4) ,.htx-f4344d35 .htx-b1c8d365 {
+        margin-top: 16px;
+    }
+
+    .htx-b1c8d365 .htx-b3133269 .htx-a4f6e5d0 .htx-616917bf .htx-473ed484 {
+        text-align: left;
+    }
+
+    .htx-b3133269 .htx-616917bf .htx-2ef1414f  {
+        text-align: left;
+    }
+
+    .htx-b0274e2c.htx-80717de2 .htx-a4f6e5d0 {
+        border-top: 1px solid #DDE8F5;
+        padding-top: 16px;
+        margin-top: 24px;
+    }
+}
+
+
+

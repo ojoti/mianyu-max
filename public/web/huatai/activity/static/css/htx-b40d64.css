@@ -1,0 +1,125 @@
+﻿
+
+
+.htx-67807d00 .htx-ba9a6cdc{
+	margin-top: 20px;
+	text-align: center;
+}
+.htx-67807d00 .htx-ba9a6cdc .htx-da447711 div{
+	color: #FFF;
+	display: inline-block;
+	zoom: 1;
+	*display: inline;
+	margin: 5px;
+	padding: 4px 10px;
+	font-size: 12px;
+	-webkit-border-radius: 5px;
+	-moz-border-radius: 5px;
+	border-radius: 5px;
+	background: #CCD1D9;
+}
+.htx-67807d00 .htx-ba9a6cdc.htx-24734fb5 .htx-da447711 div:hover{
+	text-decoration: none;
+	background: #AAB2BD;
+}
+
+
+.htx-67807d00 .htx-ba9a6cdc .htx-50f79caa{
+	display: inline-block;
+	zoom: 1;
+	*display: inline;
+}
+.htx-67807d00 .htx-ba9a6cdc .htx-50f79caa span{
+	display: block;
+	width: 4px;
+	height: 10px;
+	margin: 5px 3px;
+	background: #CCD1D9;
+	
+	border-radius: 5px;
+}
+
+.htx-67807d00 .htx-ba9a6cdc .htx-50f79caa.active span{
+	background: #AAB2BD;
+	height: 18px;
+}
+
+
+.htx-67807d00 .htx-ba9a6cdc .htx-50f79caa span.htx-3829d43f{
+	height: auto;
+	width: auto;
+	color: #FFF;
+	padding: 2px 10px;
+	font-size: 12px;
+	border-radius: 30px;
+}
+.htx-fd037ef6 .htx-76a37258:after {
+    content: ".";
+    display: block;
+    clear: both;
+    visibility: hidden;
+    line-height: 0;
+    height: 0;
+}
+
+
+.htx-fd037ef6 {
+    display: none;
+    position: relative;
+    width: 100%;
+    -ms-touch-action: pan-y;
+}
+
+.htx-fd037ef6 .htx-76a37258 {
+    display: none;
+    position: relative;
+    -webkit-transform: translate3d(0px, 0px, 0px);
+}
+
+.htx-fd037ef6 .htx-0c6520a2 {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.htx-fd037ef6 .htx-0c6520a2.htx-8b645955 {
+    -webkit-transition: height 500ms ease-in-out;
+    -moz-transition: height 500ms ease-in-out;
+    -ms-transition: height 500ms ease-in-out;
+    -o-transition: height 500ms ease-in-out;
+    transition: height 500ms ease-in-out;
+}
+
+.htx-fd037ef6 .htx-e03de55f {
+    float: left;
+}
+
+.htx-ba9a6cdc .htx-50f79caa,
+.htx-ba9a6cdc .htx-da447711 div {
+    cursor: pointer;
+}
+
+.htx-ba9a6cdc {
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+
+.htx-6631ce3e {
+    cursor: url(/assets/css/grabbing.png) 8 8, move;
+}
+
+
+.htx-fd037ef6 .htx-76a37258,
+.htx-fd037ef6 .htx-e03de55f {
+    -webkit-backface-visibility: hidden;
+    -moz-backface-visibility: hidden;
+    -ms-backface-visibility: hidden;
+    -webkit-transform: translate3d(0, 0, 0);
+    -moz-transform: translate3d(0, 0, 0);
+    -ms-transform: translate3d(0, 0, 0);
+}

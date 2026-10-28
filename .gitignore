@@ -1,0 +1,15 @@
+# 运行/构建产物
+/runtime/
+/public/upload/
+/vendor/
+/node_modules/
+*.zip
+*.log
+*.bak
+.DS_Store
+Thumbs.db
+
+# 本地临时文件
+_*.txt
+_probe.txt
+._*

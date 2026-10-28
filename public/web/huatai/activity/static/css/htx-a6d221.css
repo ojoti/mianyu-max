@@ -1,0 +1,219 @@
+﻿.htx-b1c8d365 .htx-b3133269 .htx-12027265 .htx-45a883d5 {
+    text-align: center;
+}
+
+.htx-e15b4ec4 .htx-53252a3b {
+    color: #FF3B20;
+    font-size: 24px;
+    align-items: flex-end;
+    margin-bottom: 20px;
+    margin-top: 6px;
+    justify-content: center;
+    line-height: 1;
+}
+
+.htx-e15b4ec4 .htx-53252a3b .htx-6bb1fb98 {
+    color: #FF3B20;
+    font-size: 14px;
+    position: relative;
+    top: -1px;
+}
+
+.htx-e15b4ec4 .htx-53252a3b .htx-381cd609 {
+    color: #293957;
+    font-size: 14px;
+    position: relative;
+    top: -2px;
+}
+
+.htx-b1c8d365 .htx-b3133269 .htx-a4f6e5d0 {
+    padding-top: 0px;
+}
+
+.htx-b1c8d365 .htx-b3133269 .htx-12027265 .htx-2ba322e6 .htx-e15b4ec4 {
+    padding-bottom: 10px;
+    border-bottom: none;
+}
+
+.htx-b1c8d365 .htx-b3133269 .htx-12027265 .htx-2ba322e6 .htx-e15b4ec4 .htx-d5b9fcf9 .htx-678d12ee {
+    height: auto;
+    line-height: 20px;
+    color: #191919; 
+    white-space: normal;
+}
+
+.htx-b1c8d365 .htx-b3133269 .htx-e15b4ec4 .htx-d5b9fcf9 .htx-2819827d {
+    align-items: inherit;
+    line-height: 20px;
+    color: #3D485D;
+}
+
+.htx-b1c8d365 .htx-b3133269 .htx-12027265 .htx-2ba322e6 .htx-e15b4ec4 .htx-d5b9fcf9 {
+    margin: 27px 0;
+}
+
+.htx-b1c8d365 .htx-b3133269 .htx-12027265 .htx-2ba322e6 {
+    padding-left: 15px;
+}
+.htx-b3133269 .htx-38eada47 {
+    padding-top: 20px;
+    padding-bottom: 30px;
+    border-top: 1px solid #F2F2F2;
+}
+
+.htx-b1c8d365 .htx-b3133269 {
+    box-shadow: 2px 3px 12px 0px rgba(13,44,138,0.08);
+}
+
+.htx-4ad9077f {
+    padding: 32px 24px 60px 24px;
+    background: #E8EDF3;
+}
+
+.htx-4ad9077f.htx-3882292f {
+    background: url(../image/newcloud_img01.png) bottom right;
+    background-size: cover;
+}
+
+.htx-4ad9077f.htx-f02130fa {
+    background: url(../image/newcloud_img02.png) bottom right;
+    background-size: cover;
+}
+
+.htx-4ad9077f.htx-e4b2e754 {
+    padding-right: 540px;
+}
+
+
+.htx-4ad9077f .htx-6b3ca5d2 {
+    line-height: 1;
+    font-size: 24px;
+    font-weight: 400;
+    color: #191919;
+}
+
+
+.htx-4ad9077f .htx-373a1327 {
+    font-size: 14px;
+    font-weight: 400;
+    color: #293957;
+    line-height: 20px;
+}
+
+.htx-4ad9077f .htx-38eada47 {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: -12px;
+}
+
+.htx-4ad9077f .htx-38eada47 .htx-c5237045 {
+    margin-right: 60px;
+    white-space: nowrap;
+    margin-bottom: 12px;
+}
+
+.htx-4ad9077f .htx-49962966 {
+    position: absolute;
+    right: 24px;
+    bottom: 0;
+    border: 8px solid #242527;
+    border-radius: 8px  8px  0 0;
+    border-bottom: none;
+}
+
+.htx-4ad9077f .htx-49962966 img {
+    width: 421px;
+}
+
+.htx-3bf37909.htx-4ad9077f .htx-96c0e2f0 .htx-3644b710 {
+    display: flex;
+}
+
+.htx-3bf37909.htx-4ad9077f .htx-a0cea21e {
+    padding-top: 4px;
+}
+
+.htx-96c0e2f0 .htx-3644b710 .htx-f463c544  {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    margin-right: 12px;
+}
+
+.htx-8974aa91  {
+    position: absolute;
+    right: 0px;
+    bottom: 0;
+    background: url(../image/2022_newUser_img04_02.png) no-repeat center;
+    background-size: cover;
+    width: 132px;
+    height: 132px;
+}
+
+.htx-4ad9077f .htx-097d39c1 {
+    width: 100%;
+    height: 65px;
+    background: #FFFFFF;
+    margin-bottom: 8px;
+}
+
+
+.htx-b0274e2c.htx-51f4059d::after {
+    height: calc(100% + 132px + 396px);
+}
+
+.htx-3bf37909 a.htx-c9a461e3:hover {
+    color: #006eff;
+}
+
+
+@media screen and (max-width: 768px) {   
+    .htx-2edfd072  {
+        background-image: url(../image/mbanner13@2x.png) !important;
+    }
+
+    .htx-6d8636d6 .el-table .el-table__row .htx-8d27600b {
+        white-space: nowrap;
+    }
+
+    .htx-b1c8d365 .htx-b3133269 .htx-12027265 .htx-45a883d5 {
+        display: block;
+    }
+
+    .htx-b0274e2c.htx-c14964d3 .htx-ec4bfd8a {
+        margin-bottom: -16px;
+    }
+
+    .htx-b0274e2c.htx-c14964d3 .htx-b1c8d365  {
+        margin-bottom: 16px;
+    }
+
+    .htx-b1c8d365 .htx-b3133269.htx-b9329953::before  {
+        top: -4px;
+    }
+
+    .htx-4ad9077f.htx-e4b2e754 {
+        padding-right: 24px;
+    }
+
+    .htx-4ad9077f .htx-49962966  {
+        position: relative;
+        right: 0px;
+        margin-top: 24px;
+    }
+
+    .htx-4ad9077f .htx-49962966 img  {
+        width: 100%;
+    }
+
+    .htx-4ad9077f  {
+        padding: 16px;
+        padding-bottom: 32px;
+    }
+
+    .htx-4ad9077f .htx-097d39c1 {
+        height: auto;
+    }
+}
+

@@ -1,0 +1,92 @@
+{include file="header"}
+<link rel="stylesheet" href="/web/huatai/css/mirror-embed.css?v=1.8.1">
+</head>
+
+<body>
+<div class="website-shell">{include file="public/header"}<div class="website-page-content"><div class="page-transition-view"><div class="mirror-embed-wrap"><iframe id="mirror-frame" src="/web/huatai/mirror/site-market/index.html?v=vzy-mvi7v3fy" title="应用市场" scrolling="no" frameborder="0" loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></div></div>
+
+<script>
+/* 1) 主题头部是 position:fixed 的，iframe 内容会被压住，这里按实际头部高度补上顶部间距
+   2) 接收镜像页上报的内容高度 */
+(function () {
+  'use strict';
+  var frame = document.getElementById('mirror-frame');
+  var wrap = document.querySelector('.mirror-embed-wrap');
+  if (!frame) return;
+  function headerHeight() {
+    var h = 0;
+    var list = document.querySelectorAll('.website-header, .mobile-header');
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      var st = window.getComputedStyle(el);
+      if (!st || st.display === 'none' || st.visibility === 'hidden') continue;
+      var b = el.getBoundingClientRect().height || 0;
+      if (b > h) h = b;
+    }
+    return Math.round(h);
+  }
+  function syncOffset() {
+    if (!wrap) return;
+    var h = headerHeight();
+    if (h > 0 && Math.abs(h - parseInt(wrap.style.paddingTop || '0', 10)) > 1) wrap.style.paddingTop = h + 'px';
+  }
+  function setHeight(h) {
+    h = parseInt(h, 10);
+    if (!h || h < 400) return;
+    if (Math.abs(h + 2 - parseInt(frame.style.height || '0', 10)) > 2) frame.style.height = (h + 2) + 'px';
+  }
+  window.addEventListener('message', function (e) {
+    var d = e && e.data;
+    if (d && d.type === 'mirror-height') setHeight(d.height);
+  });
+  frame.addEventListener('load', function () {
+    try {
+      var d = frame.contentDocument;
+      if (!d || !d.body) return;
+      setHeight(Math.max(d.body.scrollHeight, d.documentElement ? d.documentElement.scrollHeight : 0));
+    } catch (err) {}
+  });
+  syncOffset();
+  window.addEventListener('load', syncOffset);
+  window.addEventListener('resize', syncOffset);
+  setTimeout(syncOffset, 300);
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var frame = document.getElementById('mirror-frame');
+  if (!frame) return;
+  var last = 0;
+  function innerHeight() {
+    try {
+      var d = frame.contentDocument;
+      if (!d) return 0;
+      var content = d.querySelector('.website-page-content') || d.body;
+      var max = 0;
+      var kids = content.children;
+      for (var i = 0; i < kids.length; i++) {
+        var r = kids[i].getBoundingClientRect();
+        if (!r.height) continue;
+        var st = d.defaultView.getComputedStyle(kids[i]);
+        if (st.position === 'fixed') continue;
+        var b = r.bottom + (d.documentElement.scrollTop || d.body.scrollTop || 0);
+        if (b > max) max = b;
+      }
+      var m = d.querySelector('main');
+      if (m) { var mb = m.getBoundingClientRect().bottom + (d.documentElement.scrollTop || 0); if (mb > max) max = mb; }
+      if (!max) max = d.body.scrollHeight;
+      return Math.max(max, 400) + 16;
+    } catch (e) { return 0; }
+  }
+  function apply() {
+    var h = innerHeight();
+    if (h > 400 && Math.abs(last - h) > 2) { last = h; frame.style.height = h + 'px'; }
+  }
+  frame.addEventListener('load', function () { apply(); setTimeout(apply, 600); setTimeout(apply, 1800); setTimeout(apply, 3500); });
+  window.addEventListener('resize', apply);
+  setInterval(apply, 2000);
+})();
+</script>
+{include file="footer"}

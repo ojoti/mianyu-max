@@ -1,0 +1,58 @@
+/* experience 区对齐 qjhl 现版：大数字页签 + 静态场景插画 */
+.product-experience { --experience-ink: #102044; --experience-muted: #66738b; --experience-blue: #0057fe; --experience-line: #e1e7f0; --experience-surface: #fff; --experience-wash: rgba(207, 224, 255, .26); }
+body[arco-theme="dark"] .product-experience, html[arco-theme="dark"] .product-experience { --experience-ink: #e4ebfb; --experience-muted: #98a7c1; --experience-blue: #6fa5ff; --experience-line: #2a3850; --experience-surface: transparent; }
+
+.product-experience .experience-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 44px; padding: 0; border: 0; border-bottom: 1px solid var(--experience-line); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.product-experience .experience-tab, .product-experience .experience-tabs { position: relative; background: transparent; border-radius: 0; }
+.product-experience .experience-tab { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; min-width: 0; min-height: 156px; padding: 30px 26px 24px; color: var(--experience-ink); font: inherit; text-align: left; cursor: pointer; border: 0; border-left: 1px solid var(--experience-line); transition: color .22s ease, background .22s ease; }
+.product-experience .experience-tab:first-child { border-left: 0; }
+.product-experience .experience-tab::after { position: absolute; right: 26px; bottom: -1px; left: 26px; height: 2px; border-radius: 99px; content: ""; background: linear-gradient(90deg, #4c95ff, #73d8e9); transform: scaleX(0); transform-origin: left; transition: transform .28s ease; }
+.product-experience .experience-tab:hover { background: #ffffff42; }
+.product-experience .experience-tab.is-active { background: transparent; }
+.product-experience .experience-tab.is-active::after { transform: scaleX(1); }
+.product-experience .experience-tab.is-active .experience-tab-arrow, .product-experience .experience-tab:hover .experience-tab-arrow { opacity: 1; transform: translate(0); }
+.product-experience .experience-tab-arrow { position: absolute; top: 30px; right: 26px; width: 20px; height: 20px; opacity: 0; transform: translate(-6px, 6px); transition: opacity .25s ease, transform .25s ease; }
+.product-experience .experience-tab-number { color: #5d76af6b; font-size: 64px; font-weight: 400; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; transform: translateZ(0); transition: color .24s ease; }
+.product-experience .experience-tab.is-active .experience-tab-label, .product-experience .experience-tab.is-active .experience-tab-number, .product-experience .experience-tab:hover .experience-tab-label, .product-experience .experience-tab:hover .experience-tab-number { color: var(--experience-blue); }
+.product-experience .experience-tab-name { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; margin-top: 18px; }
+.product-experience .experience-tab-label { font-size: 19px; font-weight: 500; letter-spacing: -.01em; }
+.product-experience .experience-tab-english { color: var(--experience-muted); font-size: 10px; font-weight: 400; letter-spacing: .14em; }
+
+/* 场景插画：qjhl 现版为纯 CSS 绘制的等距服务器（fallback 结构），此处按其新bundle样式移植 */
+.product-experience .infrastructure-scene { position: relative; width: 100%; height: 100%; min-height: 240px; isolation: isolate; }
+/* 3D 光泽插画（取自 qjhl canvas 渲染效果）：multiply 消除浅色底差异 */
+.product-experience .infrastructure-scene-model { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center 78%; pointer-events: none; user-select: none; mix-blend-mode: multiply; }
+.product-experience .infrastructure-fallback { position: absolute; inset: 0; place-items: center; overflow: hidden; pointer-events: none; transition: opacity .65s ease; filter: var(--experience-model-filter, none); -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent); -webkit-mask-composite: source-in, xor; mask-composite: intersect; }
+.product-experience .fallback-island { position: relative; width: 400px; height: 300px; transform: translateY(12px); }
+.product-experience .fallback-platform { position: absolute; top: 117px; left: 29px; width: 340px; height: 170px; background: linear-gradient(135deg, #fff, #e8f3ff); border: 1px solid #e4f0ff; border-radius: 22px; box-shadow: 8px 12px #d9e9fb, 18px 37px 35px #5e84bb24; transform: rotate(-25deg) skew(28deg) scaleY(.78); }
+.product-experience .fallback-core { position: absolute; top: 16px; left: 147px; width: 110px; height: 188px; }
+.product-experience .fallback-core-front { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 7px; padding: 14px 10px; background: linear-gradient(130deg, #bad8f4, #eff8ff 40%, #78a9e0); border: 1px solid #d9ebff; border-radius: 7px; box-shadow: 0 16px 18px #2c599333; transform: skewY(12deg); }
+.product-experience .fallback-core-front i { position: relative; display: block; height: 19px; background: linear-gradient(90deg, #092b60, #23518b); border-radius: 3px; box-shadow: 0 2px #a4c9ee; }
+.product-experience .fallback-core-front i:nth-child(3) { background: linear-gradient(90deg, #3989ff, #1163dd); }
+.product-experience .fallback-core-front span { position: absolute; top: 6px; left: 8px; width: 40px; height: 6px; border-top: 1px solid #8bb4df; border-bottom: 1px solid #8bb4df; }
+.product-experience .fallback-core-front b { position: absolute; top: 7px; right: 8px; width: 4px; height: 4px; background: #61e3e8; border-radius: 50%; box-shadow: 0 0 5px #67d9e9; }
+.product-experience .fallback-core-front i:nth-child(2n) b { background: #77b2ff; box-shadow: 0 0 5px #6ea8ff; }
+.product-experience .fallback-core-side { position: absolute; top: -7px; right: -41px; width: 45px; height: 183px; background: linear-gradient(150deg, #1d6ee1, #c6e3ff); border: 1px solid #9dc4f1; border-radius: 0 5px 5px 0; transform: skewY(-26deg); }
+.product-experience .fallback-core-top { position: absolute; top: -14px; left: 4px; width: 130px; height: 28px; background: linear-gradient(100deg, #f1faff, #a9d2fa); border: 1px solid #d9ebff; border-radius: 6px; transform: rotate(-10deg) skew(-46deg); }
+.product-experience .fallback-satellite { position: absolute; z-index: 3; display: grid; place-items: center; width: 76px; height: 76px; background: linear-gradient(120deg, #fff, #d8eafb); border: 1px solid #d7e8fc; border-radius: 50%; box-shadow: 2px 8px #cfe1f5, 5px 18px 22px #4e7fbd24; }
+.product-experience .fallback-satellite--compute { top: 176px; left: 46px; }
+.product-experience .fallback-satellite--compute i { position: absolute; width: 51px; height: 13px; border: 1px solid #acc9ec; border-radius: 3px; background: linear-gradient(90deg, #edf7ff 64%, #549cff); transform: skewY(10deg); }
+.product-experience .fallback-satellite--compute i:first-child { top: 16px; }
+.product-experience .fallback-satellite--compute i:nth-child(2) { top: 32px; }
+.product-experience .fallback-satellite--compute i:nth-child(3) { top: 48px; }
+.product-experience .fallback-satellite--global { top: 58px; left: 46px; }
+.product-experience .fallback-satellite--global i { width: 48px; height: 48px; background: radial-gradient(circle at 30% 25%, #f6fcff, #c9e8ff); border: 2px solid #70b0fc; border-radius: 50%; }
+.product-experience .fallback-satellite--global i::before { content: ""; position: absolute; top: 14px; left: 25px; width: 24px; height: 47px; border: 1px solid #64a8fa; border-radius: 50%; }
+.product-experience .fallback-satellite--global b { position: absolute; top: 18px; left: 7px; width: 62px; height: 41px; border: 2px solid #9cc4f0; border-radius: 50%; transform: rotate(-30deg); }
+.product-experience .fallback-satellite--dedicated { top: 191px; right: 16px; }
+.product-experience .fallback-satellite--dedicated i { position: absolute; bottom: 17px; left: 13px; width: 22px; height: 47px; background: repeating-linear-gradient(0deg, #d5e8fb 0 9px, #86b8f0 10px 11px); border: 3px solid #edf7ff; border-radius: 3px; transform: skewY(10deg); }
+.product-experience .fallback-satellite--dedicated i:nth-child(2) { left: 39px; height: 59px; background: linear-gradient(120deg, #eef8ff, #6babf6); }
+.product-experience .fallback-satellite--support { top: 91px; right: 13px; }
+.product-experience .fallback-satellite--support i { display: grid; place-items: center; width: 48px; height: 59px; color: #4092ff; font-size: 27px; font-style: normal; background: linear-gradient(130deg, #fff, #b8ddff); clip-path: polygon(50% 0, 95% 18%, 85% 70%, 50% 100%, 15% 70%, 5% 18%); }
+.product-experience .infrastructure-fallback { display: none; }
+@media (max-width: 820px) {
+  .product-experience .experience-tab { min-height: 118px; padding: 20px 16px 16px; }
+  .product-experience .experience-tab-number { font-size: 40px; }
+  .product-experience .experience-tab-label { font-size: 16px; }
+  .product-experience .experience-tab-arrow { top: 20px; right: 16px; }
+}

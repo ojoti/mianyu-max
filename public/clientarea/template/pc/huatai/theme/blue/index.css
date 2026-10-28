@@ -1,0 +1,159 @@
+/*!
+ * 会员中心/购物车主题配色：blue（品牌蓝）v1.4.0
+ *
+ * 用法：后台「显示设置 → 会员中心主题配色」选择本配色（内部名称 blue）。
+ * 只改 CSS 变量与少量外观（颜色/圆角/阴影/卡片/表格），不改 V10 会员中心与购物车的任何功能与流程：
+ *   立即购买 → V10 结算流程；加入购物车 → V10 购物车接口(cart/goods.htm)。
+ */
+
+@import url("../theme1/element-ui.css");
+
+/* ===== 1. 主题变量（V10 会员中心/购物车统一读取）===== */
+:root[theme='blue'] {
+  /* 主色：品牌蓝 */
+  --color-primary: #0057fe;
+  --color-success: #059669;
+  --color-warning: #faad10;
+  --color-danger: #f13939;
+  --color-info: #8c8c8c;
+  --color-text-tips: #606266;
+
+  /* 侧边栏：白底 + 浅蓝选中态（对齐目标站会员中心） */
+  --color-menu-bg: #ffffff;
+  --color-menu-active-bg: rgba(0, 87, 254, 0.10);
+  --color-menu-hover-bg: rgba(0, 87, 254, 0.06);
+  --color-menu-text: #3a4a63;
+  --color-menu-text-active: #0057fe;
+
+  --color-price-text: #f5405e;
+  --color-discount-num: #f99600;
+  --color-cash-num: #f0142f;
+}
+
+/* ===== 2. 页面底色与卡片 ===== */
+:root[theme='blue'] body {
+  background: #f4f7fe;
+}
+
+:root[theme='blue'] .el-main {
+  background: #f4f7fe;
+}
+
+:root[theme='blue'] .main-card {
+  color: #2b3a55;
+}
+
+:root[theme='blue'] .el-card,
+:root[theme='blue'] .box-card {
+  border: 1px solid #eef2f8;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(20, 70, 140, 0.06);
+}
+
+/* ===== 3. 顶部栏 ===== */
+:root[theme='blue'] .el-header {
+  background: #ffffff;
+  backdrop-filter: none;
+  box-shadow: 0 1px 0 #eef2f8;
+}
+
+:root[theme='blue'] .el-header .header-right-item,
+:root[theme='blue'] .el-header .right-item {
+  color: #3a4a63;
+}
+
+/* ===== 4. 侧边栏 ===== */
+:root[theme='blue'] .el-aside {
+  background: #ffffff;
+  border-right: 1px solid #eef2f8;
+}
+
+:root[theme='blue'] .menu-top .el-menu-item,
+:root[theme='blue'] .menu-top .el-submenu__title {
+  height: 42px;
+  line-height: 42px;
+  border-radius: 8px;
+  margin: 2px 6px;
+}
+
+:root[theme='blue'] .menu-top .el-menu-item.is-active {
+  background-color: var(--color-menu-active-bg) !important;
+  color: var(--color-menu-text-active) !important;
+  font-weight: 600;
+}
+
+:root[theme='blue'] .menu-top .el-submenu__title:hover,
+:root[theme='blue'] .menu-top .el-menu-item:hover {
+  background-color: var(--color-menu-hover-bg) !important;
+}
+
+:root[theme='blue'] .line {
+  border-color: #eef2f8;
+  opacity: 1;
+}
+
+/* ===== 5. 按钮 / 输入框 / 表格 ===== */
+:root[theme='blue'] .el-button {
+  border-radius: 8px;
+}
+
+:root[theme='blue'] .el-button--primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+:root[theme='blue'] .el-button--primary:hover,
+:root[theme='blue'] .el-button--primary:focus {
+  background: #2f74ff;
+  border-color: #2f74ff;
+}
+
+:root[theme='blue'] .el-input__inner,
+:root[theme='blue'] .el-textarea__inner {
+  border-radius: 8px;
+}
+
+:root[theme='blue'] .el-table th {
+  background: #f7f9fd !important;
+  color: #5b6b82;
+  font-weight: 600;
+}
+
+:root[theme='blue'] .el-table td,
+:root[theme='blue'] .el-table th {
+  border-color: #eef2f8;
+}
+
+:root[theme='blue'] .el-table--striped .el-table__body tr.el-table__row--striped td {
+  background: #fafcff;
+}
+
+/* ===== 6. 购物车页面（V10 购物车主题在本配色下统一外观）===== */
+:root[theme='blue'] .goods-table th {
+  background: #f7f9fd;
+  color: #5b6b82;
+}
+
+:root[theme='blue'] .shopping-goods {
+  border-radius: 12px;
+}
+
+:root[theme='blue'] .el-checkbox__input.is-checked .el-checkbox__inner,
+:root[theme='blue'] .el-checkbox__input.is-indeterminate .el-checkbox__inner {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* ===== 7. 分页 / 弹窗 ===== */
+:root[theme='blue'] .el-pager li.active {
+  color: var(--color-primary);
+}
+
+:root[theme='blue'] .el-dialog {
+  border-radius: 14px;
+}
+
+/* ===== 8. 手机端抽屉菜单 ===== */
+:root[theme='blue'] .drawer-menu {
+  background: #ffffff;
+}

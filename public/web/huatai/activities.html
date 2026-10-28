@@ -1,0 +1,82 @@
+{include file="header"}
+<link rel="stylesheet" href="/web/huatai/css/activity.css?v=1.4.0">
+</head>
+
+<body>
+<div class="website-shell">{include file="public/header"}<div class="website-page-content"><div class="page-transition-view"><main id="top" class="ht-activity-page"><div class="ht-activity-frame-wrap"><iframe id="ht-activity-frame" class="ht-activity-frame" src="/web/huatai/activity/index.html" title="大带宽云服务器专场特惠 - 华太云" loading="eager" referrerpolicy="no-referrer-when-downgrade" frameborder="0" scrolling="no"></iframe><noscript><p class="ht-activity-noscript">活动页需要浏览器启用 JavaScript，您也可以直接 <a href="/cart/goodsList.htm">进入产品列表选购云服务器</a>，或 <a href="/support.html">联系客服</a>。</p></noscript></div></main></div></div></div>{include file="footer"}
+
+<script>
+/* 活动页 iframe 自适应高度 + 后台联系方式注入
+ * 说明：内层活动页 /web/huatai/activity/index.html 通过 postMessage 上报高度，
+ * 这里收到后设置 iframe 高度；同时把 #ht-config 里的后台配置传进去替换页内电话/邮箱。
+ */
+(function () {
+  'use strict';
+  var frame = document.getElementById('ht-activity-frame');
+  if (!frame) return;
+  var cfgNode = document.getElementById('ht-config');
+
+  function config() {
+    return {
+      tel: (cfgNode && cfgNode.getAttribute('data-tel')) || '',
+      mail: (cfgNode && cfgNode.getAttribute('data-mail')) || '',
+      serviceLink: (cfgNode && cfgNode.getAttribute('data-service-link')) || ''
+    };
+  }
+
+  function postConfig() {
+    try {
+      frame.contentWindow.postMessage({ type: 'ht-activity-config', config: config() }, '*');
+    } catch (e) {}
+  }
+
+  function setHeight(h) {
+    h = parseInt(h, 10);
+    if (!h || h < 320) return;
+    // 加 2px 抹平子像素误差，避免出现内层滚动条
+    if (Math.abs(h + 2 - parseInt(frame.style.height || '0', 10)) > 2) {
+      frame.style.height = (h + 2) + 'px';
+    }
+  }
+
+  function measureInner() {
+    try {
+      var d = frame.contentDocument;
+      if (!d || !d.body) return 0;
+      var maxBottom = 0;
+      var sy = d.defaultView ? (d.defaultView.scrollY || 0) : 0;
+      var list = d.body.children;
+      for (var i = 0; i < list.length; i++) {
+        var el = list[i];
+        var tag = (el.tagName || '').toUpperCase();
+        if (/^(SCRIPT|LINK|META|STYLE|TEMPLATE|NOSCRIPT)$/.test(tag)) continue;
+        var st = d.defaultView.getComputedStyle(el);
+        if (!st || st.display === 'none' || st.position === 'fixed') continue;
+        var bottom = el.getBoundingClientRect().bottom + sy;
+        if (bottom > maxBottom) maxBottom = bottom;
+      }
+      return Math.ceil(maxBottom + 8);
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  frame.addEventListener('load', function () {
+    postConfig();
+    // 兜底：同一域内直接读内层高度（postMessage 未到时）
+    setHeight(measureInner());
+    [400, 1200, 2500, 4000].forEach(function (t) { setTimeout(postConfig, t); });
+  });
+
+  window.addEventListener('message', function (e) {
+    var d = e && e.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'ht-activity-height') setHeight(d.height);
+    if (d.type === 'ht-activity-ready') postConfig();
+  });
+
+  window.addEventListener('resize', function () {
+    setHeight(measureInner());
+  });
+})();
+</script>

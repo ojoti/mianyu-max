@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --icon-background: #152B46;
+        --icon-stroke: #78B7FF;
+        --icon-fill: #213F62;
+      }
+    }
+  </style>
+  <g stroke="var(--icon-stroke, #006EFF)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 42h-2a9 9 0 0 1-1-18 13 13 0 0 1 25-1 9.5 9.5 0 0 1 0 19h-2" fill="var(--icon-fill, #DCEAFF)"/>
+    <path d="m34 29-11 14h8l-2 11 12-16h-9l2-9Z" fill="var(--icon-background, #F1F6FF)"/>
+    <path d="M15 48h6M12 53h7"/>
+  </g>
+</svg>

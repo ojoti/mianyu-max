@@ -1,0 +1,206 @@
+﻿
+
+
+body{font-family: "Microsoft Yahei","Hiragino Sans GB","WenQuanYi Micro Hei",sans-serif;
+	font-size: 14px;
+	color: #666;
+	background-color: #FFF;
+	margin:0;
+	padding:0;}
+	
+p{
+	margin:0;
+	padding:0;}
+	
+a{
+	text-decoration:none;}
+	
+a:hover{
+	text-decoration:none;}
+	
+
+
+
+.htx-37598dad{
+	width:300px;
+	height:40px;
+	color:#fff;
+	font-family:"微软雅黑";
+	font-size:15px;
+	line-height:40px;
+	text-indent:50px;
+	position:fixed;
+	bottom:0;
+	right:0px;
+	z-index:9999;
+	}
+	
+ .htx-61560a57{
+	width:130px;
+	height:40px;
+	border-radius:4px 0 0 0;
+	background:#2993f1;
+	float:left;
+	cursor:pointer;}
+	
+.htx-61560a57:hover{
+	background:#369cf6;
+	}
+	
+.htx-5ee0d6a6:hover{
+	background:#158af1;
+	}
+	
+.htx-5ee0d6a6{
+	width:130px;
+	height:40px;
+	border-radius:0 4px 0 0;
+	background:#1e88e5;
+	float:left;
+	cursor:pointer;}
+
+.htx-61560a57 i{
+	width:24px;
+	height:21px;
+	display:block;
+	float:left;
+	background:url(../image/gouwuche.png) no-repeat;
+	margin:10px -40px 0 26px;}
+	
+
+	
+	
+	
+	
+	
+	
+	
+
+.htx-fb54f3c5{
+	width:478px;
+	height:auto;
+	background:#fff;
+	display:none;
+	position:fixed;
+	bottom:0;
+	right:10px;
+	border:1px solid #dddddd;
+	}
+		
+.htx-49927b36{
+	width:476px;
+	height:40px;
+	background:#3188d4;
+	border-bottom:1px solid #3188d4;
+	font-size:15px;
+	color:#fff;
+	font-weight:bold;
+	line-height:40px;}
+	
+.htx-49927b36 img{
+	float:left;
+	margin:8px 10px 0 20px;}
+
+.htx-49927b36 a{
+	color:#fff;
+	font-size:22px;
+	font-weight:bold;
+	float:right;
+	margin-right:20px;
+	line-height:35px;
+	}
+	
+.htx-49927b36 a:hover{
+	color:#2679b9;}
+	
+.htx-e9a11a59{
+	width:477px;
+	height:auto;
+
+	border-top:none;}
+	
+.htx-e9a11a59 table{
+	width:476px;
+	height:auto;}
+	
+.htx-e9a11a59 table tr{
+	height:40px;}
+	
+.htx-e9a11a59 table tr:hover{
+	background:#f9f9f9;}
+	
+.htx-e9a11a59 table tr:hover{
+	background:#;}
+	
+.htx-e9a11a59 table tr td{
+	height:39px;
+	color:#666;
+	border-bottom:1px dashed #dadadc;
+	text-align:center;}
+	
+.htx-e9a11a59 table tr td a{
+	padding:3px 15px;
+	background:#3188d4;
+	color:#fff;
+	border-radius:4px;}
+	
+.htx-e9a11a59 table tr td a:hover{
+	background:#2679b9;
+	}
+	
+.htx-f1cdeb6e{
+	width:477px;
+	height:54px;
+	border-bottom:1px solid #dddddd;
+	text-align:right;
+	line-height:54px;}
+	
+.htx-57a685bc{
+	font-size:15px;
+	color:#c0524c;
+	font-weight:bold;
+	margin-right:50px;
+	margin-left:30px;}
+	
+.htx-7377e671{
+	width:477px;
+	height:auto;
+	padding-bottom:20px;
+	}
+	
+.htx-7377e671 span{
+	display:block;
+	float:right;
+	margin-right:20px;
+	margin-top:25px;
+	text-align:center;
+	line-height:32px;
+	width:120px;
+	height:35px;
+	background:#f5f5f5;
+	border-radius:4px;
+	border:1px solid #dddddd;
+	cursor:pointer;}
+	
+.htx-7377e671 span:hover{
+	border-color:#3188D4;}
+	
+
+	
+
+.htx-88db22bb{
+	width:100%;
+	height:auto;
+	position:fixed;
+	bottom:0;
+	z-index:9999;}
+	
+.htx-4d7c59e6 img{
+	width:100%;
+	}
+	
+.htx-7e98a0ea{
+	position:absolute;
+	right:20px;
+	top:10px;}
+
