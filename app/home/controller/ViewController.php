@@ -3,7 +3,6 @@ namespace app\home\controller;
 
 use think\facade\View;
 use app\admin\model\PluginModel;
-use think\template\exception\TemplateNotFoundException;
 use app\common\model\SeoModel;
 use app\common\model\WebNavModel;
 use app\common\model\BottomBarNavModel;
@@ -44,9 +43,6 @@ class ViewController extends HomeBaseController
             $view_path = '../public/clientarea/template/'.$data['themes'].'/';
             $config['view_path'] = $view_path;
             $config['view_suffix'] = 'php';
-            /*if($tplName=='index'){
-                $config['view_suffix'] = 'html';
-            }*/
             View::config($config);
 
             $content = View::fetch("/404",$data);
@@ -70,12 +66,7 @@ class ViewController extends HomeBaseController
         $web_switch = configuration('web_switch');
         if($web_switch){
             $param = $this->request->param();
-            $data = [
-                'title'=>'首页-智简魔方',
-            ];
-
-            $data['template_catalog'] = 'web';
-            //$tplName = empty($param['view_html'])?'index':$param['view_html'];
+            $data = ['template_catalog' => 'web'];
             
             if(empty($param['html'])){ 
                 $tplName = 'index';
@@ -125,15 +116,10 @@ zcLRV8GU7+LcJ8AH/QIDAQAB
                 }
             }
 
-            if($tplName=='index'){
-                $view_path = '../public/web/'.$data['themes'].'/';
-                //header('location:/theme/index.html');die;
-                //$view_path = '../public/theme/';
-            }else{
-                $view_path = '../public/web/'.$data['themes'].'/';
-            }
+            $view_path = '../public/web/'.$data['themes'].'/';
 
-            if(!file_exists($view_path.$tplName.'.html')){
+            $usesParent = !is_file($view_path.$tplName.'.html');
+            if ($usesParent) {
                 $theme_config=$this->themeConfig($view_path);
                 if(!empty($theme_config['config-parent-theme'])){
                     $view_path = '../public/web/'.$theme_config['config-parent-theme'].'/';
@@ -146,9 +132,6 @@ zcLRV8GU7+LcJ8AH/QIDAQAB
             $data['addons'] = $addons['list'];
             $data['clientarea_theme_color'] = configuration('clientarea_theme_color')??'default';
             $config['view_path'] = $view_path;
-            /*if($tplName=='index'){
-                $config['view_suffix'] = 'html';
-            }*/
             $config['view_suffix'] = 'html';
 
             View::config($config);
@@ -171,8 +154,8 @@ zcLRV8GU7+LcJ8AH/QIDAQAB
             if(empty($data['description']) || $data['description']==('web_seo_default_description_'.$seoTplName)){
                 $data['description'] = configuration('website_name');
             }
-            $data['pub_date'] = date('Y-m-d\TH:i:s', strtotime('2023-01-01 09:00:00'));
-            $data['up_date'] = date('Y-m-d\TH:i:s', strtotime('2023-01-01 09:00:00'));
+            $data['pub_date'] = '';
+            $data['up_date'] = '';
 
             $seo = $this->webSeoCustom(['tpl_name' => $seoTplName, 'url' => $data['url']]);
             if(!empty($seo)){
@@ -217,7 +200,11 @@ zcLRV8GU7+LcJ8AH/QIDAQAB
                 }
             }
 
-            $customData = $this->webDataCustom(['tpl_name' => $tplName, 'url' => $data['url']]);
+            $customData = $this->webDataCustom([
+                'tpl_name' => $tplName,
+                'theme' => $data['themes'],
+                'uses_parent' => $usesParent,
+            ]);
             if(!empty($customData)){
                 $data['data'] = $customData;
             }
@@ -230,21 +217,12 @@ zcLRV8GU7+LcJ8AH/QIDAQAB
                 }
             }
 
-                        // huatai 首页：兜底写入轮播图（兼容首页模板标识不同的版本），并优先使用主题轮播图
-            if (empty($data['banner']) && $tplName === 'index') {
-                $IndexBannerModel = new IndexBannerModel();
-                $res = $IndexBannerModel->webData();
-                $data['banner'] = $res['banner'];
-            }
-            if ($tplName === 'index' && isset($data['themes']) && $data['themes'] === 'huatai') {
-                $ThemeBannerModel = new ThemeBannerModel();
-                $themeBanners = $ThemeBannerModel->getActiveThemeBanners('huatai');
-                if (!empty($themeBanners)) {
-                    $data['banner'] = $themeBanners;
-                }
+            // 兼容读取顶层 $banner 的模板，同时保留 web_data_custom 的覆盖结果。
+            if ($tplName === 'index') {
+                $data['banner'] = $data['data']['banner'] ?? [];
             }
 
-if (APP_DEBUG){
+            if (APP_DEBUG){
                 $content = View::fetch("/".$tplName,$data);
             }else{
                 try {
@@ -284,70 +262,15 @@ if (APP_DEBUG){
         
     }
 
-    /*public function plugin()
-    {
-        $param = $this->request->param();
-        $plugin_id = $param['plugin_id'];
-        $tplName = empty($param['view_html'])?'index':$param['view_html'];
-        $addon = (new PluginModel())->plugins('addon')['list'];
-        $addon = array_column($addon,'name','id');
-        $name=parse_name($addon[$plugin_id]??'');
-        if(empty($name)){
-            throw new TemplateNotFoundException(lang('not_found'), $name);
-            #exit('not found template1');
-        }
-        $tpl = '../public/plugins/addon/'.$name.'/template/web/';
-
-        $data['template_catalog'] = 'web';
-
-        if (isset($param['theme']) && !empty($param['theme'])){
-            cookie('web_theme',$param['theme']);
-            $data['themes'] = $param['theme'];
-        } elseif (cookie('web_theme')){
-            $data['themes'] = cookie('web_theme');
-        } else{
-            $data['themes'] = configuration('web_theme');
-        }
-
-        $PluginModel = new PluginModel();
-        $addons = $PluginModel->plugins('addon');
-
-        $data['addons'] = $addons['list'];
-
-        if(file_exists($tpl.$tplName.".html")){
-            $content=$this->view('header',$data);
-            $content.=$this->pluginView($tplName,$data,$name);
-            $content.=$this->view('footer',$data);
-            return $content;
-        }else{
-            throw new TemplateNotFoundException(lang('not_found'), $tpl);
-            #exit('not found template');
-        }
-
-    }
-
-    private function view($tplName, $data){
-        View::config(['view_path' => '../public/web/default/', 'view_suffix' => 'html']);
-        return View::fetch('/'.$tplName,$data);
-    }
-
-    private function pluginView($tplName, $data, $name){
-        View::config(['view_path' => '../public/plugins/addon/'.$name.'/template/web/', 'view_suffix' => 'html']);
-        return View::fetch('/'.$tplName,$data);
-    }*/
     //模板继承文件读取
     private function themeConfig($file){
-        $theme=$file.'/theme.config';$themes=[];
-        if(file_exists($theme)){
-            $theme=file_get_contents($theme);
-
-            $theme=explode("\r\n",$theme);
-            $theme=array_filter($theme);
-
-            foreach($theme as $v){
-                $theme_config=explode(":",$v);
-                $themes[trim($theme_config[0])]=trim(trim(trim($theme_config[1],"'"),'"'));
-            }
+        $path = $file.'/theme.config';
+        $themes = [];
+        if (!is_file($path)) return $themes;
+        foreach (file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+            $parts = explode(':', $line, 2);
+            if (count($parts) !== 2) continue;
+            $themes[trim($parts[0])] = trim(trim($parts[1]), "'\"");
         }
         return $themes;
     }
@@ -403,55 +326,56 @@ if (APP_DEBUG){
     private function webDataCustom($param)
     {
         $data = [];
-
+        $isHuatai = $param['theme'] === 'huatai';
         $WebNavModel = new WebNavModel();
-        $res = $WebNavModel->webHeaderNav();
-        $data['header_nav'] = $res['list'];
-        $defaultPage = $res['default_page'];
+        $BottomBarNavModel = new BottomBarNavModel();
 
-        // huatai 主题：首次启用时写入主题自带的顶部/底部导航，之后可在后台「模板控制器」的导航管理里编辑
-        if (empty($data['header_nav']) && configuration('web_theme') === 'huatai' && (int) configuration('huatai_nav_seeded') !== 1) {
+        // 两个模型分别检查已有记录；预览主题或管理员清空菜单时不重新写入。
+        if ($isHuatai && configuration('web_theme') === 'huatai' && (int) configuration('huatai_nav_seeded') !== 1) {
             $WebNavModel->seedHuataiDefaults();
-            $res = $WebNavModel->webHeaderNav();
-            $data['header_nav'] = $res['list'];
-            $defaultPage = $res['default_page'];
-            (new BottomBarNavModel())->seedHuataiDefaults();
+            $BottomBarNavModel->seedHuataiDefaults();
             updateConfiguration('huatai_nav_seeded', 1);
         }
 
-        $BottomBarNavModel = new BottomBarNavModel();
-        $res = $BottomBarNavModel->webFooterNav();
+        $res = $WebNavModel->webHeaderNav('zh-cn', $param['theme']);
+        $data['header_nav'] = $res['list'];
+        $defaultPage = $res['default_page'];
+        $res = $BottomBarNavModel->webFooterNav('zh-cn', $param['theme']);
         $data['footer_nav'] = $res['list'];
 
         $SideFloatingWindowModel = new SideFloatingWindowModel();
         $res = $SideFloatingWindowModel->sideFloatingWindowList();
         $data['side_floating_window'] = $res['list'];
 
-        // huatai 主题：首次启用时自动写入模板自带的侧边浮窗，之后用户可在后台侧边浮窗管理里删除/编辑/排序
-        if (empty($data['side_floating_window']) && isset($data['themes']) && $data['themes'] === 'huatai' && (int)configuration('huatai_side_seeded') !== 1) {
-            $SideFloatingWindowModel->seedHuataiDefaults();
-            $res = $SideFloatingWindowModel->sideFloatingWindowList();
-            $data['side_floating_window'] = $res['list'];
-            updateConfiguration('huatai_side_seeded', 1);
-        }
-
         $ConfigurationModel = new ConfigurationModel();
         $data['config'] = $ConfigurationModel->webList();
+        if ($isHuatai && empty($data['config']['website_name'])) {
+            $data['config']['website_name'] = configuration('website_name');
+        }
 
         // 获取友情链接
         $FriendlyLinkModel = new FriendlyLinkModel();
         $friendlyLink = $FriendlyLinkModel->friendlyLinkList();
         $data['friendly_link'] = $friendlyLink['list'];
 
-        // 获取荣誉资质
-        $HonorModel = new HonorModel();
-        $honor = $HonorModel->honorList();
-        $data['honor'] = $honor['list'];
+        // 原生栏目不依赖默认主题的导航 ID；继承的页面仍沿用原有数据约定。
+        $nativeHuatai = $isHuatai && !$param['uses_parent'];
+        if (!$nativeHuatai) {
+            $data['honor'] = (new HonorModel())->honorList()['list'];
+        }
+        if (!$nativeHuatai || $param['tpl_name'] === 'index') {
+            $data['partner'] = (new PartnerModel())->partnerList()['list'];
+        }
 
-        // 获取合作伙伴
-        $PartnerModel = new PartnerModel();
-        $partner = $PartnerModel->partnerList();
-        $data['partner'] = $partner['list'];
+        if ($param['tpl_name'] === 'index') {
+            $banner = [];
+            if ($isHuatai && method_exists(ThemeBannerModel::class, 'getActiveThemeBanners')) {
+                $banner = (new ThemeBannerModel())->getActiveThemeBanners($param['theme']);
+            }
+            $data['banner'] = $banner ?: ((new IndexBannerModel())->webData()['banner'] ?? []);
+            return $data;
+        }
+        if ($nativeHuatai) return $data;
 
         foreach ($defaultPage as $key => $value) {
             if($param['tpl_name'].'.html'==ltrim($value['file_address'], '/')){
@@ -460,14 +384,6 @@ if (APP_DEBUG){
                         $IndexBannerModel = new IndexBannerModel();
                         $res = $IndexBannerModel->webData();
                         $data['banner'] = $res['banner'];
-                        // huatai 主题：优先使用后台「模板控制器 - 首页轮播图」中本主题的轮播图
-                        if ($data['themes'] === 'huatai') {
-                            $ThemeBannerModel = new ThemeBannerModel();
-                            $themeBanners = $ThemeBannerModel->getActiveThemeBanners('huatai');
-                            if (!empty($themeBanners)) {
-                                $data['banner'] = $themeBanners;
-                            }
-                        }
                         break;
                     case 3:
                         $CloudServerProductModel = new CloudServerProductModel();
@@ -553,7 +469,6 @@ if (APP_DEBUG){
      */
     public function viewHome()
     {   
-        // huatai：会员中心首页使用 业务控制台原生模板（结构与原站一致，数据由页面内脚本接本系统接口）
         // huatai：会员中心首页走原生主题模板（clientarea header + home 内容 + footer），
         // 与控制台同壳；未登录跳转到本系统原生登录页。
         if (empty($this->request->client_id)) {
@@ -562,24 +477,18 @@ if (APP_DEBUG){
 
         $param = $this->request->param();
         $data = [
-            'title'=>'首页-智简魔方',
+            'title'=>'首页-'.configuration('website_name'),
         ];
 
         $data['template_catalog'] = 'clientarea';
         $data['template_catalog_home'] = 'home';
         $tplName = 'home';
-        // $tplName = empty($param['view_html'])?'home':$param['view_html'];
-
-        // if(!in_array($tplName, ["goodsList","goods","goods_iframe","shoppingCar"])){
         $check = check_home_enforce_safe_method_redirect();
         if($check['redirect']){
             header('Location: '.$check['url']);die;
         }
-        // }
-
         if (isset($param['theme']) && !empty($param['theme'])){
             cookie('clientarea_theme',$param['theme']);
-            // cookie('cart_theme_mobile',$param['theme_mobile']??"default");
             $data['themes'] = $clientareaPcTheme = $param['theme'];
             $data['themes_mobile'] = $param['theme_mobile']??"default";
         } elseif (cookie('clientarea_theme')){
@@ -604,7 +513,7 @@ if (APP_DEBUG){
         // 购物车手机主题或者pc主题
         $homeTheme = $mobile?configuration('home_theme_mobile'):configuration("home_theme");
         # huatai：会员中心首页模板随主题一起交付，存在时优先使用，无需在后台改「首页主题」
-        if (!$mobile && is_file(IDCSMART_ROOT . 'public/home/template/pc/huatai/home.php')) {
+        if (!$mobile && $clientareaPcTheme === 'huatai' && is_file(IDCSMART_ROOT . 'public/home/template/pc/huatai/home.php')) {
             $homeTheme = 'huatai';
         }
 
@@ -648,7 +557,7 @@ zcLRV8GU7+LcJ8AH/QIDAQAB
         if(!file_exists(IDCSMART_ROOT."public/home/template/{$homeTheme}/".$tplName.".php")){
             $type = 'pc';
             $homeTheme = 'pc/default';
-            $data['themes'] = $type.'/'.$data['themes'];
+            $data['themes'] = $type.'/'.$clientareaPcTheme;
             $view_path = "../public/home/template/{$type}/default/";
         }
 

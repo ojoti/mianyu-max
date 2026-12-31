@@ -1,16 +1,24 @@
 html,body{background:#f5f8ff!important}body{color:#1f2a3d}.main-card,.home-card,.el-card,.box-card{background:#fff!important;border:1px solid #e8eef7!important;border-radius:14px!important;box-shadow:0 6px 18px rgba(20,70,140,.05)!important}.el-button--primary{background:#0057fe!important;border-color:#0057fe!important;border-radius:8px!important}.el-table th.el-table__cell{background:#f7faff!important;color:#5a6b85!important}a{color:#0057fe}.el-menu-item.is-active{background:#eef4ff!important;color:#0057fe!important}
 
-/* ---- 华太云：侧栏品牌 LOGO（后台未配置 logo 时用主题品牌图，避免默认白字图上白底不可见） ---- */
+/* 侧栏品牌由会员中心配置提供。 */
 .el-aside > .menu-alink {
   display: block !important;
   width: 132px !important;
   height: 32px !important;
   margin: 6px 0 10px 18px !important;
-  background: url('/web/huatai/assets/img/logo-huatai-blue.png') no-repeat left center !important;
-  background-size: contain !important;
+  line-height: 32px;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .el-aside > .menu-alink .ali-logo {
-  visibility: hidden !important;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+  object-position: left center;
 }
 
 /* ---- 顶栏 / 内容区与首页控制台统一 ---- */

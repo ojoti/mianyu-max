@@ -1,0 +1,41 @@
+    <div class="footer-contact">
+      {if !empty($data.config['enterprise_qrcode'])}
+      <div class="qr-list">
+        <div class="qr-item">
+          <img class="qr-box" src="{$data.config['enterprise_qrcode']}" alt="官方二维码">
+          <span>官方二维码</span>
+        </div>
+      </div>
+      {/if}
+      <div class="contact-info">
+        {if !empty($data.config['enterprise_telephone'])}
+        <span>服务热线：<a href="tel:{$data.config['enterprise_telephone']}">{$data.config['enterprise_telephone']}</a></span>
+        {/if}
+        {if !empty($data.config['enterprise_mailbox'])}
+        <span>电子邮箱：<a href="mailto:{$data.config['enterprise_mailbox']}">{$data.config['enterprise_mailbox']}</a></span>
+        {/if}
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-records">
+      <p>
+        {if !empty($data.config['copyright_info'])}<span>{$data.config['copyright_info']}</span>{/if}
+        {if !empty($data.config['icp_info'])}
+        <a href="{$data.config['icp_info_link']|default='https://beian.miit.gov.cn/'}" target="_blank" rel="noopener noreferrer">网站备案号：{$data.config['icp_info']}</a>
+        {/if}
+        {if !empty($data.config['public_security_network_preparation'])}
+        <a href="{$data.config['public_security_network_preparation_link']|default='https://beian.mps.gov.cn/#/query/webSearch'}" target="_blank" rel="noopener noreferrer">公安备案号：{$data.config['public_security_network_preparation']}</a>
+        {/if}
+        {if !empty($data.config['telecom_appreciation'])}<span>{$data.config['telecom_appreciation']}</span>{/if}
+      </p>
+    </div>
+    {if !empty($data.friendly_link)}
+    {foreach $data.friendly_link as $friend}
+    {if !empty($friend.url) && !empty($friend.name)}
+    <a class="friend-link" href="{$friend.url}" target="_blank" rel="noopener noreferrer">{$friend.name}</a>
+    {/if}
+    {/foreach}
+    {/if}
+  </div>
+</footer>

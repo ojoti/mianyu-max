@@ -1,0 +1,5 @@
+{if !empty($data.config['official_website_logo'])}
+<img src="{$data.config['official_website_logo']}" alt="{$data.config['website_name']|default='云服务'}"
+     onerror="this.remove()">
+{/if}
+<span class="ht-brand-name">{$data.config['website_name']|default='云服务'}</span>

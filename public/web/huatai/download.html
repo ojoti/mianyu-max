@@ -1,12 +1,1 @@
-{include file="header"}
-<link rel="stylesheet" href="/web/huatai/css/article.css?v=1.4.0">
-</head>
-
-<body>
-<div class="website-shell">{include file="public/header"}<div class="website-page-content"><div class="page-transition-view"><div class="list-page website-list-page article-list-page download-list-page"><div class="article-layout"><section class="article-hero"><div><h1>下载中心</h1><div class="article-hot-tags"><span>常用下载:</span><button type="button" class="hot-tag">远程工具</button><button type="button" class="hot-tag">建站面板</button><button type="button" class="hot-tag">FTP 工具</button></div></div><div class="article-search"><input value="" type="search" id="article-search-input" placeholder="请输入您要搜索的文件关键词"><button type="button" id="article-search-btn">搜索</button></div></section><main class="article-main"><nav class="article-tabs" aria-label="文件分类" id="article-tabs"></nav><section class="article-list-card"><div id="article-list" class="article-list"></div><div id="article-empty" class="article-empty" style="display:none">暂无文件，请稍后在后台「文件下载」插件添加</div><div class="article-pagination" id="article-pagination"></div></section></main><aside class="article-sidebar"><section class="article-side-card"><h3>更多栏目</h3><div class="article-column-links"><a href="/news.html"><img src="/web/huatai/assets/img/article-news.png" alt="新闻动态"><span>新闻动态</span></a><a href="/document.html"><img src="/web/huatai/assets/img/article-docs.png" alt="文档中心"><span>文档中心</span></a><a aria-current="page" href="/download.html" class="router-link-active router-link-exact-active"><img src="/web/huatai/assets/img/article-download.png" alt="下载中心"><span>下载中心</span></a></div></section><section class="article-side-card"><h3>下载说明</h3><div class="article-activity-links"><a href="/login.htm">登录后下载文件</a><a href="/regist.htm">注册华太云账号</a></div></section></aside></div></div></div></div><script>
-/* 下载中心：V10 文件下载插件接口需要登录态（Authorization: Bearer + localStorage.jwt），
-   未登录渲染登录引导；文件下载由 js/download.js 带鉴权头 XHR 请求接口后再触发。 */
-window.ARTICLE_PAGE = 'download';
-</script>
-<script src="/web/huatai/js/download.js?v=1.4.0"></script>
-{include file="footer"}
+{include file="public/article-list" mode="download" title="下载中心" label="文件" script="download"}

@@ -1,0 +1,39 @@
+html, body { margin: 0; height: auto !important; overflow: auto !important; background: #f5f7fb; }
+.ht-catalog { color: #243044; font: 14px/1.6 "Microsoft YaHei", sans-serif; overflow-wrap: anywhere; }
+.ht-catalog [hidden] { display: none !important; }
+.ht-catalog header { background: white; border-bottom: 1px solid #e5eaf1; }
+.ht-catalog main, .ht-catalog nav { width: min(1200px, 92%); margin: 0 auto; }
+.ht-catalog nav { display: flex; align-items: center; gap: 20px; min-height: 60px; }
+.ht-catalog a { text-decoration: none; color: inherit; }
+.ht-catalog nav a:not(.ht-brand) { flex-shrink: 0; }
+.ht-catalog .ht-brand { font-size: 18px; font-weight: 600; margin-right: auto; color: #145ada; }
+.ht-catalog main { padding: 28px 0; }
+.ht-catalog h1 { margin: 0 0 20px; font-size: 24px; }
+.ht-filters > div { display: flex; align-items: baseline; gap: 16px; padding: 12px 0; }
+.ht-filters strong { flex: 0 0 auto; }
+.ht-filters > div > div { display: flex; gap: 8px; flex-wrap: wrap; }
+.ht-catalog button { font: inherit; padding: 7px 16px; color: #334563; background: white; border: 1px solid #d8e0ed; border-radius: 5px; cursor: pointer; }
+.ht-catalog button:hover, .ht-catalog button[aria-pressed=true] { color: #145ada; background: #edf4ff; border-color: #5487f0; }
+.ht-catalog table { background: white; width: 100%; border-collapse: collapse; table-layout: fixed; margin: 18px 0; text-align: left; }
+.ht-catalog th, .ht-catalog td { text-align: left; padding: 16px; border-bottom: 1px solid #e5eaf1; }
+.ht-catalog th:first-child { width: 38%; }
+.ht-catalog td:last-child, .ht-catalog th:last-child { text-align: right; }
+.ht-catalog tbody tr, .ht-catalog label { cursor: pointer; }
+.ht-catalog tbody tr:hover, .ht-catalog tr:has(input:checked) { background: #f0f6ff; }
+.ht-catalog input { margin: 0 12px 0 0; accent-color: #145ada; }
+.ht-catalog td:last-child, .ht-catalog .ht-price { color: #bc4029; font-weight: 600; }
+.ht-catalog #ht-order-state:not(:empty) { padding: 26px 0; }
+.ht-selection { display: flex; align-items: center; gap: 16px; position: sticky; bottom: 0; padding: 16px 20px; margin-top: 18px; background: white; box-shadow: 0 -4px 18px #1a315409; }
+.ht-selection div { flex: 1; }
+.ht-selection small { display: block; color: #5c6c85; }
+.ht-selection .ht-price { font-size: 18px; max-width: 35%; }
+.ht-selection #ht-configure { flex-shrink: 0; background: #145ada; color: white; padding: 10px 24px; border-radius: 5px; }
+@media (max-width: 640px) {
+  .ht-catalog nav { gap: 10px; font-size: 13px; }
+  .ht-catalog th, .ht-catalog td { padding: 12px 5px; font-size: 13px; }
+  .ht-catalog th:first-child { width: 32%; }
+  .ht-catalog input { margin-right: 4px; }
+  .ht-selection { gap: 10px; padding: 12px; }
+  .ht-selection .ht-price { font-size: 15px; }
+  .ht-selection #ht-configure { padding: 10px 12px; }
+}

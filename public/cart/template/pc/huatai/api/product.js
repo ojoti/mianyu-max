@@ -8,7 +8,7 @@ function getProductDetail(id) {
 }
 // 获取订购页
 function getOrederConfig(params) {
-  return Axios.get(`/product/${params.id}/config_option`, { params });
+  return Axios.get(`/product/${params.id}/config_option`, { params, timeout: 30000 });
 }
 // 产品详情
 function hostDetail(params) {

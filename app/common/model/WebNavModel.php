@@ -548,9 +548,9 @@ class WebNavModel extends Model
      * @return string list[].children[].icon - 图标
      * @return int list[].children[].blank - 是否打开新窗口0否1是
      */
-    public function webHeaderNav($language='zh-cn')
+    public function webHeaderNav($language='zh-cn', $theme=null)
     {
-        $theme = configuration('web_theme');
+        $theme = $theme ?? configuration('web_theme');
 
         $list = $this->field('id,parent_id,name,description,file_address,icon,blank')
             ->where('show', 1)
@@ -608,9 +608,7 @@ class WebNavModel extends Model
         $tree = [
             ['name' => '最新活动', 'file_address' => '/activities.html', 'description' => '精选平台活动与优惠资源，帮助企业更低成本完成上云部署。', 'children' => [
                 ['name' => '最新活动', 'file_address' => '/activities.html', 'description' => '精选云资源限时活动，降低业务上云和扩容成本。'],
-                ['name' => '拼团秒杀', 'file_address' => '', 'description' => '限时拼团优惠，快速采购高性价比云资源。'],
-                ['name' => '活动公告', 'file_address' => '/news.html', 'description' => '平台活动、服务变化和重要通知统一汇总。'],
-                ['name' => '优惠专区', 'file_address' => '/activities.html', 'description' => '面向新老用户的云服务器、物理服务器优惠方案。'],
+                ['name' => '活动公告', 'file_address' => '/announce.html', 'description' => '平台活动、服务变化和重要通知统一汇总。'],
             ]],
             ['name' => '产品与服务', 'file_address' => '/products.html', 'description' => '覆盖云服务器、物理服务器、安全和运维支持的一站式产品能力。', 'children' => [
                 ['name' => '云服务器', 'file_address' => '/products.html', 'description' => '弹性计算资源，适合网站、应用和轻量业务快速部署。'],
@@ -642,13 +640,13 @@ class WebNavModel extends Model
             ['name' => '支持与服务', 'file_address' => '/support.html', 'description' => '文档、下载、工单与联系入口。', 'children' => [
                 ['name' => '帮助文档', 'file_address' => '/document.html', 'description' => '查询产品使用、配置部署和常见问题处理方式。'],
                 ['name' => '下载中心', 'file_address' => '/download.html', 'description' => '获取工具、客户端和业务所需支持文件。'],
-                ['name' => '提交工单', 'file_address' => '/home.htm', 'description' => '遇到业务问题时快速提交需求并跟进处理进度。'],
-                ['name' => '联系我们', 'file_address' => '/contact.html', 'description' => '获取售前咨询、售后支持和服务联系入口。'],
+                ['name' => '提交工单', 'file_address' => '/support.html#service-entries', 'description' => '遇到业务问题时快速提交需求并跟进处理进度。'],
+                ['name' => '联系我们', 'file_address' => '/about.html#contact', 'description' => '获取售前咨询、售后支持和服务联系入口。'],
             ]],
-            ['name' => '了解华太云', 'file_address' => '/about.html', 'description' => '了解华太云的服务定位、产品能力和发展方向。', 'children' => [
-                ['name' => '公司简介', 'file_address' => '/about.html', 'description' => '了解华太云的服务定位、产品能力和发展方向。'],
+            ['name' => '关于我们', 'file_address' => '/about.html', 'description' => '了解我们的服务定位、产品能力和发展方向。', 'children' => [
+                ['name' => '公司简介', 'file_address' => '/about.html#introduction', 'description' => '了解我们的服务定位、产品能力和发展方向。'],
                 ['name' => '荣誉资质', 'file_address' => '/about.html', 'description' => '查看平台备案、合规资质和企业服务基础信息。'],
-                ['name' => '最新公告', 'file_address' => '/news.html', 'description' => '获取平台动态、服务通知和重要信息更新。'],
+                ['name' => '最新公告', 'file_address' => '/announce.html', 'description' => '获取平台动态、服务通知和重要信息更新。'],
             ]],
         ];
 

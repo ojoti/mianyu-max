@@ -1,19 +1,4 @@
-/*!
- * huatai 主题 - 首页交互
- *
- * 设计说明：
- *  1. 全部原生 JS，IIFE 包裹，不依赖 jQuery，避免与 V10 的 common.js 冲突
- *  2. 只用 class 切换驱动，视觉表现全部交给 CSS（CSS 里已定义 is-active / is-current）
- *  3. 不绘制 canvas：原站的 .infrastructure-canvas / .network-map-canvas 默认 opacity:0，
- *     只有加 .is-ready 才显示。这里刻意不加，让纯 CSS 的 fallback（.fallback-island、
- *     mainland-map.svg）自动生效 —— 省掉 1.6MB 的 WebGL 依赖
- *  4. 悬浮坞的三个弹窗原站是 Vue 动态渲染的，静态模板里没有 DOM，这里动态创建
- *  5. 数据来源：hero 有 $data.banner 时由模板输出 data-hero-* 驱动；产品「相关产品」
- *     走 GET /console/v1/product?limit=8（优先 window.HT_Products，页面已引入 products-api.js）；
- *     反馈 / 咨询走 POST /console/v1/feedback、/console/v1/consult；
- *     联系方式读取 public/header.html 注入的 #ht-config（data-tel / data-mail /
- *     data-service-link / data-service-qr），并用 GET /console/v1/common 兜底。
- */
+/* huatai: shared navigation, homepage and support forms. */
 (function () {
   'use strict';
 
@@ -36,10 +21,6 @@
   /* ------------------------------------------------------------------
    * 0. V10 接口公共能力：登录 token / 公共配置 / JSON POST
    * ---------------------------------------------------------------- */
-  var COMMON = null;          // GET /console/v1/common 的 data
-  var commonXhr = null;
-  var commonQueue = [];
-
   function getToken() {
     try { return localStorage.getItem('jwt') || ''; } catch (e) { return ''; }
   }
@@ -49,49 +30,35 @@
     if (token) xhr.setRequestHeader('Authorization', 'Bearer ' + token);
   }
 
-  function loadCommon(cb) {
-    if (COMMON) { if (cb) cb(COMMON); return; }
-    if (cb) commonQueue.push(cb);
-    if (commonXhr) return;
-    var xhr = new XMLHttpRequest();
-    commonXhr = xhr;
-    function done() {
-      commonXhr = null;
-      var queue = commonQueue;
-      commonQueue = [];
-      queue.forEach(function (fn) { try { fn(COMMON); } catch (e) {} });
-    }
-    xhr.onreadystatechange = function () {
-      if (xhr.readyState !== 4) return;
-      var res = null;
-      try { res = JSON.parse(xhr.responseText); } catch (e) {}
-      COMMON = (res && res.data) ? res.data : {};
-      done();
-    };
-    xhr.onerror = function () { COMMON = {}; done(); };
-    xhr.open('GET', '/console/v1/common', true);
-    xhr.send();
-  }
-
   /* POST JSON，回调 (errMsg, res)；成功时 status === 200 */
   function postJSON(url, payload, cb) {
     var xhr = new XMLHttpRequest();
     xhr.open('POST', url, true);
     xhr.setRequestHeader('Content-Type', 'application/json');
     setAuthHeader(xhr);
-    xhr.onreadystatechange = function () {
-      if (xhr.readyState !== 4) return;
+    xhr.timeout = 15000;
+    xhr.onload = function () {
       var res = null;
       try { res = JSON.parse(xhr.responseText); } catch (e) {}
       if (!res) { cb('网络异常，请稍后重试'); return; }
       if (res.status === 200) { cb(null, res); return; }
       cb(res.msg || '提交失败，请稍后重试');
     };
-    xhr.onerror = function () { cb('网络异常，请稍后重试'); };
+    xhr.onerror = xhr.ontimeout = function () { cb('网络异常，请稍后重试'); };
     xhr.send(JSON.stringify(payload));
   }
 
-  /* #ht-config：public/header.html 由服务端注入，common 作为兜底 */
+  var common = {};
+
+  function webUrl(value, fallback) {
+    if (!value) return fallback;
+    try {
+      var url = new URL(value, location.origin);
+      if (url.protocol === 'http:' || url.protocol === 'https:') return url.href;
+    } catch (e) { /* 配置不完整 */ }
+    return fallback;
+  }
+
   function contactConfig() {
     var el = document.getElementById('ht-config');
     var cfg = {
@@ -100,11 +67,12 @@
       serviceLink: el ? (el.getAttribute('data-service-link') || '') : '',
       qr: el ? (el.getAttribute('data-service-qr') || '') : ''
     };
-    var common = COMMON || {};
     if (!cfg.tel) cfg.tel = common.enterprise_telephone || '';
     if (!cfg.mail) cfg.mail = common.enterprise_mailbox || '';
     if (!cfg.serviceLink) cfg.serviceLink = common.online_customer_service_link || '';
     if (!cfg.qr) cfg.qr = common.enterprise_qrcode || '';
+    cfg.serviceLink = webUrl(cfg.serviceLink, '');
+    cfg.qr = webUrl(cfg.qr, '');
     return cfg;
   }
 
@@ -118,13 +86,16 @@
 
     btn.addEventListener('click', function () {
       var open = menu.classList.toggle('is-open');
+      menu.hidden = !open;
       btn.classList.toggle('active', open);
+      btn.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
 
     // 左侧分类切换右侧面板
     var cats = $$('.mobile-menu-category');
     var panels = $$('.mobile-menu-panel');
+    if (cats.length) cats[0].classList.add('active');
     cats.forEach(function (cat, i) {
       cat.addEventListener('click', function () {
         cats.forEach(function (c) { c.classList.remove('active'); });
@@ -139,230 +110,57 @@
     }
   }
 
-  /* ------------------------------------------------------------------
-   * 1.5 Hero 轮播：tab 切换文案 + 背景图/视频 + 自动播放
-   *     有 $data.banner 时：图片/标题/链接来自模板输出的 banner 数据
-   *     无 banner 时：沿用主题内置 5 张静态轮播文案（链接均为本站白名单页面）
-   * ---------------------------------------------------------------- */
-  var HERO_SLIDES = [
-    { title: '降本增效', eyebrow: '轻量上云', headline: '降本增效 · 敏捷开服',
-      summary: '围绕中小业务、开发测试和官网部署，提供可快速交付的云服务器组合，让资源上线更轻、更快。',
-      primaryText: '查看活动', primaryPath: '/activities.html',
-      secondaryText: '选购云服务器', secondaryPath: '/cart/goodsList.htm' },
-    { title: 'SCDN 加速', eyebrow: 'SCDN · 内容分发网络', headline: 'SCDN · 加速与防护同行',
-      summary: '面向中国大陆业务，将内容分发与 URL 级 DC 防护结合，统一管理加速域名、流量用量和服务套餐。',
-      primaryText: '选购 SCDN 套餐', primaryPath: '/products.html',
-      secondaryText: 'SCDN 控制中心', secondaryPath: '/home.htm' },
-    { title: '高效计算', eyebrow: '企业计算', headline: '高效计算 · 快速建站',
-      summary: '覆盖云服务器、物理服务器和安全能力，适配企业门户、业务系统、跨境访问等常见场景。',
-      primaryText: '查看方案', primaryPath: '/solutions.html',
-      secondaryText: '立即选购', secondaryPath: '/cart/goodsList.htm' },
-    { title: '云端智造', eyebrow: '开云不难', headline: '云端智造 · 未来可期',
-      summary: '用弹性计算和智能运维统一承载企业业务，降低上云门槛，让每个团队都能稳定、快速地构建应用。',
-      primaryText: '立即体验', primaryPath: '/products.html',
-      secondaryText: '查看方案', secondaryPath: '/solutions.html' },
-    { title: '安全运维', eyebrow: '安全托管', headline: '安全运维 · 稳定可靠',
-      summary: '围绕服务器托管、访问控制和运维响应，提供从基础资源到持续服务的完整保障。',
-      primaryText: '了解托管', primaryPath: '/products.html',
-      secondaryText: '提交工单', secondaryPath: '/support.html' }
-  ];
-
   function initHeroCarousel() {
     var section = $('.hero-section');
     if (!section) return;
-    var tabs = $$('.hero-tab', section);
-    var videos = $$('.hero-bg-video', section);
     var images = $$('.hero-bg-image', section);
-    var copy = $('.hero-copy', section);
-    if (!tabs.length || !copy) return;
-
-    var eyebrow = $('.eyebrow', copy);
-    var h1 = $('h1', copy);
-    var desc = $('.hero-description', copy);
-    var cta = $('.hero-cta', copy);
-    var ctaText = cta ? cta.firstChild : null; // 文本节点 "查看活动 "
-    var mobileIndex = $('.hero-mobile-index', section);
-    var DURATION = 8000;
-    var timer = null;
-    var current = 0;
-
-    // banner 模式：模板在 .hero-bg-image 上输出 data-hero-title/-url/-desc
-    var bannerMode = !!(images.length && images[0].hasAttribute('data-hero-title'));
-    // 后台 banner 链接可能不带前导 /，归一化后再用，避免相对路径跳错目录
-    function normUrl(u) {
-      u = String(u || '');
-      if (!u) return '/products.html';
-      if (/^[a-z][a-z0-9+.-]*:/i.test(u) || u.charAt(0) === '/') return u;
-      return '/' + u;
-    }
-    var slides = bannerMode ? images.map(function (img) {
-      return {
-        title: img.getAttribute('data-hero-title') || '',
-        eyebrow: eyebrow ? eyebrow.textContent.trim() : '',
-        headline: img.getAttribute('data-hero-title') || '',
-        summary: img.getAttribute('data-hero-desc') || (desc ? desc.textContent.trim() : ''),
-        primaryText: '了解详情',
-        primaryPath: normUrl(img.getAttribute('data-hero-url') || '/products.html')
-      };
-    }) : HERO_SLIDES;
-
-    var total = tabs.length;
-
-    var videoOK = window.matchMedia('(min-width:821px)').matches &&
-                  !(navigator.connection && navigator.connection.saveData);
-
-    function playVideo(i) {
-      videos.forEach(function (v, j) {
-        var on = (j === i) && videoOK && v.getAttribute('data-src');
-        v.classList.toggle('active', !!on);
-        if (on) {
-          if (!v.getAttribute('src')) v.setAttribute('src', v.getAttribute('data-src'));
-          var p = v.play();
-          if (p && p.catch) p.catch(function () {});
-        } else {
-          v.pause();
-        }
-      });
-      images.forEach(function (img, j) {
-        img.classList.toggle('active', j === i);
-      });
-    }
-
-    function activate(i, user) {
-      current = ((i % total) + total) % total;
-      tabs.forEach(function (t, j) {
-        var on = j === current;
-        t.classList.toggle('active', on);
-        t.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      // 进度条只存在于 active tab（同原站 v-if）：移动元素以重跑 CSS 动画
-      var prog = $('.hero-tab-progress', section);
-      var track = $('.hero-tab-track', tabs[current]);
-      if (prog && track && prog.parentNode !== track) track.appendChild(prog);
-      var d = slides[current];
-      if (d) {
-        if (!bannerMode && eyebrow && d.eyebrow) eyebrow.textContent = d.eyebrow;
-        if (h1) h1.textContent = d.headline || d.title || '';
-        if (desc) desc.textContent = d.summary || '';
-        if (cta) {
-          cta.setAttribute('href', d.primaryPath || '/products.html');
-          if (ctaText && ctaText.nodeType === 3) ctaText.nodeValue = (d.primaryText || '了解详情') + ' ';
-        }
-        section.style.setProperty('--hero-active-index', current);
-      }
-      if (mobileIndex) mobileIndex.textContent = pad2(current + 1) + ' / ' + pad2(total);
-      playVideo(current);
-      restart(user);
-    }
-
-    function restart(user) {
-      if (timer) { clearInterval(timer); timer = null; }
-      // 用户点击后 16s 再恢复自动轮播，避免刚点完就被跳走
-      timer = setInterval(function () { activate(current + 1); }, user ? 16000 : DURATION);
-    }
-
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { activate(i, true); });
-    });
-    var prev = $('.hero-arrow-left', section);
-    var next = $('.hero-arrow-right', section);
-    if (prev) prev.addEventListener('click', function () { activate(current - 1, true); });
-    if (next) next.addEventListener('click', function () { activate(current + 1, true); });
-
-    // 暂停/播放轮播（.is-hero-paused 样式原站 CSS 已带）
+    if (!images.length) return;
+    var tabs = $$('.hero-tab', section);
+    var title = $('h1', section);
+    var defaultTitle = title.textContent;
+    var cta = $('.hero-cta', section);
+    var counter = $('.hero-mobile-index', section);
     var playback = $('.hero-playback', section);
-    var paused = false;
-    if (playback) {
-      playback.addEventListener('click', function () {
-        paused = !paused;
-        section.classList.toggle('is-hero-paused', paused);
-        playback.setAttribute('aria-pressed', paused ? 'true' : 'false');
-        playback.setAttribute('aria-label', paused ? '播放轮播' : '暂停轮播');
-        if (paused) {
-          if (timer) { clearInterval(timer); timer = null; }
-          videos.forEach(function (v) { v.pause(); });
-        } else {
-          playVideo(current);
-          restart();
-        }
+    var current = 0, paused = false, timer;
+
+    function schedule() {
+      clearTimeout(timer);
+      if (images.length > 1 && !paused && !document.hidden) {
+        timer = setTimeout(function () { activate(current + 1); }, 8000);
+      }
+    }
+
+    function activate(index) {
+      current = (index + images.length) % images.length;
+      images.forEach(function (image, i) { image.classList.toggle('active', i === current); });
+      tabs.forEach(function (tab, i) {
+        tab.classList.toggle('active', i === current);
+        tab.setAttribute('aria-pressed', String(i === current));
       });
+      var image = images[current];
+      title.textContent = image.dataset.heroTitle || defaultTitle;
+      var target = webUrl(image.dataset.heroUrl, '');
+      cta.href = target || '/products.html';
+      cta.textContent = target ? '了解详情' : '查看产品';
+      if (counter) counter.textContent = pad2(current + 1) + ' / ' + pad2(images.length);
+      schedule();
     }
 
     activate(0);
-  }
-
-  /* ------------------------------------------------------------------
-   * 1.6 产品体验 4 Tab 的「相关产品」：GET /console/v1/product?limit=8
-   *     每个 Tab 取 2 个商品（8 个商品正好分完），保留最后一条非商品栏目链接；
-   *     接口为空 / 失败时保留模板里的静态链接（不出现空白）
-   * ---------------------------------------------------------------- */
-  var PRODUCTS_PER_TAB = 2;
-
-  function productBuyUrl(p) {
-    if (window.HT_Products && typeof window.HT_Products.buyUrl === 'function') {
-      return window.HT_Products.buyUrl(p);
-    }
-    return '/cart/goods.htm?id=' + encodeURIComponent(p.id);
-  }
-
-  function productPriceText(p, currency) {
-    if (window.HT_Products && typeof window.HT_Products.formatPrice === 'function') {
-      return window.HT_Products.formatPrice(p);
-    }
-    var prefix = (currency && currency.prefix) || '¥';
-    return prefix + (p.price || '');
-  }
-
-  function initProductLinks() {
-    var boxes = $$('.experience-related-links');
-    if (!boxes.length) return;
-
-    function apply(data) {
-      // products-api.js 的 fetch 会顺带返回 /console/v1/common 配置，直接复用给反馈/咨询
-      if (!COMMON && data && data.config) COMMON = data.config;
-      var list = (data && data.list) ? data.list : [];
-      if (!list.length) return; // 空数据：保留静态回退
-      var currency = data.currency || null;
-      boxes.forEach(function (box, i) {
-        var anchors = $$('a', box);
-        if (!anchors.length) return;
-        var items = list.slice(i * PRODUCTS_PER_TAB, i * PRODUCTS_PER_TAB + PRODUCTS_PER_TAB);
-        if (!items.length) return;
-        var sample = anchors[0];
-        var arrow = sample.querySelector('svg');
-        var frag = document.createDocumentFragment();
-        items.forEach(function (p) {
-          var a = document.createElement('a');
-          a.className = sample.className;
-          a.href = productBuyUrl(p);
-          a.title = p.name +
-            (p.description ? ' · ' + p.description : '') +
-            (p.price ? ' · ' + productPriceText(p, currency) : '');
-          a.setAttribute('aria-label', '了解 ' + p.name);
-          a.innerHTML = escapeHtml(p.name) + (arrow ? ' ' + arrow.outerHTML : '');
-          frag.appendChild(a);
-        });
-        // 保留原最后一条栏目链接（如企业建站套餐 / 技术支持，非商品）
-        if (anchors.length > PRODUCTS_PER_TAB) frag.appendChild(anchors[anchors.length - 1]);
-        box.innerHTML = '';
-        box.appendChild(frag);
-      });
-    }
-
-    if (window.HT_Products && typeof window.HT_Products.fetch === 'function') {
-      window.HT_Products.fetch({ limit: 8 }).then(apply).catch(function () {});
-      return;
-    }
-    // 兜底：products-api.js 未加载时自行请求（同一接口，返回结构一致）
-    var xhr = new XMLHttpRequest();
-    xhr.open('GET', '/console/v1/product?page=1&limit=8', true);
-    xhr.onreadystatechange = function () {
-      if (xhr.readyState !== 4) return;
-      var res = null;
-      try { res = JSON.parse(xhr.responseText); } catch (e) {}
-      if (res && res.status === 200 && res.data) apply(res.data);
-    };
-    xhr.send();
+    if (images.length < 2) return;
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { activate(i); });
+    });
+    $('.hero-arrow-left', section).addEventListener('click', function () { activate(current - 1); });
+    $('.hero-arrow-right', section).addEventListener('click', function () { activate(current + 1); });
+    playback.addEventListener('click', function () {
+      paused = !paused;
+      playback.setAttribute('aria-pressed', String(paused));
+      playback.setAttribute('aria-label', paused ? '播放轮播' : '暂停轮播');
+      $('path', playback).setAttribute('d', paused ? 'M5 3l7 5-7 5Z' : 'M5 3v10M11 3v10');
+      schedule();
+    });
+    document.addEventListener('visibilitychange', schedule);
   }
 
   /* ------------------------------------------------------------------
@@ -524,7 +322,7 @@
     if (cfg.serviceLink) {
       links += contactLinkHtml(cfg.serviceLink, true,
         'M12 3c-4.4 0-8 3.1-8 7 0 2.2 1.2 4.2 3 5.5V21l3.2-1.8c.6.1 1.2.2 1.8.2 4.4 0 8-3.1 8-7s-3.6-7-8-7Z',
-        '在线咨询', '7×24 小时在线');
+        '在线咨询', '联系客服');
     }
     if (cfg.mail) {
       links += contactLinkHtml('mailto:' + cfg.mail, false,
@@ -540,20 +338,11 @@
         '<button type="button" class="service-panel-button" data-action="consult">提交咨询需求</button>'
       );
     } else if (kind === 'customer') {
-      var qr = cfg.qr || '/web/huatai/assets/img/gzh.jpg';
       box.insertAdjacentHTML('beforeend',
         '<h3 class="service-popover-heading">在线客服</h3>' +
-        '<p class="service-popover-intro">扫码或点击下列方式，快速接入人工客服。</p>' +
-        '<div class="service-qr">' +
-        '<img src="' + escapeHtml(qr) + '" alt="客服二维码">' +
-        '<div><strong>微信扫码咨询</strong><p>工作日 9:00-18:00 实时响应，非工作时间留言次日处理。</p></div>' +
-        '</div>' +
-        '<div class="service-contact-details">' +
-        (cfg.tel ? '<div><dt>服务热线</dt><dd><a href="tel:' + escapeHtml(cfg.tel) + '">' +
-          escapeHtml(cfg.tel) + '</a></dd></div>' : '') +
-        (cfg.mail ? '<div><dt>电子邮箱</dt><dd><a href="mailto:' + escapeHtml(cfg.mail) + '">' +
-          escapeHtml(cfg.mail) + '</a></dd></div>' : '') +
-        '</div>'
+        (cfg.qr ? '<div class="service-qr"><img src="' + escapeHtml(cfg.qr) + '" alt="客服二维码"></div>' : '') +
+        (links ? '<div class="service-contact-links">' + links + '</div>' :
+          '<a href="/support.html" class="service-panel-button">前往服务中心</a>')
       );
     } else {
       box.insertAdjacentHTML('beforeend',
@@ -676,7 +465,7 @@
       if (!description) { formError(mask, '请填写反馈内容'); return; }
 
       setSubmitState(mask, true);
-      loadCommon(function (common) {
+      window.HT_API.common().then(function (common) {
         var types = (common && common.feedback_type) ? common.feedback_type : [];
         var type = types.length ? parseInt(types[0].id, 10) : 0;
         if (!type) {
@@ -768,6 +557,8 @@
   }
 
   function initServiceDock() {
+    if (!$('.service-dock')) return;
+    window.HT_API.common().then(function (data) { common = data; });
     var map = {
       'service-consult-panel': 'consult',
       'service-customer-panel': 'customer',
@@ -831,29 +622,6 @@
   }
 
   /* ------------------------------------------------------------------
-   * 5.5 镜像过渡页：隐藏 iframe 里烘焙的旧导航（父页已有固定导航）
-   * ---------------------------------------------------------------- */
-  function initMirrorFrames() {
-    var frame = document.getElementById('mirror-frame');
-    if (!frame) return;
-    function strip() {
-      try {
-        var doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
-        if (!doc) return;
-        ['.website-header', '.mobile-header', '.mobile-menu', '.mobile-tabbar'].forEach(function (sel) {
-          var el = doc.querySelector(sel);
-          if (el) el.style.display = 'none';
-        });
-        if (doc.body) doc.body.style.paddingTop = '0px';
-        var shell = doc.querySelector('.website-shell');
-        if (shell) shell.style.paddingTop = '0px';
-      } catch (e) { /* 同源异常时静默跳过 */ }
-    }
-    frame.addEventListener('load', strip);
-    if (frame.contentDocument && frame.contentDocument.readyState !== 'loading') strip();
-  }
-
-  /* ------------------------------------------------------------------
    * 5.6 暗色模式切换（.theme-action）
    * ---------------------------------------------------------------- */
   function initThemeToggle() {
@@ -861,15 +629,20 @@
     if (!btns.length) return;
     function apply(theme) {
       document.documentElement.setAttribute('arco-theme', theme);
+      document.documentElement.style.colorScheme = theme;
       document.body.setAttribute('arco-theme', theme);
       var shell = document.querySelector('.website-shell');
       if (shell) shell.classList.toggle('dark-theme', theme === 'dark');
-      try { localStorage.setItem('arco-theme', theme); } catch (e) { /* 隐私模式忽略 */ }
+      btns.forEach(function (btn) {
+        btn.setAttribute('aria-label', theme === 'dark' ? '切换浅色模式' : '切换深色模式');
+      });
     }
+    try { if (localStorage.getItem('arco-theme') === 'dark') apply('dark'); } catch (e) {}
     Array.prototype.forEach.call(btns, function (btn) {
       btn.addEventListener('click', function () {
-        var dark = document.documentElement.getAttribute('arco-theme') === 'dark' || document.body.getAttribute('arco-theme') === 'dark';
-        apply(dark ? 'light' : 'dark');
+        var theme = document.documentElement.getAttribute('arco-theme') === 'dark' ? 'light' : 'dark';
+        apply(theme);
+        try { localStorage.setItem('arco-theme', theme); } catch (e) {}
       });
     });
   }
@@ -897,7 +670,7 @@
     function close() { overlay.classList.remove('is-open'); }
     function go() {
       var q = input.value.trim();
-      if (q) location.href = '/plugin/26/helpTotal.htm?keywords=' + encodeURIComponent(q);
+      if (q) location.href = '/document.html?keywords=' + encodeURIComponent(q);
     }
     btn.addEventListener('click', function () { open(); });
     overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
@@ -907,39 +680,18 @@
   }
 
   /* ------------------------------------------------------------------
-   * 5.8 站点名称/LOGO 读系统配置（后台 website_name / official_website_logo）
-   * ---------------------------------------------------------------- */
-  function initSiteName() {
-    var els = document.querySelectorAll('[data-site-name]');
-    if (!els.length) return;
-    var name = '';
-    try {
-      var d = JSON.parse(localStorage.getItem('common_set_before') || '{}');
-      name = d.website_name || '';
-    } catch (e) { /* 忽略 */ }
-    if (!name) return;
-    Array.prototype.forEach.call(els, function (e) { e.textContent = name; });
-  }
-
-
-  /* ------------------------------------------------------------------
    * 6. 启动
    * ---------------------------------------------------------------- */
   function boot() {
-    // /console/v1/common 由 initProductLinks 随商品接口一并取回（见 apply）；
-    // 反馈 / 咨询提交时会再按需 loadCommon，避免重复请求公共配置
     try { initHeroCarousel(); } catch (e) { console.warn('[huatai] hero', e); }
     try { initMobileMenu(); } catch (e) { console.warn('[huatai] mobile menu', e); }
     try { initScenarioCards(); } catch (e) { console.warn('[huatai] scenario', e); }
     try { initExperienceTabs(); } catch (e) { console.warn('[huatai] experience tabs', e); }
-    try { initProductLinks(); } catch (e) { console.warn('[huatai] products', e); }
     try { initNetworkRegions(); } catch (e) { console.warn('[huatai] network regions', e); }
     try { initServiceDock(); } catch (e) { console.warn('[huatai] service dock', e); }
     try { initCtaVideo(); } catch (e) { console.warn('[huatai] cta video', e); }
-    try { initMirrorFrames(); } catch (e) { console.warn('[huatai] mirror frames', e); }
     try { initThemeToggle(); } catch (e) { console.warn('[huatai] theme toggle', e); }
     try { initSearchOverlay(); } catch (e) { console.warn('[huatai] search overlay', e); }
-    try { initSiteName(); } catch (e) { console.warn('[huatai] site name', e); }
   }
 
   if (document.readyState === 'loading') {

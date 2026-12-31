@@ -18,7 +18,7 @@
     <div id="regist" class="qz-page qz-regist" v-cloak>
       <main class="qz-main">
         <section class="qz-card">
-          <h2>注册华太云账号</h2>
+          <h2>注册{{commonData.website_name}}账号</h2>
           <p class="qz-sub">使用手机号或邮箱创建客户中心账号</p>
 
           <!-- 手机 / 邮箱 -->
@@ -142,7 +142,7 @@
         </section>
       </main>
 
-      <footer class="qz-footer">华太云 版权所有</footer>
+      <footer class="qz-footer">{{commonData.copyright_info || commonData.website_name}}</footer>
 
       <!-- 验证码 -->
       <captcha-dialog ref="captcha" :is-show-captcha="isShowCaptcha" captcha-id="regist-captcha"

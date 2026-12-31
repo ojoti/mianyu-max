@@ -1,56 +1,5 @@
-/*!
- * huatai 主题 - 商品数据模块（对接 V10 控制器公开接口）
- * v1.4.0
- *
- * 数据来源：GET /console/v1/product?page=1&limit=8     商品列表（公开接口，无需登录）
- *           GET /console/v1/common                    公共配置（币种前缀/后缀）
- *
- * 用法：
- *   <script src="/web/huatai/js/products-api.js?v=1.4.0"></script>
- *
- *   // 1) 完整渲染（products.html）：按主题现有 core-product-card 结构渲染
- *   HT_Products.render(document.getElementById('ht-core-products'), { variant: 'core', limit: 8 });
- *
- *   // 2) 只要数据（index.html 的相关产品文字链）
- *   HT_Products.fetch({ limit: 8 }).then(function (res) {
- *     res.list.forEach(function (p) { console.log(p.name, HT_Products.buyUrl(p), HT_Products.formatPrice(p)); });
- *   });
- *
- * 说明：
- *   - 接口字段真实可用：id / name / description / price / cycle / product_group_name_first /
- *     product_group_name_second / module / recommend。没有区域、规格、带宽等字段，因此不编造参数，
- *     卡片只展示接口里真实存在的字段。
- *   - 没有依赖，原生 XHR + Promise；失败时渲染空态（不弹 alert，不白屏）。
- */
 (function (global) {
   'use strict';
-
-  var API = '/console/v1/product';
-  var COMMON_API = '/console/v1/common';
-  var TIMEOUT = 15000;
-
-  var configCache = null;
-
-  function req(url) {
-    return new Promise(function (resolve, reject) {
-      var x = new XMLHttpRequest();
-      x.open('GET', url, true);
-      x.timeout = TIMEOUT;
-      x.onreadystatechange = function () {
-        if (x.readyState !== 4) return;
-        if (x.status >= 200 && x.status < 300) {
-          var json;
-          try { json = JSON.parse(x.responseText); } catch (e) { reject(new Error('接口返回不是合法 JSON')); return; }
-          resolve(json);
-        } else {
-          reject(new Error('HTTP ' + x.status));
-        }
-      };
-      x.onerror = function () { reject(new Error('网络错误')); };
-      x.ontimeout = function () { reject(new Error('请求超时')); };
-      x.send();
-    });
-  }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -58,40 +7,28 @@
     });
   }
 
-  function getConfig() {
-    if (!configCache) {
-      configCache = req(COMMON_API).then(function (res) {
-        return (res && res.data) || {};
-      }).catch(function () {
-        return {};
-      });
-    }
-    return configCache;
-  }
-
   function currency(cfg) {
     cfg = cfg || {};
     return {
-      prefix: cfg.currency_prefix == null || cfg.currency_prefix === '' ? '¥' : String(cfg.currency_prefix),
+      prefix: cfg.currency_prefix == null ? '' : String(cfg.currency_prefix),
       suffix: cfg.currency_suffix == null ? '' : String(cfg.currency_suffix)
     };
   }
 
   function formatPrice(p, cfgOrCur) {
     var cur = cfgOrCur && cfgOrCur.prefix !== undefined ? cfgOrCur : currency(cfgOrCur);
-    var price = p && p.price != null && p.price !== '' ? Number(p.price) : null;
-    if (price === null || isNaN(price)) return '价格咨询';
-    return cur.prefix + price.toFixed(2) + cur.suffix;
+    var raw = p && p.price;
+    if ((typeof raw !== 'string' && typeof raw !== 'number') || !String(raw).trim() ||
+        !isFinite(Number(raw)) || Number(raw) < 0) return '价格咨询';
+    return (cur.prefix || '') + Number(raw).toFixed(2) + (cur.suffix || '');
   }
 
   function buyUrl(p) {
-    return '/cart/goods.htm?id=' + encodeURIComponent(p && p.id != null ? p.id : '');
+    return p && /^[1-9]\d*$/.test(p.id) ? '/cart/goods.htm?id=' + encodeURIComponent(p.id) : '/cart/goodsList.htm';
   }
 
   function cycleText(p) {
-    if (!p) return '';
-    var c = p.cycle ? String(p.cycle) : '';
-    return c;
+    return p && p.cycle ? String(p.cycle) : '';
   }
 
   function groupText(p) {
@@ -110,80 +47,92 @@
     }
     if (opts.keywords) qs += '&keywords=' + encodeURIComponent(opts.keywords);
 
-    return Promise.all([req(API + qs), getConfig()]).then(function (r) {
-      var data = (r[0] && r[0].data) || {};
+    return Promise.all([global.HT_API.list('/console/v1/product' + qs), global.HT_API.common()]).then(function (r) {
+      var data = r[0];
       var cfg = r[1] || {};
       return {
-        list: data.list || [],
-        count: data.count || 0,
+        list: data.list.filter(function (p) {
+          return p && /^[1-9]\d*$/.test(p.id) && typeof p.name === 'string' && p.name.trim();
+        }),
+        count: Number(data.count) || data.list.length,
+        pageSize: data.list.length,
         currency: currency(cfg),
         config: cfg
       };
     });
   }
 
-  /* ---------------- core 卡片（products.html 的 .core-product-grid 结构） ----------------
-   * 主题 site-rich.css 是 scoped 样式，节点必须带 data-v-51ad43f6 才有样式。
-   */
-  var SV = '0 0 48 48';
-  function factItem(text) {
-    return '<li data-v-51ad43f6=""><svg viewBox="' + SV + '" fill="none" stroke="currentColor" stroke-width="4">' +
-      '<path d="M16 22v-4a8 8 0 1 1 16 0v4M12 22h24v16H12zM20 30h8"/></svg>' + esc(text) + '</li>';
-  }
-
   function coreCard(p, cur) {
-    var facts = [];
-    if (groupText(p)) facts.push(groupText(p));
-    if (cycleText(p)) facts.push('计费周期：' + cycleText(p));
-    if (p.module) facts.push('交付方式：' + p.module);
-
-    var factsHtml = facts.length
-      ? '<ul data-v-51ad43f6="" class="core-product-facts" aria-label="套餐信息">' + facts.map(factItem).join('') + '</ul>'
-      : '';
-
-    var specs = [];
-    if (p.product_group_name_first) specs.push(['产品分类', p.product_group_name_first]);
-    if (p.product_group_name_second) specs.push(['产品分组', p.product_group_name_second]);
-    if (cycleText(p)) specs.push(['计费周期', cycleText(p)]);
-    var specsHtml = specs.length
-      ? '<dl data-v-51ad43f6="" class="core-product-specs">' + specs.map(function (s) {
-          return '<div data-v-51ad43f6=""><dt data-v-51ad43f6="">' + esc(s[0]) + '</dt>' +
-            '<dd data-v-51ad43f6="">' + esc(s[1]) + '</dd></div>';
-        }).join('') + '</dl>'
-      : '';
-
-    var name = p.name || '未命名商品';
-    var desc = p.description || '';
-
-    return '<article data-v-51ad43f6="" class="core-product-card" data-product-id="' + esc(p.id) + '">' +
-      '<div data-v-51ad43f6="" class="core-product-header">' +
-      '<h3 data-v-51ad43f6="">' + esc(name) + '</h3>' +
-      (desc ? '<p data-v-51ad43f6="">' + esc(desc) + '</p>' : '') +
-      factsHtml +
-      '</div>' +
-      '<div data-v-51ad43f6="" class="core-product-body">' +
-      specsHtml +
-      '<div data-v-51ad43f6="" class="core-product-purchase">' +
-      '<span data-v-51ad43f6="" class="core-product-price">' +
-      '<small data-v-51ad43f6="">' + esc(cur.prefix) + '</small>' +
-      '<strong data-v-51ad43f6="">' + (p.price != null && p.price !== '' ? esc(Number(p.price).toFixed(2)) : '--') + '</strong>' +
-      (cur.suffix ? '<small data-v-51ad43f6="" class="price-unit">' + esc(cur.suffix) + '</small>' : '') +
-      '</span>' +
-      '<a data-v-51ad43f6="" href="' + esc(buyUrl(p)) + '" aria-label="立即购买' + esc(name) + '">立即购买</a>' +
-      '</div>' +
-      '</div>' +
-      '</article>';
+    var specs = [
+      ['产品分类', p.product_group_name_first],
+      ['产品分组', p.product_group_name_second],
+      ['计费周期', cycleText(p)]
+    ].filter(function (pair) { return pair[1]; }).map(function (pair) {
+      return '<div><dt>' + pair[0] + '</dt><dd>' + esc(pair[1]) + '</dd></div>';
+    }).join('');
+    return '<article class="core-product-card" data-product-id="' + esc(p.id) + '">' +
+      '<div class="core-product-header"><h3>' + esc(p.name) + '</h3>' +
+      (p.description ? '<p>' + esc(p.description) + '</p>' : '') + '</div>' +
+      '<div class="core-product-body"><dl class="core-product-specs">' + specs + '</dl>' +
+      '<div class="core-product-purchase"><span class="core-product-price"><strong>' +
+      esc(formatPrice(p, cur)) + '</strong></span>' +
+      '<a href="' + buyUrl(p) + '" aria-label="立即购买' + esc(p.name) + '">立即购买</a>' +
+      '</div></div></article>';
   }
 
   function emptyHtml(text, extra) {
     return '<div class="core-product-empty ht-empty">' +
       '<strong>暂无可展示的商品</strong>' +
-      '<span>' + esc(text || '后台还没有上架商品，或当前筛选条件下没有商品。') + '</span>' +
+      '<span>' + esc(text || '当前暂无上架商品。') + '</span>' +
       (extra || '<a href="/cart/goodsList.htm">查看全部产品 →</a>') +
       '</div>';
   }
 
-  /* ---------------- 通用渲染 ---------------- */
+  // 推荐标记是商品字段，不是独立接口。跳过无推荐的批次，不重复展示已加载的商品。
+  function activityProducts(container, groupId) {
+    var page = 1;
+    var received = 0;
+    var seen = new Set();
+    var more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'sr-button ht-activity-more';
+    container.after(more);
+    container.textContent = '';
+
+    async function load() {
+      more.disabled = true;
+      more.textContent = '正在加载商品…';
+      try {
+        var hasMore, items;
+        do {
+          var result = await fetchProducts({groupId: groupId, page: page, limit: 100});
+          var before = seen.size;
+          items = result.list.filter(function (product) {
+            var id = String(product.id);
+            if (seen.has(id)) return false;
+            seen.add(id);
+            return groupId || Number(product.recommend) === 1;
+          });
+          received += result.pageSize;
+          page++;
+          hasMore = received < result.count && seen.size > before;
+        } while (hasMore && !items.length);
+        container.insertAdjacentHTML('beforeend', items.map(function (p) {
+          return coreCard(p, result.currency);
+        }).join(''));
+        if (!container.children.length) container.innerHTML = emptyHtml('暂无推荐商品。');
+        more.hidden = !hasMore;
+        more.textContent = '加载更多';
+      } catch (error) {
+        more.textContent = '商品加载失败，重新加载';
+      } finally {
+        more.disabled = false;
+      }
+    }
+    more.addEventListener('click', load);
+    load();
+  }
+
   function render(container, opts) {
     if (!container) return Promise.resolve(null);
     opts = opts || {};
@@ -193,7 +142,7 @@
 
     return fetchProducts(opts).then(function (res) {
       var cur = res.currency;
-      var list = res.list || [];
+      var list = res.list;
       if (!list.length) {
         container.innerHTML = emptyHtml(opts.emptyText, opts.emptyExtra);
         return res;
@@ -205,19 +154,14 @@
         var tpl = opts.template || ('<a class="ht-product-card" href="{url}"><strong>{name}</strong>' +
           '<span>{desc}</span><em class="ht-product-price">{price}</em></a>');
         container.innerHTML = list.map(function (p) {
-          return tpl
-            .replace(/\{url\}/g, esc(buyUrl(p)))
-            .replace(/\{name\}/g, esc(p.name || ''))
-            .replace(/\{desc\}/g, esc(p.description || ''))
-            .replace(/\{price\}/g, esc(formatPrice(p, cur)))
-            .replace(/\{id\}/g, esc(p.id))
-            .replace(/\{group\}/g, esc(groupText(p)));
+          var fields = { url: buyUrl(p), name: p.name, desc: p.description, price: formatPrice(p, cur), id: p.id, group: groupText(p) };
+          return tpl.replace(/\{(url|name|desc|price|id|group)\}/g, function (_, key) { return esc(fields[key]); });
         }).join('');
       }
       if (typeof opts.onRendered === 'function') opts.onRendered(res);
       return res;
-    }).catch(function (err) {
-      container.innerHTML = emptyHtml('商品数据加载失败（' + (err && err.message ? err.message : '未知错误') + '），请稍后重试。',
+    }).catch(function () {
+      container.innerHTML = emptyHtml('商品加载失败，请稍后重试。',
         '<button type="button" class="ht-retry">重新加载</button> <a href="/cart/goodsList.htm">查看全部产品 →</a>');
       var btn = container.querySelector('.ht-retry');
       if (btn) btn.addEventListener('click', function () { render(container, opts); });
@@ -253,4 +197,27 @@
     cycleText: cycleText,
     currency: currency
   };
+
+  var grid = document.getElementById('ht-core-products');
+  if (grid) {
+    var group = grid.getAttribute('data-group');
+    if (grid.hasAttribute('data-activity')) activityProducts(grid, group);
+    else render(grid, {groupId: group, limit: 8});
+  }
+
+  var boxes = document.querySelectorAll('.experience-related-links');
+  if (boxes.length) {
+    fetchProducts({limit: boxes.length * 2}).then(function (data) {
+      Array.prototype.forEach.call(boxes, function (box, i) {
+        var items = data.list.slice(i * 2, i * 2 + 2);
+        items.forEach(function (p) {
+          var link = document.createElement('a');
+          link.href = buyUrl(p);
+          link.textContent = p.name;
+          link.title = p.name + ' · ' + formatPrice(p, data.currency);
+          box.insertBefore(link, box.lastElementChild);
+        });
+      });
+    }).catch(function () { /* 保留模板中的产品目录入口。 */ });
+  }
 })(window);

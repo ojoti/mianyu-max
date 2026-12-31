@@ -10,7 +10,8 @@
 .enterprise-capabilities-container { box-sizing: border-box; width: var(--website-content-width, 1200px); margin-right: auto; margin-left: auto; }
 .why-head { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0px, 1fr) minmax(360px, 500px); gap: 72px; align-items: end; margin-bottom: 34px; }
 .why-kicker { display: block; margin-bottom: 16px; color: rgb(102, 112, 133); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; }
-.why-head h2 { max-width: 700px; margin: 0px; color: rgb(16, 24, 40); font-size: clamp(36px, 3.1vw, 52px); font-weight: 500; line-height: 1.18; letter-spacing: -0.035em; }
+.why-head h2 { max-width: 700px; margin: 0; color: rgb(16, 24, 40); font-size: 36px; font-weight: 500; line-height: 1.18; letter-spacing: 0; }
+.why-title-ending { display: inline-block; }
 .why-head h2 em { color: rgb(18, 108, 255); font-style: normal; }
 .why-intro { display: flex; align-items: flex-end; justify-content: flex-end; padding-bottom: 5px; }
 .why-intro > p { max-width: 355px; margin: 0px; color: rgb(89, 106, 130); font-size: 15px; line-height: 1.85; }

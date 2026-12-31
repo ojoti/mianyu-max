@@ -1,92 +1,671 @@
-{include file="header"}
-<link rel="stylesheet" href="/web/huatai/css/mirror-embed.css?v=1.8.1">
-</head>
-
-<body>
-<div class="website-shell">{include file="public/header"}<div class="website-page-content"><div class="page-transition-view"><div class="mirror-embed-wrap"><iframe id="mirror-frame" src="/web/huatai/mirror/site-products/index.html?v=s93-mvi7ur1t" title="产品与服务" scrolling="no" frameborder="0" loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></div></div>
-
-<script>
-/* 1) 主题头部是 position:fixed 的，iframe 内容会被压住，这里按实际头部高度补上顶部间距
-   2) 接收镜像页上报的内容高度 */
-(function () {
-  'use strict';
-  var frame = document.getElementById('mirror-frame');
-  var wrap = document.querySelector('.mirror-embed-wrap');
-  if (!frame) return;
-  function headerHeight() {
-    var h = 0;
-    var list = document.querySelectorAll('.website-header, .mobile-header');
-    for (var i = 0; i < list.length; i++) {
-      var el = list[i];
-      var st = window.getComputedStyle(el);
-      if (!st || st.display === 'none' || st.visibility === 'hidden') continue;
-      var b = el.getBoundingClientRect().height || 0;
-      if (b > h) h = b;
-    }
-    return Math.round(h);
-  }
-  function syncOffset() {
-    if (!wrap) return;
-    var h = headerHeight();
-    if (h > 0 && Math.abs(h - parseInt(wrap.style.paddingTop || '0', 10)) > 1) wrap.style.paddingTop = h + 'px';
-  }
-  function setHeight(h) {
-    h = parseInt(h, 10);
-    if (!h || h < 400) return;
-    if (Math.abs(h + 2 - parseInt(frame.style.height || '0', 10)) > 2) frame.style.height = (h + 2) + 'px';
-  }
-  window.addEventListener('message', function (e) {
-    var d = e && e.data;
-    if (d && d.type === 'mirror-height') setHeight(d.height);
-  });
-  frame.addEventListener('load', function () {
-    try {
-      var d = frame.contentDocument;
-      if (!d || !d.body) return;
-      setHeight(Math.max(d.body.scrollHeight, d.documentElement ? d.documentElement.scrollHeight : 0));
-    } catch (err) {}
-  });
-  syncOffset();
-  window.addEventListener('load', syncOffset);
-  window.addEventListener('resize', syncOffset);
-  setTimeout(syncOffset, 300);
-})();
-</script>
-
-<script>
-(function () {
-  'use strict';
-  var frame = document.getElementById('mirror-frame');
-  if (!frame) return;
-  var last = 0;
-  function innerHeight() {
-    try {
-      var d = frame.contentDocument;
-      if (!d) return 0;
-      var content = d.querySelector('.website-page-content') || d.body;
-      var max = 0;
-      var kids = content.children;
-      for (var i = 0; i < kids.length; i++) {
-        var r = kids[i].getBoundingClientRect();
-        if (!r.height) continue;
-        var st = d.defaultView.getComputedStyle(kids[i]);
-        if (st.position === 'fixed') continue;
-        var b = r.bottom + (d.documentElement.scrollTop || d.body.scrollTop || 0);
-        if (b > max) max = b;
-      }
-      var m = d.querySelector('main');
-      if (m) { var mb = m.getBoundingClientRect().bottom + (d.documentElement.scrollTop || 0); if (mb > max) max = mb; }
-      if (!max) max = d.body.scrollHeight;
-      return Math.max(max, 400) + 16;
-    } catch (e) { return 0; }
-  }
-  function apply() {
-    var h = innerHeight();
-    if (h > 400 && Math.abs(last - h) > 2) { last = h; frame.style.height = h + 'px'; }
-  }
-  frame.addEventListener('load', function () { apply(); setTimeout(apply, 600); setTimeout(apply, 1800); setTimeout(apply, 3500); });
-  window.addEventListener('resize', apply);
-  setInterval(apply, 2000);
-})();
-</script>
-{include file="footer"}
+{include file="public/site-header"}
+<main id="top" class="site-rich-page site-catalog">
+  <section class="sr-hero">
+    <div class="sr-scene is-running">
+      <div class="sr-scene-panorama">
+        <picture class="sr-scene-picture">
+          <source
+            media="(max-width: 640px)"
+            srcset="/web/huatai/mirror/assets/site-assets/banners/products-infrastructure-mobile.webp"
+          />
+          <img
+            src="/web/huatai/mirror/assets/site-assets/banners/products-infrastructure.webp"
+            alt="云服务器、网络与计算资源概念插画"
+            width="3072"
+            height="1024"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+        <div class="sr-scene-effects" data-motion="data" aria-hidden="true">
+          <svg class="sr-scene-circuit" viewBox="0 0 1920 640" fill="none">
+            <g class="sr-scene-tracks">
+              <path d="M980 547 1160 448 1310 530 1624 358 1760 432"></path>
+              <path d="M1100 590 1300 480 1430 552 1740 383"></path>
+            </g>
+            <g class="sr-scene-flow">
+              <path pathLength="100" d="M980 547 1160 448 1310 530 1624 358 1760 432"></path>
+              <path pathLength="100" d="M1100 590 1300 480 1430 552 1740 383"></path>
+            </g>
+            <g class="sr-scene-signals">
+              <circle cx="1190" cy="155" r="4"></circle>
+              <circle cx="1690" cy="258" r="3"></circle>
+              <circle cx="1590" cy="113" r="3"></circle>
+            </g>
+          </svg>
+          <span class="sr-scene-scan"></span>
+          <span class="sr-scene-halo"></span>
+        </div>
+      </div>
+      <div class="sr-scene-wash" aria-hidden="true"></div>
+      <button class="sr-scene-control" type="button" aria-label="暂停背景动态效果" aria-pressed="false">
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M3.5 2v8M8.5 2v8" stroke="currentColor" stroke-width="1.5"></path>
+        </svg>
+        暂停动态
+      </button>
+    </div>
+    <div class="sr-container sr-hero-layout">
+      <div class="sr-hero-copy">
+        <p class="sr-eyebrow">产品与服务</p>
+        <h1>一站式企业云产品矩阵</h1>
+        <p class="sr-hero-description">
+          覆盖云服务器、物理服务器、安全防护、托管服务与增值服务，满足不同阶段的业务需求。
+        </p>
+        <div class="sr-hero-actions">
+          <a href="#resources" class="sr-button">
+            查看产品
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-arrow-right"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+            </svg>
+          </a>
+          <a href="/solutions.html" class="sr-button is-secondary">查看解决方案</a>
+        </div>
+        <ul class="sr-hero-tags">
+          <li>
+            <span aria-hidden="true">✓</span>
+            灵活配置
+          </li>
+          <li>
+            <span aria-hidden="true">✓</span>
+            按需选择
+          </li>
+          <li>
+            <span aria-hidden="true">✓</span>
+            统一管理
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <nav class="sr-page-nav" aria-label="本页导航">
+    <div class="sr-container sr-page-nav-list">
+      <a href="#resources" class="is-active" aria-current="location">核心产品</a>
+      <a href="#guide">选型对比</a>
+      <a href="#experience">使用体验</a>
+      <a href="#scenarios">适用场景</a>
+      <a href="#process">交付流程</a>
+      <a href="#faq">常见问题</a>
+    </div>
+  </nav>
+  <section id="resources" class="sr-section core-products-section">
+    <div class="sr-container core-products-container">
+      <header class="sr-heading">
+        <h2>核心产品</h2>
+        <p>选择适合业务的产品，配置与费用以选购页面为准。</p>
+      </header>
+      <div class="core-product-grid" id="ht-core-products" aria-live="polite">
+        <a class="ht-empty core-product-empty" href="/cart/goodsList.htm">查看全部产品</a>
+      </div>
+      <div class="core-products-footer">
+        <p>展示公开目录价格，最终金额以实际配置和订单为准。</p>
+        <a href="/cart/goodsList.htm">
+          查看全部产品
+          <svg
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            class="arco-icon arco-icon-arrow-right"
+            stroke-width="4"
+            stroke-linecap="butt"
+            stroke-linejoin="miter"
+          >
+            <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section id="guide" class="sr-section sr-band">
+    <div class="sr-container">
+      <header class="sr-heading">
+        <span class="sr-eyebrow">FIND YOUR RIGHT FIT</span>
+        <h2>云服务器，还是物理服务器？</h2>
+        <p>从资源形态、使用方式到业务需求，找到适合当前阶段的计算资源。</p>
+      </header>
+      <div class="comparison-wrap" tabindex="0" role="region" aria-label="云服务器与物理服务器选型对比">
+        <table class="comparison-table">
+          <caption class="sr-only">云服务器和物理服务器的四个选型维度</caption>
+          <thead>
+            <tr>
+              <th scope="col">选型维度</th>
+              <th scope="col">
+                <span>弹性计算</span>
+                云服务器
+              </th>
+              <th scope="col">
+                <span>独享硬件</span>
+                物理服务器
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">资源形态</th>
+              <td>基于虚拟化划分的计算实例，按规格选择资源。</td>
+              <td>整台物理设备独享，按硬件配置选择资源。</td>
+            </tr>
+            <tr>
+              <th scope="row">典型场景</th>
+              <td>企业官网、业务系统、开发测试及多实例部署。</td>
+              <td>持续高负载、专用环境和对硬件隔离有要求的业务。</td>
+            </tr>
+            <tr>
+              <th scope="row">配置关注</th>
+              <td>vCPU、内存、云盘、带宽与地域的组合。</td>
+              <td>处理器型号、内存、磁盘、带宽与机房线路。</td>
+            </tr>
+            <tr>
+              <th scope="row">后续调整</th>
+              <td>依据产品支持范围进行规格、磁盘或带宽调整。</td>
+              <td>硬件和网络调整通常需要结合设备情况确认方案。</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">查看可选配置</th>
+              <td>
+                <a href="/cart/goodsList.htm">
+                  选择云服务器
+                  <svg
+                    viewBox="0 0 48 48"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    stroke="currentColor"
+                    class="arco-icon arco-icon-arrow-right"
+                    stroke-width="4"
+                    stroke-linecap="butt"
+                    stroke-linejoin="miter"
+                  >
+                    <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+                  </svg>
+                </a>
+              </td>
+              <td>
+                <a href="/cart/goodsList.htm">
+                  选择物理服务器
+                  <svg
+                    viewBox="0 0 48 48"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    stroke="currentColor"
+                    class="arco-icon arco-icon-arrow-right"
+                    stroke-width="4"
+                    stroke-linecap="butt"
+                    stroke-linejoin="miter"
+                  >
+                    <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+                  </svg>
+                </a>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="guide-note">以上为常见选型思路。可选地域、配置、变更方式与交付时间，以具体产品页面及订单说明为准。</p>
+    </div>
+  </section>
+  <section id="experience" class="sr-section">
+    <div class="sr-container sr-split">
+      <div class="experience-copy">
+        <span class="sr-eyebrow">ONE CONNECTED EXPERIENCE</span>
+        <h2>资源交付之后，管理同样重要</h2>
+        <p>选好配置只是第一步。通过控制台连接产品、订单、账户与工单，让资源使用过程有清晰的入口。</p>
+        <ul class="sr-checks">
+          <li>产品信息与订购记录集中查看</li>
+          <li>订单、账单与账户管理入口清晰</li>
+          <li>遇到问题通过工单补充信息、持续跟进</li>
+        </ul>
+        <a href="/home.htm" class="catalog-link">
+          了解控制台
+          <svg
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            class="arco-icon arco-icon-arrow-right"
+            stroke-width="4"
+            stroke-linecap="butt"
+            stroke-linejoin="miter"
+          >
+            <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="management-map" aria-label="从资源选择到控制台管理的流程示意">
+        <div class="map-caption">
+          <span>YOUR CLOUD WORKSPACE</span>
+          <span class="map-tag">统一入口</span>
+        </div>
+        <div class="map-inputs">
+          <span>
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-cloud"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <path
+                d="M5 29a9 9 0 0 0 9 9h19c5.523 0 10-4.477 10-10 0-5.312-4.142-9.657-9.373-9.98C32.3 12.833 27.598 9 22 9c-6.606 0-11.965 5.338-12 11.935A9 9 0 0 0 5 29Z"
+              ></path>
+            </svg>
+            云服务器
+          </span>
+          <span>
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              stroke="currentColor"
+              xmlns="http://www.w3.org/2000/svg"
+              class="arco-icon arco-icon-computer"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <path d="M41 7H7v22h34V7Z"></path>
+              <path d="M23.778 29v10"></path>
+              <path d="M16 39h16"></path>
+              <path d="m20.243 14.657 5.657 5.657M15.414 22.314l7.071-7.071M24.485 21.728l7.071-7.071"></path>
+            </svg>
+            物理服务器
+          </span>
+        </div>
+        <div class="map-connection" aria-hidden="true">
+          <svg
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            class="arco-icon arco-icon-arrow-down"
+            stroke-width="4"
+            stroke-linecap="butt"
+            stroke-linejoin="miter"
+          >
+            <path d="m11.27 27.728 12.727 12.728 12.728-12.728M24 5v34.295"></path>
+          </svg>
+        </div>
+        <div class="map-console">
+          <svg
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            class="arco-icon arco-icon-desktop"
+            stroke-width="4"
+            stroke-linecap="butt"
+            stroke-linejoin="miter"
+          >
+            <path
+              d="M24 32v8m0 0h-9m9 0h9M7 32h34a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v22a1 1 0 0 0 1 1Z"
+            ></path>
+          </svg>
+          <div>
+            <strong>{$data.config['website_name']|default='云服务'}控制台</strong>
+            <span>连接资源与日常管理</span>
+          </div>
+        </div>
+        <div class="map-connection" aria-hidden="true">
+          <svg
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            class="arco-icon arco-icon-arrow-down"
+            stroke-width="4"
+            stroke-linecap="butt"
+            stroke-linejoin="miter"
+          >
+            <path d="m11.27 27.728 12.727 12.728 12.728-12.728M24 5v34.295"></path>
+          </svg>
+        </div>
+        <div class="map-tools">
+          <span>
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-cloud"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <path
+                d="M5 29a9 9 0 0 0 9 9h19c5.523 0 10-4.477 10-10 0-5.312-4.142-9.657-9.373-9.98C32.3 12.833 27.598 9 22 9c-6.606 0-11.965 5.338-12 11.935A9 9 0 0 0 5 29Z"
+              ></path>
+            </svg>
+            产品资源
+          </span>
+          <span>
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-file"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <path d="M16 21h16m-16 8h10m11 13H11a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h21l7 7v27a2 2 0 0 1-2 2Z"></path>
+            </svg>
+            订单账单
+          </span>
+          <span>
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-user"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <path d="M7 37c0-4.97 4.03-8 9-8h16c4.97 0 9 3.03 9 8v3a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-3Z"></path>
+              <circle cx="24" cy="15" r="8"></circle>
+            </svg>
+            账户管理
+          </span>
+          <span>
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-message"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <path
+                d="M15 20h18m-18 9h9M7 41h17.63C33.67 41 41 33.67 41 24.63V24c0-9.389-7.611-17-17-17S7 14.611 7 24v17Z"
+              ></path>
+            </svg>
+            工单支持
+          </span>
+        </div>
+        <div class="map-footer">
+          <svg
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            class="arco-icon arco-icon-check-circle"
+            stroke-width="4"
+            stroke-linecap="butt"
+            stroke-linejoin="miter"
+          >
+            <path
+              d="m15 22 7 7 11.5-11.5M42 24c0 9.941-8.059 18-18 18S6 33.941 6 24 14.059 6 24 6s18 8.059 18 18Z"
+            ></path>
+          </svg>
+          从选择、使用到服务支持
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="scenarios" class="sr-section sr-band">
+    <div class="sr-container scenario-directory">
+      <header class="scenario-directory-heading">
+        <span class="sr-eyebrow">BUILT FOR YOUR SCENARIO</span>
+        <h2>
+          从业务场景
+          <br />
+          找到产品方向
+        </h2>
+        <p>不必从参数开始。先想清楚业务需要什么，再选择资源组合。</p>
+        <a href="/solutions.html" class="catalog-link">
+          查看全部解决方案
+          <svg
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            class="arco-icon arco-icon-arrow-right"
+            stroke-width="4"
+            stroke-linecap="butt"
+            stroke-linejoin="miter"
+          >
+            <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+          </svg>
+        </a>
+      </header>
+      <div class="scenario-directory-list">
+        <a href="/solutions.html">
+          <span class="scenario-number">01</span>
+          <div>
+            <h3>企业官网与门户</h3>
+            <p>对外展示、内容发布与客户访问入口。</p>
+          </div>
+          <svg
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            class="arco-icon arco-icon-arrow-right"
+            stroke-width="4"
+            stroke-linecap="butt"
+            stroke-linejoin="miter"
+          >
+            <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+          </svg>
+        </a>
+        <a href="/solutions.html">
+          <span class="scenario-number">02</span>
+          <div>
+            <h3>业务系统与应用</h3>
+            <p>中后台服务、数据库环境与内部协同。</p>
+          </div>
+          <svg
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            class="arco-icon arco-icon-arrow-right"
+            stroke-width="4"
+            stroke-linecap="butt"
+            stroke-linejoin="miter"
+          >
+            <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+          </svg>
+        </a>
+        <a href="/solutions.html">
+          <span class="scenario-number">03</span>
+          <div>
+            <h3>开发测试与验证</h3>
+            <p>开发环境、应用测试与新业务验证。</p>
+          </div>
+          <svg
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            class="arco-icon arco-icon-arrow-right"
+            stroke-width="4"
+            stroke-linecap="butt"
+            stroke-linejoin="miter"
+          >
+            <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+          </svg>
+        </a>
+        <a href="/solutions.html">
+          <span class="scenario-number">04</span>
+          <div>
+            <h3>高负载与专用部署</h3>
+            <p>重计算任务、独立硬件与特定运行环境。</p>
+          </div>
+          <svg
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            class="arco-icon arco-icon-arrow-right"
+            stroke-width="4"
+            stroke-linecap="butt"
+            stroke-linejoin="miter"
+          >
+            <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section id="process" class="sr-section">
+    <div class="sr-container">
+      <header class="sr-heading">
+        <span class="sr-eyebrow">FROM SELECTION TO DELIVERY</span>
+        <h2>产品交付流程</h2>
+        <p>标准化订购和交付，让资源开通更简单。</p>
+      </header>
+      <ol class="catalog-flow">
+        <li>
+          <span class="flow-number">01</span>
+          <h3>选择产品</h3>
+          <p>根据业务类型、部署方式和负载需求，选择云服务器或物理服务器。</p>
+          <a href="/cart/goodsList.htm" class="catalog-link">
+            查看产品配置
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-arrow-right"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <span class="flow-number">02</span>
+          <h3>配置规格</h3>
+          <p>在下单页面确认地域、规格、系统、购买周期以及最终订单信息。</p>
+          <a href="/cart/goodsList.htm" class="catalog-link">
+            开始选择配置
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-arrow-right"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <span class="flow-number">03</span>
+          <h3>统一管理</h3>
+          <p>通过控制台查看产品、订单和账单，使用工单沟通后续问题。</p>
+          <a href="/home.htm" class="catalog-link">
+            进入控制台
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-arrow-right"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+            </svg>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <section id="faq" class="sr-section sr-faq-section">
+    <div class="sr-container sr-faq-layout">
+      <div class="sr-faq-intro">
+        <p class="sr-eyebrow">QUESTIONS &amp; ANSWERS</p>
+        <h2>产品选购常见问题</h2>
+        <p>选型、订购和资源管理，你可能关心这些问题。</p>
+      </div>
+      <div class="sr-faq-list">
+        <details open="">
+          <summary>
+            第一次购买，应该如何确定配置？
+            <span aria-hidden="true" class="sr-faq-toggle"></span>
+          </summary>
+          <p>
+            可以先确认应用类型、用户区域、预计访问规模和数据容量，再选择地域、计算规格与带宽。没有明确配置时，可从解决方案页面了解场景，或提交工单咨询。
+          </p>
+        </details>
+        <details>
+          <summary>
+            产品价格和库存在哪里查看？
+            <span aria-hidden="true" class="sr-faq-toggle"></span>
+          </summary>
+          <p>
+            进入具体产品下单页面，选择地域、规格和购买周期后查看实时价格及可售情况。订单金额与资源供给以实际页面显示为准。
+          </p>
+        </details>
+        <details>
+          <summary>
+            购买后能否调整规格或带宽？
+            <span aria-hidden="true" class="sr-faq-toggle"></span>
+          </summary>
+          <p>
+            不同产品支持的调整方式有所不同。请在购买前查看产品说明，已有资源可在控制台查看可用操作，或提交工单确认调整范围。
+          </p>
+        </details>
+        <details>
+          <summary>
+            云服务器和物理服务器如何管理？
+            <span aria-hidden="true" class="sr-faq-toggle"></span>
+          </summary>
+          <p>
+            购买后可通过控制台查看产品信息与相关订单。系统登录方式、可用管理功能及交付进度，请以所购产品详情页和交付信息为准。
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="sr-cta">
+    <div class="sr-container">
+      <div>
+        <h2>需要稳定的企业云资源？</h2>
+        <p>从一台云服务器开始，逐步扩展到完整业务架构。</p>
+      </div>
+      <a href="/cart/goodsList.htm" class="sr-button">
+        查看产品
+        <svg
+          viewBox="0 0 48 48"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          stroke="currentColor"
+          class="arco-icon arco-icon-arrow-right"
+          stroke-width="4"
+          stroke-linecap="butt"
+          stroke-linejoin="miter"
+        >
+          <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+        </svg>
+      </a>
+    </div>
+  </section>
+</main>
+<script src="/web/huatai/js/products-api.js?v=2.0.0"></script>
+{include file="public/site-footer"}

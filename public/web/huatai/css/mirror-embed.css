@@ -1,7 +1,0 @@
-/* 华太云 · 内嵌页容器（官网栏目页统一外壳） */
-.mirror-embed-wrap { width: 100%; background: #fff; }
-.mirror-embed-wrap iframe { display: block; width: 100%; border: 0; min-height: 900px; background: #fff; }
-@media (max-width: 820px) { .mirror-embed-wrap iframe { min-height: 600px; } }
-
-/* 客服浮窗为悬浮层，直接压在嵌入内容上（与原站一致），不再预留右侧空隙 */
-.mirror-embed-wrap { box-sizing: border-box; }

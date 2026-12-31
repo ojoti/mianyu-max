@@ -9,11 +9,18 @@
 
   var API = '/console/v1';
   var root = null;
-  var state = { items: [], selected: {}, currency: '¥', timer: null };
+  var state = { items: [], selected: {}, prefix: '', suffix: '', removing: false };
 
   function $(s, el) { return (el || document).querySelector(s); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function money(n) { n = Number(n); return isFinite(n) ? n.toFixed(2) : '0.00'; }
+  function amount(value) {
+    if (typeof value !== 'number' && typeof value !== 'string') return null;
+    var n = Number(value);
+    return String(value).trim() && Number.isFinite(n) && n >= 0 ? n : null;
+  }
+  function money(n) {
+    return n == null ? '--' : esc(state.prefix) + n.toFixed(2) + esc(state.suffix);
+  }
 
   function token() { try { return localStorage.getItem('jwt') || ''; } catch (e) { return ''; } }
 
@@ -51,9 +58,13 @@
   }
 
   function total() {
-    var s = 0;
-    state.items.forEach(function (it) { if (state.selected[it.position]) s += Number(it.calcItemPrice || 0); });
-    return s;
+    var selected = state.items.filter(function (it) { return state.selected[it.position]; });
+    if (selected.some(function (it) { return it.calcItemPrice == null; })) return null;
+    return selected.reduce(function (sum, it) { return sum + it.calcItemPrice; }, 0);
+  }
+
+  function busy() {
+    return state.removing || state.items.some(function (it) { return it.saving; });
   }
 
   function renderLoading() {
@@ -83,9 +94,12 @@
   function card(item) {
     var info = item.info || {};
     var qty = Number(item.qty) || 1;
-    var unit = info.price ? Number(info.price) / qty : 0;
+    var price = amount(info.price);
+    var unit = price == null ? null : price / qty;
     var cycle = info.billing_cycle || (item.customfield && item.customfield.billing_cycle) || '';
-    var sub = Number(item.calcItemPrice || 0);
+    var sub = item.calcItemPrice == null
+      ? (item.failed ? '<button class="htc-edit" type="button" data-retry="' + item.position + '">计价失败，重试</button>' : '计价中…')
+      : money(item.calcItemPrice);
     var checked = state.selected[item.position] ? ' checked' : '';
     var stock = Number(item.stock_control) === 1 ? '<div class="htc-stock">库存：' + esc(item.stock_qty) + '</div>' : '';
     return '<article class="htc-item" data-pos="' + item.position + '">' +
@@ -93,13 +107,13 @@
       '<div class="htc-name"><h3>' + esc(item.name || '商品') + '</h3>' +
       (item.description ? '<p class="htc-desc">' + esc(String(item.description).replace(/<[^>]+>/g, '')) + '</p>' : '') +
       '<div class="htc-config">' + previewHtml(item) + '</div>' +
-      '<a class="htc-edit" href="javascript:void(0)" data-edit="' + item.position + '">编辑配置</a></div>' +
-      '<div class="htc-unit"><span class="htc-price">' + esc(state.currency) + money(unit) + '</span>' +
+      '<button type="button" class="htc-edit" data-edit="' + item.position + '">编辑配置</button></div>' +
+      '<div class="htc-unit"><span class="htc-price">' + money(unit) + '</span>' +
       (cycle ? '<span class="htc-cycle"> / ' + esc(cycle) + '</span>' : '') + '<div class="htc-stock">单价</div></div>' +
       '<div><div class="htc-qty"><button type="button" data-qty="-1" data-pos="' + item.position + '">−</button>' +
       '<input type="number" min="1" step="1" value="' + qty + '" data-qty-input="' + item.position + '">' +
       '<button type="button" data-qty="1" data-pos="' + item.position + '">+</button></div>' + stock + '</div>' +
-      '<div class="htc-subtotal">' + esc(state.currency) + money(sub) + '<small>小计</small></div>' +
+      '<div class="htc-subtotal">' + sub + '<small>小计</small></div>' +
       '<button type="button" class="htc-del" data-del="' + item.position + '">删除</button>' +
       '</article>';
   }
@@ -113,13 +127,25 @@
       '<div class="htc-actions"><button type="button" data-act="del-sel">删除选中</button><button type="button" data-act="clear">清空购物车</button></div></div>' +
       '<div class="htc-list">' + state.items.map(card).join('') + '</div>' +
       '<div class="htc-foot"><span>已选 <b style="color:#f5405e">' + pos.length + '</b> 件</span>' +
-      '<div class="htc-total-wrap"><span>合计</span><span class="htc-total"><small>' + esc(state.currency) + '</small>' + money(total()) + '</span></div>' +
-      '<button type="button" class="htc-settle" data-act="settle"' + (pos.length ? '' : ' disabled') + '>去结算</button></div>';
+      '<div class="htc-total-wrap"><span>合计</span><span class="htc-total">' + money(total()) + '</span></div>' +
+      '<button type="button" class="htc-settle" data-act="settle"' + (pos.length && total() != null ? '' : ' disabled') + '>去结算</button></div>';
     root.innerHTML = html;
+    if (busy()) root.querySelectorAll('[data-act], [data-del], [data-edit]').forEach(function (el) { el.disabled = true; });
+    root.querySelectorAll('.htc-item').forEach(function (row) {
+      var item = itemAt(Number(row.dataset.pos));
+      if (state.removing || item.saving) row.querySelectorAll('input, button').forEach(function (el) { el.disabled = true; });
+    });
     bind();
   }
 
   function bind() {
+    root.querySelectorAll('[data-retry]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var item = itemAt(Number(button.dataset.retry));
+        if (item) calc(item).then(render);
+        render();
+      });
+    });
     var all = $('#htc-all', root);
     if (all) all.addEventListener('change', function () {
       state.selected = {};
@@ -164,9 +190,12 @@
     if (settle) settle.addEventListener('click', settleCart);
   }
 
-  function itemAt(pos) { for (var i = 0; i < state.items.length; i++) if (state.items[i].position === pos) return state.items[i]; return null; }
+  function itemAt(pos) { return state.items[pos]; }
 
   function calc(it) {
+    it.failed = false;
+    it.calcItemPrice = null;
+    var revision = it.revision;
     var params = {
       config_options: Object.assign({}, it.config_options || {}, {
         promo_code: it.customfield && it.customfield.promo_code,
@@ -176,10 +205,12 @@
     };
     return api('POST', '/product/' + encodeURIComponent(it.product_id) + '/config_option', params)
       .then(function (r) {
+        if (revision !== it.revision) return;
         it.info = (r && r.data) || {};
-        it.calcItemPrice = Number(it.info.price_total != null ? it.info.price_total : it.info.price || 0);
+        it.calcItemPrice = amount(it.info.price_total != null ? it.info.price_total : it.info.price);
+        it.failed = it.calcItemPrice == null;
       })
-      .catch(function () { it.calcItemPrice = 0; });
+      .catch(function () { if (revision === it.revision) it.failed = true; });
   }
 
   function load() {
@@ -187,48 +218,79 @@
     Promise.all([api('GET', '/cart'), api('GET', '/common').catch(function () { return {}; })])
       .then(function (r) {
         var cfg = (r[1] && r[1].data) || {};
-        state.currency = cfg.currency_prefix == null || cfg.currency_prefix === '' ? '¥' : String(cfg.currency_prefix);
-        var list = (r[0] && r[0].data && r[0].data.list) || [];
-        state.items = list.map(function (it, i) { return Object.assign({}, it, { position: i, qty: Number(it.qty) || 1 }); });
+        state.prefix = cfg.currency_prefix || '';
+        state.suffix = cfg.currency_suffix || '';
+        var list = r[0] && r[0].data && r[0].data.list;
+        if (!Array.isArray(list)) throw new Error('购物车数据格式错误');
+        state.items = list.map(function (it, i) {
+          return Object.assign({}, it, { position: i, qty: Number(it.qty) || 1, revision: 0, calcItemPrice: null });
+        });
         state.selected = {};
         if (!state.items.length) { renderEmpty(); return; }
         render();
-        Promise.all(state.items.map(calc)).then(render);
+        var items = state.items;
+        Promise.all(items.map(calc)).then(function () {
+          if (items === state.items) render();
+        });
       })
       .catch(function (e) {
         if (e && e.unauthorized) { renderLogin(); return; }
-        renderState('<strong>购物车加载失败</strong><div>' + esc(e && e.msg) + '</div><a class="htc-btn" href="javascript:location.reload()">重新加载</a>');
+        renderState('<strong>购物车加载失败</strong><div>' + esc(e && e.msg) + '</div><button type="button" class="htc-btn">重新加载</button>');
+        root.querySelector('button').addEventListener('click', load);
       });
   }
 
   function setQty(pos, qty) {
     var it = itemAt(pos);
-    if (!it) return;
+    if (!it || it.saving || state.removing) return;
     qty = Math.max(1, qty | 0);
     if (Number(it.stock_control) === 1 && qty > Number(it.stock_qty)) qty = Number(it.stock_qty) || 1;
+    if (qty === it.qty) return render();
+    var previous = it.qty;
+    it.revision++;
+    it.saving = true;
+    it.info = null;
+    it.calcItemPrice = null;
+    it.failed = false;
     it.qty = qty;
     render();
-    if (state.timer) clearTimeout(state.timer);
-    state.timer = setTimeout(function () {
-      api('PUT', '/cart/' + pos + '/qty', { qty: qty })
-        .then(function () { return calc(it); })
-        .then(render)
-        .catch(function (e) { alert((e && e.msg) || '修改数量失败'); load(); });
-    }, 400);
+    api('PUT', '/cart/' + pos + '/qty', { qty: qty })
+      .catch(function (e) {
+        it.qty = previous;
+        alert((e && e.msg) || '修改数量失败');
+      })
+      .then(function () {
+        it.saving = false;
+        calc(it).then(function () { if (itemAt(pos) === it) render(); });
+        render();
+      });
   }
 
   function remove(positions) {
     if (!positions.length) return;
     if (!confirm('确定删除选中的 ' + positions.length + ' 件商品？')) return;
-    api('DELETE', '/cart/batch', { positions: positions })
-      .then(load)
-      .catch(function (e) { alert((e && e.msg) || '删除失败'); });
+    deleteItems('/cart/batch', { positions: positions });
   }
 
   function clearCart() {
     if (!state.items.length) return;
     if (!confirm('确定清空购物车？')) return;
-    api('DELETE', '/cart').then(load).catch(function (e) { alert((e && e.msg) || '清空失败'); });
+    deleteItems('/cart');
+  }
+
+  function deleteItems(path, params) {
+    if (busy()) return;
+    state.removing = true;
+    render();
+    api('DELETE', path, params).then(function () {
+      state.items = [];
+      state.removing = false;
+      load();
+    }).catch(function (e) {
+      state.removing = false;
+      render();
+      alert((e && e.msg) || '删除失败');
+    });
   }
 
   function edit(pos) {
@@ -244,19 +306,18 @@
   }
 
   function settleCart() {
+    if (busy() || total() == null) return;
     var p = selectedPositions();
     if (!p.length) return alert('请先勾选要结算的商品');
-    try { sessionStorage.setItem('shoppingCartList', JSON.stringify(p)); } catch (e) {}
+    try { sessionStorage.setItem('shoppingCartList', JSON.stringify(p)); }
+    catch (e) { return alert('无法保存所选商品，请允许浏览器存储后重试。'); }
     location.href = '/cart/settlement.htm?cart=1';
   }
 
   function boot() {
     root = document.getElementById('htc-app');
     if (!root) return;
-    try {
-      var demo = location.search.indexOf('ht_demo=1') >= 0;
-      if (!token() && !demo) { renderLogin(); return; }
-    } catch (e) {}
+    if (!token()) { renderLogin(); return; }
     load();
   }
 

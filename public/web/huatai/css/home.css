@@ -94,13 +94,11 @@
   }
 }
 
-/* 轮播图修正（2026-10-24）：背景层从导航栏下沿开始，不再垫进毛玻璃头部；
-   竖版/方版素材（比例明显小于轮播框）自动拉伸铺满整个轮播区（object-fit: fill） */
-.hero-backdrop {
-  top: var(--website-scroll-header-height, 60px);
-  height: var(--hero-rendered-height, var(--hero-height, 461px));
-}
-.hero-bg-image.hero-bg-contain,
-.hero-bg-video.hero-bg-contain {
-  object-fit: fill;
+.hero-copy h1 { font-size: 44px; letter-spacing: 0; }
+.hero-copy .hero-actions { margin-top: 28px; }
+.experience-related-links a { overflow-wrap: anywhere; }
+.hero-tabs { overflow-x: auto; }
+.hero-tab-title { text-overflow: ellipsis; overflow: hidden; }
+@media (max-width: 820px) {
+  .hero-copy h1 { font-size: 30px; }
 }

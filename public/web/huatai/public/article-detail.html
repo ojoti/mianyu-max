@@ -1,0 +1,46 @@
+{include file="header"}
+  <link rel="stylesheet" href="/web/huatai/css/detail.css?v=1.4.0">
+</head>
+<body>
+<div class="website-shell">
+  {include file="public/header"}
+  <div class="website-page-content site-content">
+    <main class="detail-page website-detail-page [mode]-detail-page" data-detail="[mode]"
+          data-site-name="{$data.config['website_name']|default=''}">
+      <section class="detail-hero" aria-labelledby="detail-hero-title">
+        <div class="detail-hero-visual" aria-hidden="true">
+          <img src="/web/huatai/assets/img/support-security.webp" alt="" width="2100" height="702" decoding="async">
+        </div>
+        <div class="detail-hero-inner">
+          <nav class="detail-breadcrumb" aria-label="当前位置">
+            <a href="/">首页</a><span aria-hidden="true">/</span>
+            <a href="[list]">[title]</a><span aria-hidden="true">/</span>
+            <span aria-current="page">[label]详情</span>
+          </nav>
+          <div class="detail-hero-row">
+            <div class="detail-hero-copy">
+              <h2 id="detail-hero-title">[title]</h2>
+              <p class="detail-hero-description">[intro]</p>
+              <a href="[list]" class="detail-hero-action">浏览全部[label]</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="detail-container">
+        <div class="detail-card">
+          <header class="detail-header">
+            <span class="detail-category" id="detail-category">[title]</span>
+            <h1 id="detail-title">加载中…</h1>
+            <div class="detail-meta" hidden><span>更新于</span><time id="detail-time"></time></div>
+          </header>
+          <article class="detail-content" id="detail-content">正在加载[label]内容…</article>
+          <footer class="detail-footer" id="detail-footer">
+            <a class="detail-return" href="[list]">返回[title]</a>
+            <a class="detail-support" href="/support.html">获取更多帮助</a>
+          </footer>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="/web/huatai/js/detail.js?v=2.0.0"></script>
+{include file="footer"}

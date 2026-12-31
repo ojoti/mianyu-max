@@ -19,7 +19,9 @@
       <!-- 顶栏 -->
       <header class="qz-header">
         <a class="qz-brand" href="/">
-          <img src="/web/huatai/assets/img/logo-huatai-blue.png" alt="华太云">
+          <img v-if="commonData.official_website_logo || commonData.system_logo"
+               :src="commonData.official_website_logo || commonData.system_logo" :alt="commonData.website_name || '首页'">
+          <span v-else>{{commonData.website_name || '首页'}}</span>
         </a>
         <div class="qz-header-right">
           <div class="qz-lang" v-if="commonData.lang_list && commonData.lang_list.length > 1">
@@ -39,7 +41,7 @@
       <!-- 主体：左介绍 + 右登录卡 -->
       <main class="qz-main">
         <section class="qz-intro">
-          <div class="qz-eyebrow">华太云业务控制台</div>
+          <div class="qz-eyebrow">{{commonData.website_name}}业务控制台</div>
           <h1>稳定上云，统一管理企业云资源</h1>
           <p class="qz-desc">从云服务器订购、订单管理到工单支持，集中处理资源、账单和服务流程。</p>
           <div class="qz-features">
@@ -63,7 +65,7 @@
 
         <section class="qz-panel">
           <div class="qz-panel-head">
-            <h2>欢迎登录华太云</h2>
+            <h2>欢迎登录{{commonData.website_name}}</h2>
             <p>安全登录，开启云端服务</p>
           </div>
 
@@ -183,7 +185,7 @@
         </section>
       </main>
 
-      <footer class="qz-footer">华太云 版权所有</footer>
+      <footer class="qz-footer">{{commonData.copyright_info || commonData.website_name}}</footer>
 
       <!-- 安全验证 -->
       <security-verification ref="securityRef" @confirm="hadelSecurityConfirm"

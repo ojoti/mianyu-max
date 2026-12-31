@@ -1,0 +1,35 @@
+<nav class="primary-nav" aria-label="官网导航">
+  {if !empty($data.header_nav)}
+  {foreach $data.header_nav as $nav}
+  {if !empty($nav.file_address) || !empty($nav.children)}
+  <div class="nav-item{if !empty($nav.children)} has-dropdown{/if}">
+    {if !empty($nav.file_address)}
+    <a class="nav-link" href="{$nav.file_address}"{if !empty($nav.blank)} target="_blank" rel="noopener"{/if}>{$nav.name}</a>
+    {else /}
+    <span class="nav-link" tabindex="0">{$nav.name}</span>
+    {/if}
+    {if !empty($nav.children)}
+    <div class="nav-dropdown">
+      <div class="nav-dropdown-inner">
+        <div class="nav-dropdown-summary">
+          <strong>{$nav.name}</strong>
+          <p>{$nav.description|default=''}</p>
+        </div>
+        <div class="nav-dropdown-links">
+          {foreach $nav.children as $child}
+          {if !empty($child.file_address)}
+          <a class="nav-dropdown-link" href="{$child.file_address}"{if !empty($child.blank)} target="_blank" rel="noopener"{/if}>
+            <strong>{$child.name}</strong>
+            <span>{$child.description|default=''}</span>
+          </a>
+          {/if}
+          {/foreach}
+        </div>
+      </div>
+    </div>
+    {/if}
+  </div>
+  {/if}
+  {/foreach}
+  {/if}
+</nav>

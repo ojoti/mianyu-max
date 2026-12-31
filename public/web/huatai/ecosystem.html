@@ -1,92 +1,734 @@
-{include file="header"}
-<link rel="stylesheet" href="/web/huatai/css/mirror-embed.css?v=1.8.1">
-</head>
-
-<body>
-<div class="website-shell">{include file="public/header"}<div class="website-page-content"><div class="page-transition-view"><div class="mirror-embed-wrap"><iframe id="mirror-frame" src="/web/huatai/mirror/site-ecosystem/index.html?v=k1j-mvi7v0qc" title="生态合作" scrolling="no" frameborder="0" loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></div></div>
-
-<script>
-/* 1) 主题头部是 position:fixed 的，iframe 内容会被压住，这里按实际头部高度补上顶部间距
-   2) 接收镜像页上报的内容高度 */
-(function () {
-  'use strict';
-  var frame = document.getElementById('mirror-frame');
-  var wrap = document.querySelector('.mirror-embed-wrap');
-  if (!frame) return;
-  function headerHeight() {
-    var h = 0;
-    var list = document.querySelectorAll('.website-header, .mobile-header');
-    for (var i = 0; i < list.length; i++) {
-      var el = list[i];
-      var st = window.getComputedStyle(el);
-      if (!st || st.display === 'none' || st.visibility === 'hidden') continue;
-      var b = el.getBoundingClientRect().height || 0;
-      if (b > h) h = b;
-    }
-    return Math.round(h);
-  }
-  function syncOffset() {
-    if (!wrap) return;
-    var h = headerHeight();
-    if (h > 0 && Math.abs(h - parseInt(wrap.style.paddingTop || '0', 10)) > 1) wrap.style.paddingTop = h + 'px';
-  }
-  function setHeight(h) {
-    h = parseInt(h, 10);
-    if (!h || h < 400) return;
-    if (Math.abs(h + 2 - parseInt(frame.style.height || '0', 10)) > 2) frame.style.height = (h + 2) + 'px';
-  }
-  window.addEventListener('message', function (e) {
-    var d = e && e.data;
-    if (d && d.type === 'mirror-height') setHeight(d.height);
-  });
-  frame.addEventListener('load', function () {
-    try {
-      var d = frame.contentDocument;
-      if (!d || !d.body) return;
-      setHeight(Math.max(d.body.scrollHeight, d.documentElement ? d.documentElement.scrollHeight : 0));
-    } catch (err) {}
-  });
-  syncOffset();
-  window.addEventListener('load', syncOffset);
-  window.addEventListener('resize', syncOffset);
-  setTimeout(syncOffset, 300);
-})();
-</script>
-
-<script>
-(function () {
-  'use strict';
-  var frame = document.getElementById('mirror-frame');
-  if (!frame) return;
-  var last = 0;
-  function innerHeight() {
-    try {
-      var d = frame.contentDocument;
-      if (!d) return 0;
-      var content = d.querySelector('.website-page-content') || d.body;
-      var max = 0;
-      var kids = content.children;
-      for (var i = 0; i < kids.length; i++) {
-        var r = kids[i].getBoundingClientRect();
-        if (!r.height) continue;
-        var st = d.defaultView.getComputedStyle(kids[i]);
-        if (st.position === 'fixed') continue;
-        var b = r.bottom + (d.documentElement.scrollTop || d.body.scrollTop || 0);
-        if (b > max) max = b;
-      }
-      var m = d.querySelector('main');
-      if (m) { var mb = m.getBoundingClientRect().bottom + (d.documentElement.scrollTop || 0); if (mb > max) max = mb; }
-      if (!max) max = d.body.scrollHeight;
-      return Math.max(max, 400) + 16;
-    } catch (e) { return 0; }
-  }
-  function apply() {
-    var h = innerHeight();
-    if (h > 400 && Math.abs(last - h) > 2) { last = h; frame.style.height = h + 'px'; }
-  }
-  frame.addEventListener('load', function () { apply(); setTimeout(apply, 600); setTimeout(apply, 1800); setTimeout(apply, 3500); });
-  window.addEventListener('resize', apply);
-  setInterval(apply, 2000);
-})();
-</script>
-{include file="footer"}
+{include file="public/site-header"}
+<main id="top" class="site-rich-page ecosystem-page">
+  <section class="sr-hero">
+    <div class="sr-scene">
+      <div class="sr-scene-panorama">
+        <picture class="sr-scene-picture">
+          <source
+            media="(max-width: 640px)"
+            srcset="/web/huatai/mirror/assets/site-assets/banners/ecosystem-partnership-mobile.webp"
+          />
+          <img
+            src="/web/huatai/mirror/assets/site-assets/banners/ecosystem-partnership.webp"
+            alt="白色层叠平台上相互连接的蓝色玻璃协作模块，代表合作伙伴之间的能力互补"
+            width="3072"
+            height="1024"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+        <div class="sr-scene-effects" data-motion="orbit" aria-hidden="true">
+          <svg class="sr-scene-circuit" viewBox="0 0 1920 640" fill="none">
+            <g class="sr-scene-tracks">
+              <path d="M980 547 1160 448 1310 530 1624 358 1760 432"></path>
+              <path d="M1100 590 1300 480 1430 552 1740 383"></path>
+            </g>
+            <g class="sr-scene-flow">
+              <path pathLength="100" d="M980 547 1160 448 1310 530 1624 358 1760 432"></path>
+              <path pathLength="100" d="M1100 590 1300 480 1430 552 1740 383"></path>
+            </g>
+            <g class="sr-scene-signals">
+              <circle cx="1190" cy="155" r="4"></circle>
+              <circle cx="1690" cy="258" r="3"></circle>
+              <circle cx="1590" cy="113" r="3"></circle>
+            </g>
+          </svg>
+          <span class="sr-scene-scan"></span>
+          <span class="sr-scene-halo"></span>
+        </div>
+      </div>
+      <div class="sr-scene-wash" aria-hidden="true"></div>
+      <button class="sr-scene-control" type="button" aria-label="暂停背景动态效果" aria-pressed="false">
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M3.5 2v8M8.5 2v8" stroke="currentColor" stroke-width="1.5"></path>
+        </svg>
+        暂停动态
+      </button>
+    </div>
+    <div class="sr-container sr-hero-layout">
+      <div class="sr-hero-copy">
+        <p class="sr-eyebrow">生态合作</p>
+        <h1>携手合作伙伴共建云服务生态</h1>
+        <p class="sr-hero-description">面向代理商、服务商、技术合作伙伴提供合作入口，共同服务更多企业客户。</p>
+        <div class="sr-hero-actions">
+          <a href="/support.html" class="sr-button">
+            申请合作
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-arrow-right"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+            </svg>
+          </a>
+          <a class="sr-button is-secondary" href="#partner-types">
+            了解合作方向
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-down"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <path d="M39.6 17.443 24.043 33 8.487 17.443"></path>
+            </svg>
+          </a>
+        </div>
+        <ul class="sr-hero-tags">
+          <li>
+            <span aria-hidden="true">✓</span>
+            渠道合作
+          </li>
+          <li>
+            <span aria-hidden="true">✓</span>
+            技术协同
+          </li>
+          <li>
+            <span aria-hidden="true">✓</span>
+            客户推介
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <nav class="sr-page-nav" aria-label="本页导航">
+    <div class="sr-container sr-page-nav-list">
+      <a href="#partner-types" class="is-active" aria-current="location">合作方向</a>
+      <a href="#partner-value">合作价值</a>
+      <a href="#partner-journey">合作流程</a>
+      <a href="#partner-faq">常见问题</a>
+    </div>
+  </nav>
+  <section id="partner-types" class="sr-section">
+    <div class="sr-container">
+      <div class="sr-heading">
+        <p class="sr-eyebrow">PARTNER WITH US</p>
+        <h2>合作方向</h2>
+        <p>围绕客户、产品和服务能力形成互补。</p>
+      </div>
+      <div class="sr-grid sr-grid-3 partner-grid">
+        <article class="partner-card">
+          <div class="partner-card-top">
+            <span class="partner-icon">
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-user-group"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+              >
+                <circle cx="18" cy="15" r="7"></circle>
+                <circle cx="34" cy="19" r="4"></circle>
+                <path d="M6 34a6 6 0 0 1 6-6h12a6 6 0 0 1 6 6v6H6v-6ZM34 30h4a4 4 0 0 1 4 4v4h-8"></path>
+              </svg>
+            </span>
+            <span class="partner-number">01</span>
+          </div>
+          <h3>代理合作</h3>
+          <span class="partner-audience">适合渠道与销售团队</span>
+          <p>将云产品与本地客户服务结合，围绕客户的实际业务需求开展合作。</p>
+          <ul>
+            <li>
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-check"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+              >
+                <path d="M41.678 11.05 19.05 33.678 6.322 20.95"></path>
+              </svg>
+              产品选型与需求对接
+            </li>
+            <li>
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-check"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+              >
+                <path d="M41.678 11.05 19.05 33.678 6.322 20.95"></path>
+              </svg>
+              销售与交付协作
+            </li>
+            <li>
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-check"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+              >
+                <path d="M41.678 11.05 19.05 33.678 6.322 20.95"></path>
+              </svg>
+              合作政策单独沟通
+            </li>
+          </ul>
+          <a href="/support.html">
+            申请合作
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-arrow-right"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+            </svg>
+          </a>
+        </article>
+        <article class="partner-card">
+          <div class="partner-card-top">
+            <span class="partner-icon">
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-code"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+              >
+                <path
+                  d="M16.734 12.686 5.42 24l11.314 11.314m14.521-22.628L42.57 24 31.255 35.314M27.2 6.28l-6.251 35.453"
+                ></path>
+              </svg>
+            </span>
+            <span class="partner-number">02</span>
+          </div>
+          <h3>技术合作</h3>
+          <span class="partner-audience">适合 ISV 与服务厂商</span>
+          <p>连接专业技术与基础资源，探索运维、安全及应用交付的联合方案。</p>
+          <ul>
+            <li>
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-check"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+              >
+                <path d="M41.678 11.05 19.05 33.678 6.322 20.95"></path>
+              </svg>
+              应用部署与兼容评估
+            </li>
+            <li>
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-check"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+              >
+                <path d="M41.678 11.05 19.05 33.678 6.322 20.95"></path>
+              </svg>
+              明确技术责任边界
+            </li>
+            <li>
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-check"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+              >
+                <path d="M41.678 11.05 19.05 33.678 6.322 20.95"></path>
+              </svg>
+              共同梳理交付流程
+            </li>
+          </ul>
+          <a href="/support.html">
+            了解技术支持
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-arrow-right"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+            </svg>
+          </a>
+        </article>
+        <article class="partner-card">
+          <div class="partner-card-top">
+            <span class="partner-icon">
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-star"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+              >
+                <path
+                  d="M22.552 6.908a.5.5 0 0 1 .896 0l5.02 10.17a.5.5 0 0 0 .376.274l11.224 1.631a.5.5 0 0 1 .277.853l-8.122 7.916a.5.5 0 0 0-.143.443l1.917 11.178a.5.5 0 0 1-.726.527l-10.038-5.278a.5.5 0 0 0-.466 0L12.73 39.9a.5.5 0 0 1-.726-.527l1.918-11.178a.5.5 0 0 0-.144-.443l-8.122-7.916a.5.5 0 0 1 .278-.853l11.223-1.63a.5.5 0 0 0 .376-.274l5.02-10.17Z"
+                ></path>
+              </svg>
+            </span>
+            <span class="partner-number">03</span>
+          </div>
+          <h3>推广计划</h3>
+          <span class="partner-audience">适合个人与社群推广者</span>
+          <p>通过推介入口分享云服务，按平台展示的活动规则参与推广。</p>
+          <ul>
+            <li>
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-check"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+              >
+                <path d="M41.678 11.05 19.05 33.678 6.322 20.95"></path>
+              </svg>
+              获取个人推介入口
+            </li>
+            <li>
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-check"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+              >
+                <path d="M41.678 11.05 19.05 33.678 6.322 20.95"></path>
+              </svg>
+              查看推介与奖励记录
+            </li>
+            <li>
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-check"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+              >
+                <path d="M41.678 11.05 19.05 33.678 6.322 20.95"></path>
+              </svg>
+              规则以推介中心为准
+            </li>
+          </ul>
+          <a href="/activities.html">
+            查看推介计划
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-arrow-right"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+            </svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="partner-value" class="sr-section sr-band">
+    <div class="sr-container sr-split partner-value">
+      <div class="ecosystem-map" aria-label="合作能力示意：基础资源、伙伴能力与客户需求共同构成服务交付">
+        <div class="ecosystem-map-head">
+          <span class="sr-eyebrow">CONNECTED CAPABILITIES</span>
+          <span>合作能力示意</span>
+        </div>
+        <div class="ecosystem-top-nodes">
+          <div>
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-cloud"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <path
+                d="M5 29a9 9 0 0 0 9 9h19c5.523 0 10-4.477 10-10 0-5.312-4.142-9.657-9.373-9.98C32.3 12.833 27.598 9 22 9c-6.606 0-11.965 5.338-12 11.935A9 9 0 0 0 5 29Z"
+              ></path>
+            </svg>
+            <h3>基础资源</h3>
+            <p>计算 · 网络 · 安全</p>
+          </div>
+          <div>
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-code"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <path
+                d="M16.734 12.686 5.42 24l11.314 11.314m14.521-22.628L42.57 24 31.255 35.314M27.2 6.28l-6.251 35.453"
+              ></path>
+            </svg>
+            <h3>伙伴能力</h3>
+            <p>技术 · 交付 · 服务</p>
+          </div>
+        </div>
+        <div class="ecosystem-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </div>
+        <div class="ecosystem-hub">
+          <span class="hub-mark">
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-apps"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <path d="M7 7h13v13H7zM28 7h13v13H28zM7 28h13v13H7zM28 28h13v13H28z"></path>
+            </svg>
+          </span>
+          <div>
+            <strong>联合服务方案</strong>
+            <p>围绕真实需求，形成明确分工</p>
+          </div>
+        </div>
+        <div class="ecosystem-stem" aria-hidden="true"></div>
+        <div class="ecosystem-customer">
+          <svg
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            class="arco-icon arco-icon-user-group"
+            stroke-width="4"
+            stroke-linecap="butt"
+            stroke-linejoin="miter"
+          >
+            <circle cx="18" cy="15" r="7"></circle>
+            <circle cx="34" cy="19" r="4"></circle>
+            <path d="M6 34a6 6 0 0 1 6-6h12a6 6 0 0 1 6 6v6H6v-6ZM34 30h4a4 4 0 0 1 4 4v4h-8"></path>
+          </svg>
+          <div>
+            <strong>客户业务需求</strong>
+            <p>选型咨询 → 资源准备 → 上线交付 → 持续支持</p>
+          </div>
+        </div>
+        <p class="ecosystem-map-note">具体产品、合作政策与服务边界，以双方确认的方案为准。</p>
+      </div>
+      <div class="value-copy">
+        <p class="sr-eyebrow">BETTER TOGETHER</p>
+        <h2>伙伴权益</h2>
+        <p>成为合作伙伴，可获得产品、市场与服务层面的持续支持。</p>
+        <div class="value-points">
+          <div>
+            <span>
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-apps"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+              >
+                <path d="M7 7h13v13H7zM28 7h13v13H28zM7 28h13v13H7zM28 28h13v13H28z"></path>
+              </svg>
+            </span>
+            <div>
+              <h3>产品协同</h3>
+              <p>结合客户场景讨论产品组合、资源规格与合作政策。</p>
+            </div>
+          </div>
+          <div>
+            <span>
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-code"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+              >
+                <path
+                  d="M16.734 12.686 5.42 24l11.314 11.314m14.521-22.628L42.57 24 31.255 35.314M27.2 6.28l-6.251 35.453"
+                ></path>
+              </svg>
+            </span>
+            <div>
+              <h3>技术沟通</h3>
+              <p>围绕售前选型与上线交付，梳理技术需求和配合事项。</p>
+            </div>
+          </div>
+          <div>
+            <span>
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-customer-service"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+              >
+                <path
+                  d="M11 31V20c0-7.18 5.82-13 13-13s13 5.82 13 13v8c0 5.784-3.778 10.686-9 12.373m0 0A12.99 12.99 0 0 1 24 41h-3a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2.373Zm0 0V41m9-20h3a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-3v-8Zm-26 0H8a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h3v-8Z"
+                ></path>
+              </svg>
+            </span>
+            <div>
+              <h3>服务衔接</h3>
+              <p>明确客户沟通、问题反馈与工单对接的工作流程。</p>
+            </div>
+          </div>
+          <div>
+            <span>
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-sync"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+              >
+                <path
+                  d="M11.98 11.703c-6.64 6.64-6.64 17.403 0 24.042a16.922 16.922 0 0 0 8.942 4.7M34.603 37.156l1.414-1.415c6.64-6.639 6.64-17.402 0-24.041A16.922 16.922 0 0 0 27.075 7M14.81 11.982l-1.414-1.414-1.414-1.414h2.829v2.828ZM33.192 36.02l1.414 1.414 1.414 1.415h-2.828V36.02Z"
+                ></path>
+              </svg>
+            </span>
+            <div>
+              <h3>长期协作</h3>
+              <p>根据业务反馈复盘方案，逐步完善双方的协作方式。</p>
+            </div>
+          </div>
+        </div>
+        <a href="/products.html" class="partner-text-link">
+          了解云服务产品矩阵
+          <svg
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            class="arco-icon arco-icon-arrow-right"
+            stroke-width="4"
+            stroke-linecap="butt"
+            stroke-linejoin="miter"
+          >
+            <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section id="partner-journey" class="sr-section">
+    <div class="sr-container">
+      <div class="sr-heading">
+        <p class="sr-eyebrow">FROM CONTACT TO COLLABORATION</p>
+        <h2>合作流程</h2>
+        <p>从沟通到上线，保持合作目标一致。</p>
+      </div>
+      <ol class="partner-journey">
+        <li>
+          <div class="journey-marker">
+            <span>01</span>
+            <i aria-hidden="true"></i>
+          </div>
+          <h3>提交合作意向</h3>
+          <p>介绍合作类型、客户方向与已有资源，说明想解决的问题。</p>
+          <span class="journey-output">明确合作方向</span>
+        </li>
+        <li>
+          <div class="journey-marker">
+            <span>02</span>
+            <i aria-hidden="true"></i>
+          </div>
+          <h3>沟通需求与分工</h3>
+          <p>共同讨论产品、技术与服务方式，核对双方的配合范围。</p>
+          <span class="journey-output">整理需求清单</span>
+        </li>
+        <li>
+          <div class="journey-marker">
+            <span>03</span>
+            <i aria-hidden="true"></i>
+          </div>
+          <h3>确认实施方案</h3>
+          <p>按实际需求确认政策、交付方式与实施安排后推进。</p>
+          <span class="journey-output">确认合作方案</span>
+        </li>
+        <li>
+          <div class="journey-marker">
+            <span>04</span>
+            <i aria-hidden="true"></i>
+          </div>
+          <h3>持续反馈优化</h3>
+          <p>跟进客户使用情况，保持问题反馈与后续需求的沟通。</p>
+          <span class="journey-output">积累服务经验</span>
+        </li>
+      </ol>
+      <div class="partner-preparation">
+        <div>
+          <span class="preparation-icon">
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-file"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+            >
+              <path d="M16 21h16m-16 8h10m11 13H11a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h21l7 7v27a2 2 0 0 1-2 2Z"></path>
+            </svg>
+          </span>
+          <h3>提前准备这些信息，沟通更高效</h3>
+          <p>不必一次准备完整，可以先说明你的合作方向。</p>
+        </div>
+        <ul>
+          <li>
+            <span>团队与服务范围</span>
+            <p>所在地区、服务客户类型、已有资源能力</p>
+          </li>
+          <li>
+            <span>目标与业务场景</span>
+            <p>产品需求、预期规模、计划开展的合作方式</p>
+          </li>
+          <li>
+            <span>对接与协作需求</span>
+            <p>技术环境、交付安排、希望获得的支持</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section id="partner-faq" class="sr-section sr-faq-section">
+    <div class="sr-container sr-faq-layout">
+      <div class="sr-faq-intro">
+        <p class="sr-eyebrow">QUESTIONS &amp; ANSWERS</p>
+        <h2>合作前，你可能还想了解</h2>
+        <p>从合作类型到具体对接方式，先把重要问题说清楚。</p>
+      </div>
+      <div class="sr-faq-list">
+        <details open="">
+          <summary>
+            个人可以参与合作吗？
+            <span aria-hidden="true" class="sr-faq-toggle"></span>
+          </summary>
+          <p>
+            个人或社群推广者可以先了解推介计划；如有明确的技术或渠道资源，也可以通过工单说明合作意向。具体参与条件以相应计划及沟通结果为准。
+          </p>
+        </details>
+        <details>
+          <summary>
+            代理合作与推介计划有什么区别？
+            <span aria-hidden="true" class="sr-faq-toggle"></span>
+          </summary>
+          <p>
+            代理合作通常需要进一步确认产品、交付和服务分工；推介计划按推介中心展示的规则参与。建议结合自己的客户服务能力与业务方式选择。
+          </p>
+        </details>
+        <details>
+          <summary>
+            是否有统一的合作折扣和收益比例？
+            <span aria-hidden="true" class="sr-faq-toggle"></span>
+          </summary>
+          <p>
+            合作政策需要结合产品与实际合作方式确认，推介奖励以推介中心的有效规则为准。本页不承诺固定折扣、收益比例或结算周期。
+          </p>
+        </details>
+        <details>
+          <summary>
+            如何开始技术合作沟通？
+            <span aria-hidden="true" class="sr-faq-toggle"></span>
+          </summary>
+          <p>
+            可以通过工单提供业务场景、应用架构、技术环境和需要配合的事项。请勿在公开描述中提交密码、密钥或客户敏感数据。
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="sr-cta">
+    <div class="sr-container">
+      <div>
+        <p class="sr-eyebrow">LET'S WORK TOGETHER</p>
+        <h2>寻找可靠的云服务合作伙伴？</h2>
+        <p>{$data.config['website_name']|default='云服务'}愿与你一起构建长期、稳健的合作关系。</p>
+      </div>
+      <a href="/support.html" class="sr-button">
+        联系合作
+        <svg
+          viewBox="0 0 48 48"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          stroke="currentColor"
+          class="arco-icon arco-icon-arrow-right"
+          stroke-width="4"
+          stroke-linecap="butt"
+          stroke-linejoin="miter"
+        >
+          <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+        </svg>
+      </a>
+    </div>
+  </section>
+</main>
+{include file="public/site-footer"}

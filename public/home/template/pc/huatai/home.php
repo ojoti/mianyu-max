@@ -22,7 +22,7 @@
                             <div class="ht-avatar" id="htAvatar">用</div>
                             <div class="ht-welcome-copy">
                                 <h2 class="ht-welcome-title">欢迎回来，<span id="htUserName">用户</span></h2>
-                                <div class="ht-welcome-sub">账户 ID #<span id="htUserId">-</span> · 个人账户</div>
+                                <div class="ht-welcome-sub">账户 ID #<span id="htUserId">-</span></div>
                             </div>
                         </div>
                         <div class="ht-welcome-actions">
@@ -106,14 +106,13 @@
                         <section class="ht-card ht-col-5">
                             <header class="ht-card-head">
                                 <h3>工单处理</h3>
-                                <a class="ht-link" href="/plugin/27/ticket.htm">查看全部</a>
+                                <a class="ht-link" href="/support.html" data-ticket-link>查看全部</a>
                             </header>
                             <div class="ht-ticket-list" id="htTicketList">
                                 <div class="ht-empty">加载中…</div>
                             </div>
                             <div class="ht-ticket-actions">
-                                <a class="ht-btn" href="/plugin/27/ticket.htm">查看全部</a>
-                                <a class="ht-btn ht-btn-primary" href="/plugin/27/ticket.htm">+ 创建工单</a>
+                                <a class="ht-btn ht-btn-primary" href="/support.html" data-ticket-link>工单中心</a>
                             </div>
                         </section>
                     </div>
@@ -137,7 +136,7 @@
                                     <span class="ht-quick-copy"><strong>订单中心</strong><small>处理待支付订单</small></span>
                                     <span class="ht-quick-badge">订单</span>
                                 </a>
-                                <a class="ht-quick-item" href="/plugin/27/ticket.htm">
+                                <a class="ht-quick-item" href="/support.html" data-ticket-link>
                                     <span class="ht-quick-copy"><strong>创建工单</strong><small>向支持团队求助</small></span>
                                     <span class="ht-quick-badge">售后</span>
                                 </a>
@@ -152,7 +151,7 @@
                         <section class="ht-card ht-col-7">
                             <header class="ht-card-head">
                                 <h3>公告与帮助</h3>
-                                <a class="ht-link" href="/plugin/26/helpTotal.htm">帮助中心</a>
+                                <a class="ht-link" href="/document.html">帮助中心</a>
                             </header>
                             <div class="ht-notice-list" id="htNotices">
                                 <div class="ht-empty">加载中…</div>
@@ -164,4 +163,5 @@
         </el-container>
     </div>
 
-    <script src="/home/template/pc/huatai/js/home.js?v=ht20261023"></script>
+    <script src="/web/huatai/js/ht-links.js?v=2.0.0"></script>
+    <script src="/home/template/pc/huatai/js/home.js?v=2.0.0"></script>

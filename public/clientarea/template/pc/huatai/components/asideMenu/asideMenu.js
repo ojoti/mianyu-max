@@ -2,8 +2,9 @@
 const asideMenu = {
   template: `
 <el-aside width="190px">
-      <a :href="commonData.clientarea_logo_url || '/home.htm'" onclick="return false" class="menu-alink">
-        <img class="ali-logo" :src="logo" @click="goHome" v-show="logo"></img>
+      <a :href="commonData.clientarea_logo_url || '/home.htm'" @click.prevent="goHome" class="menu-alink">
+        <img v-if="logo" class="ali-logo" :src="logo" :alt="commonData.website_name || '会员中心'" @error="logo = ''">
+        <span v-else>{{commonData.website_name || '会员中心'}}</span>
       </a>
     <el-menu class="menu-top" :default-active="menuActiveId" @select="handleSelect" background-color="transparent"
         text-color="var(--color-menu-text)" active-text-color="var(--color-menu-text-active)">
@@ -111,24 +112,17 @@ const asideMenu = {
     }
   },
   methods: {
-    // 页面跳转
-    // toPage(e) {
-    //     // 获取 当前点击导航的id 存入本地
-    //     const id = e.id
-    //     localStorage.setItem('frontMenusActiveId', id)
-    //     // 跳转到对应路径
-    //     location.href = '/' + e.url
-    // },
     // 获取通用配置
     async getCommonSetting() {
       try {
         const res = await getCommon();
         this.commonData = res.data.data;
+        this.logo = this.commonData.clientarea_logo || this.commonData.system_logo ||
+          this.commonData.official_website_logo || '';
         localStorage.setItem(
           "common_set_before",
           JSON.stringify(res.data.data)
         );
-        this.logo = this.commonData.clientarea_logo_url || '/web/huatai/assets/img/logo-huatai-blue.png';
       } catch (error) { }
     },
     // 判断当前菜单激活

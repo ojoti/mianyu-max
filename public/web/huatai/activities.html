@@ -1,82 +1,35 @@
-{include file="header"}
-<link rel="stylesheet" href="/web/huatai/css/activity.css?v=1.4.0">
-</head>
-
-<body>
-<div class="website-shell">{include file="public/header"}<div class="website-page-content"><div class="page-transition-view"><main id="top" class="ht-activity-page"><div class="ht-activity-frame-wrap"><iframe id="ht-activity-frame" class="ht-activity-frame" src="/web/huatai/activity/index.html" title="大带宽云服务器专场特惠 - 华太云" loading="eager" referrerpolicy="no-referrer-when-downgrade" frameborder="0" scrolling="no"></iframe><noscript><p class="ht-activity-noscript">活动页需要浏览器启用 JavaScript，您也可以直接 <a href="/cart/goodsList.htm">进入产品列表选购云服务器</a>，或 <a href="/support.html">联系客服</a>。</p></noscript></div></main></div></div></div>{include file="footer"}
-
-<script>
-/* 活动页 iframe 自适应高度 + 后台联系方式注入
- * 说明：内层活动页 /web/huatai/activity/index.html 通过 postMessage 上报高度，
- * 这里收到后设置 iframe 高度；同时把 #ht-config 里的后台配置传进去替换页内电话/邮箱。
- */
-(function () {
-  'use strict';
-  var frame = document.getElementById('ht-activity-frame');
-  if (!frame) return;
-  var cfgNode = document.getElementById('ht-config');
-
-  function config() {
-    return {
-      tel: (cfgNode && cfgNode.getAttribute('data-tel')) || '',
-      mail: (cfgNode && cfgNode.getAttribute('data-mail')) || '',
-      serviceLink: (cfgNode && cfgNode.getAttribute('data-service-link')) || ''
-    };
-  }
-
-  function postConfig() {
-    try {
-      frame.contentWindow.postMessage({ type: 'ht-activity-config', config: config() }, '*');
-    } catch (e) {}
-  }
-
-  function setHeight(h) {
-    h = parseInt(h, 10);
-    if (!h || h < 320) return;
-    // 加 2px 抹平子像素误差，避免出现内层滚动条
-    if (Math.abs(h + 2 - parseInt(frame.style.height || '0', 10)) > 2) {
-      frame.style.height = (h + 2) + 'px';
-    }
-  }
-
-  function measureInner() {
-    try {
-      var d = frame.contentDocument;
-      if (!d || !d.body) return 0;
-      var maxBottom = 0;
-      var sy = d.defaultView ? (d.defaultView.scrollY || 0) : 0;
-      var list = d.body.children;
-      for (var i = 0; i < list.length; i++) {
-        var el = list[i];
-        var tag = (el.tagName || '').toUpperCase();
-        if (/^(SCRIPT|LINK|META|STYLE|TEMPLATE|NOSCRIPT)$/.test(tag)) continue;
-        var st = d.defaultView.getComputedStyle(el);
-        if (!st || st.display === 'none' || st.position === 'fixed') continue;
-        var bottom = el.getBoundingClientRect().bottom + sy;
-        if (bottom > maxBottom) maxBottom = bottom;
-      }
-      return Math.ceil(maxBottom + 8);
-    } catch (e) {
-      return 0;
-    }
-  }
-
-  frame.addEventListener('load', function () {
-    postConfig();
-    // 兜底：同一域内直接读内层高度（postMessage 未到时）
-    setHeight(measureInner());
-    [400, 1200, 2500, 4000].forEach(function (t) { setTimeout(postConfig, t); });
-  });
-
-  window.addEventListener('message', function (e) {
-    var d = e && e.data;
-    if (!d || typeof d !== 'object') return;
-    if (d.type === 'ht-activity-height') setHeight(d.height);
-    if (d.type === 'ht-activity-ready') postConfig();
-  });
-
-  window.addEventListener('resize', function () {
-    setHeight(measureInner());
-  });
-})();
-</script>
+{include file="public/site-header"}
+<main class="site-rich-page">
+  <section class="sr-hero">
+    <div class="sr-scene">
+      <div class="sr-scene-panorama">
+        <picture class="sr-scene-picture">
+          <source media="(max-width: 640px)" srcset="/web/huatai/mirror/assets/site-assets/banners/market-applications-mobile.webp">
+          <img src="/web/huatai/mirror/assets/site-assets/banners/market-applications.webp" alt="" width="3072" height="1024">
+        </picture>
+      </div>
+    </div>
+    <div class="sr-container sr-hero-layout">
+      <div class="sr-hero-copy">
+        <p class="sr-eyebrow">{$data.config['website_name']|default='云服务'}</p>
+        <h1>{$data.activity_title|default='精选云产品'}</h1>
+        {if !empty($data.activity_description)}<p class="sr-hero-description">{$data.activity_description}</p>{/if}
+        <div class="sr-hero-actions">
+          <a class="sr-button" href="#offers">查看推荐</a>
+          <a class="sr-button is-secondary" href="/cart/goodsList.htm">全部产品</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sr-section core-products-section" id="offers">
+    <div class="sr-container core-products-container">
+      <header class="sr-heading"><h2>推荐产品</h2><p>价格和可选规格以配置页为准。</p></header>
+      <div id="ht-core-products" class="core-product-grid" aria-live="polite"
+           data-activity data-group="{$data.activity_group_id|default=''}">
+        <a class="ht-empty core-product-empty" href="/cart/goodsList.htm">查看全部产品</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/web/huatai/js/products-api.js?v=2.0.0"></script>
+{include file="public/site-footer"}

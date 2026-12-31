@@ -6,15 +6,15 @@
  *   新闻详情 GET /console/v1/news/:id          -> data.news{...,type,attachment[],prev,next}
  *   公告详情 GET /console/v1/announcement/:id  -> data.announcement{...,type,attachment[],prev,next}
  *
- * 用法：详情页在 </body> 前引入并设置 window.DETAIL_PAGE = 'help' | 'news' | 'announcement'
- *      （可选）window.SITE_NAME = 站点名称，用于 document.title
  */
 (function () {
   'use strict';
 
-  var MODE = window.DETAIL_PAGE || 'help';
+  var root = document.querySelector('[data-detail]');
+  if (!root) return;
+  var MODE = root.dataset.detail;
   var APIBASE = window.ARTICLE_API_BASE || '';
-  var SITE = window.SITE_NAME || '';
+  var SITE = root.dataset.siteName;
 
   var CONF = {
     help: {
@@ -40,14 +40,6 @@
 
   function $(sel) { return document.querySelector(sel); }
 
-  function qs(name) {
-    try {
-      return new URLSearchParams(window.location.search).get(name);
-    } catch (e) {
-      var m = window.location.search.match(new RegExp('[?&]' + name + '=([^&]*)'));
-      return m ? decodeURIComponent(m[1]) : null;
-    }
-  }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -74,10 +66,8 @@
   }
 
   /* 三个详情接口的 data 键不同：data.help / data.news / data.announcement */
-  function pick(res) {
-    if (!res || res.status !== 200 || !res.data) return null;
-    var d = res.data;
-    var item = MODE === 'help' ? d.help : (MODE === 'news' ? d.news : d.announcement);
+  function pick(d) {
+    var item = d[MODE];
     // 兼容部分版本包装为 data.list[0]
     if (!item && d.list && d.list[0]) item = d.list[0];
     if (!item || item.id == null) return null;
@@ -169,14 +159,6 @@
     return '/announce-details.html';
   }
 
-  function renderFooter() {
-    var foot = $('#detail-footer');
-    if (!foot) return;
-    foot.innerHTML =
-      '<a data-v-3ccb56b4 class="detail-return" href="' + esc(C.list) + '">← ' + esc(C.failList) + '</a>' +
-      '<a data-v-3ccb56b4 class="detail-support" href="/support.html">获取更多帮助 →</a>';
-  }
-
   function render(item) {
     var title = $('#detail-title');
     var time = $('#detail-time');
@@ -190,6 +172,7 @@
     var ts = item.update_time || item.create_time;
     if (time) {
       var t = fmtTime(ts);
+      time.parentNode.hidden = !t;
       time.textContent = t;
       time.setAttribute('datetime', toIso(ts) || '');
     }
@@ -199,14 +182,6 @@
       renderAttachments(content, item);
       renderAdjacent(content, item);
     }
-    renderFooter();
-  }
-
-  function clearRendered() {
-    var oldA = document.getElementById('detail-attachments');
-    if (oldA && oldA.parentNode) oldA.parentNode.removeChild(oldA);
-    var oldP = document.getElementById('detail-pagination');
-    if (oldP && oldP.parentNode) oldP.parentNode.removeChild(oldP);
   }
 
   function fail(msg) {
@@ -225,30 +200,16 @@
         '<div data-v-3ccb56b4 class="detail-state-actions"><a data-v-3ccb56b4 href="' + esc(C.list) + '">' + esc(C.failList) + '</a></div>' +
         '</div>';
     }
-    renderFooter();
   }
 
   function boot() {
-    var id = qs('id');
-    if (!id || !/^\d+$/.test(String(id))) { fail(); return; }
-
-    var x = new XMLHttpRequest();
-    x.open('GET', APIBASE + C.api + encodeURIComponent(id), true);
-    x.onreadystatechange = function () {
-      if (x.readyState !== 4) return;
-      var res = null;
-      try { res = JSON.parse(x.responseText); } catch (e) {}
-      if (!res) { fail(); return; }
-      var item = pick(res);
-      if (item) {
-        clearRendered();
-        render(item);
-      } else {
-        fail(res.status === 200 ? '内容不存在或已删除' : '内容加载失败');
-      }
-    };
-    x.onerror = function () { fail('网络异常，请稍后重试'); };
-    x.send();
+    var id = new URLSearchParams(location.search).get('id');
+    if (!/^[1-9]\d*$/.test(id)) { fail(); return; }
+    window.HT_API.get(APIBASE + C.api + id).then(function (data) {
+      var item = pick(data);
+      if (item) render(item);
+      else fail();
+    }).catch(function () { fail('内容加载失败，请稍后重试'); });
   }
 
   if (document.readyState === 'loading') {

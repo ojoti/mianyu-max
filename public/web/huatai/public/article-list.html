@@ -1,0 +1,48 @@
+{include file="header"}
+  <link rel="stylesheet" href="/web/huatai/css/article.css?v=1.4.0">
+</head>
+<body>
+<div class="website-shell">
+  {include file="public/header"}
+  <div class="website-page-content site-content">
+    <div class="list-page website-list-page article-list-page [mode]-list-page" data-article="[mode]">
+      <div class="article-layout">
+        <section class="article-hero">
+          <h1>[title]</h1>
+          <div class="article-search">
+            <input type="search" id="article-search-input" placeholder="请输入[label]关键词" aria-label="搜索[label]">
+            <button type="button" id="article-search-btn">搜索</button>
+          </div>
+        </section>
+        <main class="article-main">
+          <nav class="article-tabs" aria-label="[label]分类" id="article-tabs"></nav>
+          <section class="article-list-card">
+            <div id="article-list" class="article-list" aria-live="polite">正在加载[label]…</div>
+            <div id="article-empty" class="article-empty" style="display:none">暂无[label]</div>
+            <div class="article-pagination" id="article-pagination"></div>
+          </section>
+        </main>
+        <aside class="article-sidebar">
+          <section class="article-side-card">
+            <h3>更多栏目</h3>
+            <div class="article-column-links">
+              <a href="/news.html"><img src="/web/huatai/assets/img/article-news.png" alt=""><span>新闻动态</span></a>
+              <a href="/document.html"><img src="/web/huatai/assets/img/article-docs.png" alt=""><span>文档中心</span></a>
+              <a href="/download.html"><img src="/web/huatai/assets/img/article-download.png" alt=""><span>下载中心</span></a>
+              <a href="/announce.html"><img src="/web/huatai/assets/img/article-news.png" alt=""><span>网站公告</span></a>
+            </div>
+          </section>
+          <section class="article-side-card">
+            <h3>相关服务</h3>
+            <div class="article-activity-links">
+              <a href="/activities.html">推荐产品</a>
+              <a href="/support.html" data-ticket-link>工单咨询</a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <script src="/web/huatai/js/content-list.js?v=2.0.0"></script>
+  <script src="/web/huatai/js/[script].js?v=2.0.0"></script>
+{include file="footer"}

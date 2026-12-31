@@ -1,12 +1,12 @@
 /*!
- * 华太云 · 会员中心首页（原生主题模板）数据绑定
+ * 会员中心首页（原生主题模板）数据绑定
  * 依赖：clientarea huatai 主题的 asideMenu / topMenu 组件（footer 中加载）
  */
 (function () {
   'use strict';
 
   var API = '/console/v1';
-  var CURRENCY = '￥';
+  var prefix = '', suffix = '';
   var HOSTS = [];
   var ACTIVE_TAB = '全部';
 
@@ -38,7 +38,10 @@
     var d = new Date(n * 1000);
     return d.getFullYear() + '/' + pad(d.getMonth() + 1) + '/' + pad(d.getDate());
   }
-  function money(v) { return CURRENCY + Number(v || 0).toFixed(2); }
+  function money(v) {
+    if (v == null || String(v).trim() === '' || !isFinite(Number(v))) return '--';
+    return prefix + Number(v).toFixed(2) + suffix;
+  }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -48,7 +51,8 @@
   /* ---------- 账户 ---------- */
   function renderAccount(acc) {
     var name = acc.username || '用户';
-    CURRENCY = acc.currency_prefix || CURRENCY;
+    prefix = acc.currency_prefix || '';
+    suffix = acc.currency_suffix || '';
     text($('#htUserName'), name);
     text($('#htUserId'), acc.id || '-');
     text($('#htAvatar'), name.charAt(0));
@@ -93,11 +97,11 @@
       return;
     }
     tbody.innerHTML = list.slice(0, 8).map(function (h) {
-      var st = HOST_STATUS[h.status] || ['已开通', 'ht-tag-green'];
+      var st = HOST_STATUS[h.status] || [h.status_name || h.status || '状态未知', 'ht-tag-gray'];
       return '<tr>' +
-        '<td><a href="/productdetail.htm?id=' + h.id + '">' + esc(h.product_name || h.name || '云服务器') + '</a></td>' +
+        '<td><a href="/productdetail.htm?id=' + encodeURIComponent(h.id) + '">' + esc(h.product_name || h.name || '产品') + '</a></td>' +
         '<td>' + fmtDate(h.due_time) + '</td>' +
-        '<td class="ht-right"><span class="ht-tag ' + st[1] + '">' + st[0] + '</span></td>' +
+        '<td class="ht-right"><span class="ht-tag ' + st[1] + '">' + esc(st[0]) + '</span></td>' +
         '</tr>';
     }).join('');
   }
@@ -119,13 +123,13 @@
     if (!box) return;
     if (!orders.length) { box.innerHTML = '<div class="ht-empty">暂无订单</div>'; return; }
     box.innerHTML = orders.slice(0, 5).map(function (o) {
-      var st = ORDER_STATUS[o.status] || [o.status || '处理中', 'ht-tag-blue'];
-      return '<a class="ht-order-item" href="/finance.htm">' +
-        '<span class="ht-order-main"><span class="ht-tag ht-tag-blue">' + (o.type === 'artificial' ? '人工订单' : '新购订单') + '</span>' +
+      var st = ORDER_STATUS[o.status] || [o.status_name || o.status || '状态未知', 'ht-tag-blue'];
+      return '<a class="ht-order-item" href="/orderDetail.htm?id=' + encodeURIComponent(o.id) + '">' +
+        '<span class="ht-order-main"><span class="ht-tag ht-tag-blue">' + esc(o.type_name || '订单') + '</span>' +
         '<span class="ht-order-title" title="' + esc(orderTitle(o)) + '">' + esc(orderTitle(o)) + '</span>' +
         '<span class="ht-order-date">' + fmtDate(o.create_time) + '</span></span>' +
-        '<span class="ht-order-side"><span class="ht-tag ' + st[1] + '">' + st[0] + '</span>' +
-        '<span class="ht-order-amount">' + money(o.amount) + '</span></span></a>';
+        '<span class="ht-order-side"><span class="ht-tag ' + st[1] + '">' + esc(st[0]) + '</span>' +
+        '<span class="ht-order-amount">' + esc(money(o.amount)) + '</span></span></a>';
     }).join('');
   }
 
@@ -137,7 +141,7 @@
     box.innerHTML = list.slice(0, 4).map(function (t) {
       return '<div class="ht-ticket-item">' +
         '<span class="ht-ticket-title" title="' + esc(t.title) + '">' + esc(t.title || '工单 #' + t.id) + '</span>' +
-        '<span class="ht-ticket-meta"><span class="ht-tag ht-tag-blue">' + esc(t.status || '处理中') + '</span>' +
+        '<span class="ht-ticket-meta"><span class="ht-tag ht-tag-blue">' + esc(t.status_name || t.status || '状态未知') + '</span>' +
         '<span>' + fmtDate(t.post_time || t.create_time) + '</span></span></div>';
     }).join('');
   }
@@ -148,44 +152,50 @@
     if (!box) return;
     if (!list.length) { box.innerHTML = '<div class="ht-empty">暂无公告</div>'; return; }
     box.innerHTML = list.slice(0, 5).map(function (n) {
-      return '<div class="ht-notice-item">' +
+      return '<a class="ht-notice-item" href="/announce-details.html?id=' + encodeURIComponent(n.id) + '">' +
         '<span class="ht-tag ht-tag-blue">通知</span>' +
         '<span title="' + esc(n.title) + '">' + esc(n.title) + '</span>' +
-        '<span class="ht-notice-date">' + fmtDate(n.create_time) + '</span></div>';
+        '<span class="ht-notice-date">' + fmtDate(n.create_time) + '</span></a>';
     }).join('');
   }
 
   /* ---------- 数据加载 ---------- */
   function load() {
-    api('/account').then(function (d) {
+    var account = api('/account').then(function (d) {
       renderAccount(d.account || {});
-    }).catch(function () {});
+    }).catch(function () { text($('#htUserName'), '账户信息暂不可用'); });
 
     api('/client/host').then(function (d) {
       HOSTS = d.list || [];
-      text($('#htUsing'), d.using_count != null ? d.using_count : HOSTS.length);
+      if (d.using_count != null) text($('#htUsing'), d.using_count);
+      else if (Number(d.count) === HOSTS.length) {
+        text($('#htUsing'), HOSTS.filter(function (h) { return h.status === 'Active'; }).length);
+      }
       renderTabs();
       renderHosts();
     }).catch(function () {
       var tbody = $('#htHostRows');
-      if (tbody) tbody.innerHTML = '<tr><td colspan="3" class="ht-empty">暂无产品</td></tr>';
+      if (tbody) tbody.innerHTML = '<tr><td colspan="3" class="ht-empty">产品加载失败</td></tr>';
     });
 
-    api('/order?limit=20').then(function (d) {
-      var list = d.list || [];
-      var unpaid = list.filter(function (o) { return String(o.status).toLowerCase() === 'unpaid'; }).length;
-      text($('#htUnpaid'), unpaid);
-      renderOrders(list);
-    }).catch(function () {});
+    // 订单可先返回，但金额需要等账户币种确定后再显示。
+    Promise.all([account, api('/order?limit=5')]).then(function (results) {
+      renderOrders(results[1].list || []);
+    }).catch(function () { text($('#htOrders'), '订单加载失败'); });
+    api('/order?status=Unpaid&limit=1').then(function (d) {
+      if (d.count != null) text($('#htUnpaid'), d.count);
+    }).catch(function () { text($('#htUnpaid'), '--'); });
 
     api('/ticket/statistic').then(function (s) {
       var n = Number(s['1'] || 0) + Number(s['2'] || 0) + Number(s['3'] || 0);
       text($('#htTickets'), n);
     }).catch(function () {});
 
-    api('/ticket?limit=5').then(function (d) { renderTickets(d.list || []); }).catch(function () {});
+    api('/ticket?limit=5').then(function (d) { renderTickets(d.list || []); })
+      .catch(function () { text($('#htTicketList'), '工单暂不可用'); });
 
-    api('/announcement?limit=5').then(function (d) { renderNotices(d.list || []); }).catch(function () {});
+    api('/announcement?limit=5').then(function (d) { renderNotices(d.list || []); })
+      .catch(function () { text($('#htNotices'), '公告加载失败'); });
   }
 
   function bindActions() {

@@ -1,0 +1,32 @@
+<div class="mobile-menu" hidden>
+  <div class="mobile-menu-left">
+    {if !empty($data.header_nav)}
+    {foreach $data.header_nav as $nav}
+    {if !empty($nav.file_address) || !empty($nav.children)}
+    <button class="mobile-menu-category" type="button">{$nav.name}</button>
+    {/if}
+    {/foreach}
+    {/if}
+    <a href="/" class="mobile-menu-home">返回首页</a>
+  </div>
+  <div class="mobile-menu-right">
+    {if !empty($data.header_nav)}
+    {foreach $data.header_nav as $nav}
+    {if !empty($nav.file_address) || !empty($nav.children)}
+    <div class="mobile-menu-panel">
+      {if !empty($nav.file_address)}
+      <a href="{$nav.file_address}" class="mobile-menu-link"{if !empty($nav.blank)} target="_blank" rel="noopener"{/if}><span>{$nav.name}</span></a>
+      {/if}
+      {if !empty($nav.children)}
+      {foreach $nav.children as $child}
+      {if !empty($child.file_address)}
+      <a href="{$child.file_address}" class="mobile-menu-link"{if !empty($child.blank)} target="_blank" rel="noopener"{/if}><span>{$child.name}</span></a>
+      {/if}
+      {/foreach}
+      {/if}
+    </div>
+    {/if}
+    {/foreach}
+    {/if}
+  </div>
+</div>

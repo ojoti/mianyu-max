@@ -30,7 +30,6 @@
 
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
 
-  /* localStorage.jwt 是前台登录令牌，请求头格式见 public/web/default/common/common.js */
   function authHeaders() {
     var jwt = '';
     try { jwt = window.localStorage.getItem('jwt') || ''; } catch (e) {}
@@ -66,7 +65,6 @@
       list.innerHTML =
         '<div data-v-b028ea9e class="article-row" style="cursor:default">' +
         '<h2 data-v-b028ea9e>文件下载需要登录</h2>' +
-        '<div data-v-b028ea9e class="article-meta"><span data-v-b028ea9e>远程工具 / 建站面板 / 常用软件等资源，登录后即可查看与下载</span></div>' +
         '<div data-v-b028ea9e class="article-meta" style="margin-top:14px;gap:12px">' +
         '<a data-v-b028ea9e href="/login.htm" style="color:#0057fe">立即登录</a>' +
         '<a data-v-b028ea9e href="/regist.htm" style="color:#66758b">注册账号</a>' +
@@ -128,42 +126,12 @@
     var files = state.files || [];
     box.innerHTML = files.map(rowHtml).join('');
     if (empty) empty.style.display = files.length ? 'none' : '';
-    renderPagination();
+    window.HT_ContentList.paginate(state, PER_PAGE, loadFiles);
 
     Array.prototype.slice.call(box.querySelectorAll('.article-download-row')).forEach(function (btn) {
       btn.addEventListener('click', function () {
         if (btn.disabled) return;
         downloadFile(btn);
-      });
-    });
-  }
-
-  /* ---------- 分页 ---------- */
-  function renderPagination() {
-    var pg = $('#article-pagination');
-    if (!pg) return;
-    var pages = Math.max(1, Math.ceil(state.total / PER_PAGE));
-    if (pages <= 1) { pg.innerHTML = ''; return; }
-    var html = '<button type="button" class="pg-btn" data-p="' + (state.page - 1) + '" ' + (state.page <= 1 ? 'disabled' : '') + '>‹</button>';
-    var lastOmit = false;
-    for (var i = 1; i <= pages; i++) {
-      if (pages > 7 && i > 2 && i < pages - 1 && Math.abs(i - state.page) > 1) {
-        if (!lastOmit) { html += '<span class="pg-omit">…</span>'; lastOmit = true; }
-        continue;
-      }
-      lastOmit = false;
-      html += '<button type="button" class="pg-btn' + (i === state.page ? ' active' : '') + '" data-p="' + i + '">' + i + '</button>';
-    }
-    html += '<button type="button" class="pg-btn" data-p="' + (state.page + 1) + '" ' + (state.page >= pages ? 'disabled' : '') + '>›</button>';
-    pg.innerHTML = html;
-    Array.prototype.slice.call(pg.querySelectorAll('.pg-btn')).forEach(function (b) {
-      b.addEventListener('click', function () {
-        if (b.disabled) return;
-        var p = Number(b.getAttribute('data-p'));
-        if (!p || p < 1 || p > pages || p === state.page) return;
-        state.page = p;
-        loadFiles();
-        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
       });
     });
   }
@@ -174,15 +142,15 @@
     x.open('GET', url, true);
     var headers = authHeaders();
     for (var k in headers) { if (Object.prototype.hasOwnProperty.call(headers, k)) x.setRequestHeader(k, headers[k]); }
-    x.onreadystatechange = function () {
-      if (x.readyState !== 4) return;
+    x.timeout = 15000;
+    x.onload = function () {
       var res = null;
       try { res = JSON.parse(x.responseText); } catch (e) {}
       if (!res) res = { status: x.status || 0, msg: '接口异常' };
       if (!res.status) res.status = x.status;
       cb(res);
     };
-    x.onerror = function () { cb({ status: 0, msg: '网络异常' }); };
+    x.onerror = x.ontimeout = function () { cb({ status: 0, msg: '网络异常' }); };
     x.send();
   }
 
@@ -198,15 +166,19 @@
     });
   }
 
+  var requestId = 0;
   function loadFiles() {
+    var current = ++requestId;
     var url = APIBASE + '/console/v1/file?page=' + state.page + '&limit=' + PER_PAGE;
     if (state.folderId) url += '&addon_idcsmart_file_folder_id=' + encodeURIComponent(state.folderId);
     if (state.keyword) url += '&keywords=' + encodeURIComponent(state.keyword);
 
     request(url, function (res) {
+      if (current !== requestId) return;
       if (res.status === 401) { loginGuide(); return; }
-      if (res.status === 200 && res.data) {
-        state.files = res.data.list || [];
+      if (res.status === 200 && res.data && Array.isArray(res.data.list)) {
+        $('#article-empty').textContent = '暂无文件';
+        state.files = res.data.list;
         state.total = Number(res.data.count) || state.files.length;
         renderList();
       } else {
@@ -214,7 +186,7 @@
         state.total = 0;
         renderList();
         var empty = $('#article-empty');
-        if (empty && res.msg) empty.textContent = res.msg;
+        if (empty) empty.textContent = res.msg || '文件加载失败，请稍后重试。';
       }
     });
   }
@@ -248,28 +220,9 @@
     });
   }
 
-  /* ---------- 搜索 ---------- */
-  function bindSearch() {
-    var input = $('#article-search-input');
-    var btn = $('#article-search-btn');
-    function go() {
-      state.keyword = (input && input.value || '').trim();
-      state.page = 1;
-      loadFiles();
-    }
-    if (btn) btn.addEventListener('click', go);
-    if (input) input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
-    Array.prototype.slice.call(document.querySelectorAll('.hot-tag')).forEach(function (b) {
-      b.addEventListener('click', function () {
-        if (input) input.value = b.textContent.trim();
-        go();
-      });
-    });
-  }
-
   function boot() {
-    bindSearch();
     if (!hasLogin()) { loginGuide(); return; } // 未登录直接给登录引导，避免无谓 401 请求
+    window.HT_ContentList.bindSearch(state, loadFiles);
     loadFolders();
   }
 

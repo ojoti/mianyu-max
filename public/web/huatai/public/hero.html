@@ -1,0 +1,46 @@
+<section class="hero-style-modern hero-section hero-has-banner" aria-label="首页推荐">
+  <div class="hero-backdrop" aria-hidden="true">
+    <div class="hero-image-stack">
+      {if !empty($banner)}
+      {foreach $banner as $key=>$item}
+      <img class="hero-bg-image{if $key == 0} active{/if}" src="{$item.img}" alt=""
+           data-hero-title="{$item.notes|default=''}" data-hero-url="{$item.url|default=''}">
+      {/foreach}
+      {else /}
+      <img class="hero-bg-image active" src="/web/huatai/mirror/assets/site-assets/banners/products-infrastructure.webp" alt="">
+      {/if}
+    </div>
+  </div>
+  <div class="hero-inner home-container">
+    <div id="hero-panel" class="hero-content">
+      <div class="hero-copy">
+        <h1>{$data.config['website_name']|default='云服务'}</h1>
+        <div class="hero-actions"><a class="hero-cta" href="/products.html">查看产品</a></div>
+      </div>
+    </div>
+    {if !empty($banner) && count($banner) > 1}
+    <div class="hero-navigation" aria-label="轮播切换">
+      <div class="hero-tabs">
+        {foreach $banner as $key=>$item}
+        <button class="hero-tab" type="button" aria-controls="hero-panel">
+          <span class="hero-tab-title">{$item.notes|default='推荐'}</span>
+          <span class="hero-tab-track" aria-hidden="true"></span>
+        </button>
+        {/foreach}
+      </div>
+      <span class="hero-mobile-index"></span>
+      <button class="hero-playback" type="button" aria-label="暂停轮播" aria-pressed="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2"></path></svg>
+      </button>
+    </div>
+    {/if}
+  </div>
+  {if !empty($banner) && count($banner) > 1}
+  <button class="hero-arrow hero-arrow-left" type="button" aria-label="上一张">
+    <svg class="arco-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4"><path d="M32 8 16 24l16 16"/></svg>
+  </button>
+  <button class="hero-arrow hero-arrow-right" type="button" aria-label="下一张">
+    <svg class="arco-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4"><path d="m16 40 16-16L16 8"/></svg>
+  </button>
+  {/if}
+</section>

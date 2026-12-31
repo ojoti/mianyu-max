@@ -427,9 +427,9 @@ class BottomBarNavModel extends Model
      * @return string list[].children[].url - 跳转地址
      * @return int list[].children[].blank - 是否打开新窗口0否1是
      */
-    public function webFooterNav($language='zh-cn')
+    public function webFooterNav($language='zh-cn', $theme=null)
     {
-        $theme = configuration('web_theme');
+        $theme = $theme ?? configuration('web_theme');
 
         $list = $this->field('id,group_id,name,url,blank')
             ->where('show', 1)
@@ -483,9 +483,8 @@ class BottomBarNavModel extends Model
                 ['name' => '安全中心', 'url' => '/document.html'],
                 ['name' => '实名认证', 'url' => '/home.htm'],
                 ['name' => 'API管理', 'url' => '/home.htm'],
-                ['name' => '提交工单', 'url' => '/home.htm'],
-                ['name' => '服务条款', 'url' => '/announce.html'],
-                ['name' => '隐私政策', 'url' => '/announce.html'],
+                ['name' => '提交工单', 'url' => '/support.html#service-entries'],
+                ['name' => '网站公告', 'url' => '/announce.html'],
             ]],
             ['name' => '代理系统', 'children' => [
                 ['name' => '合作伙伴', 'url' => '/ecosystem.html'],
@@ -499,7 +498,7 @@ class BottomBarNavModel extends Model
             ]],
             ['name' => '关于我们', 'children' => [
                 ['name' => '公司简介', 'url' => '/about.html'],
-                ['name' => '联系我们', 'url' => '/contact.html'],
+                ['name' => '联系我们', 'url' => '/about.html#contact'],
                 ['name' => '公司动态', 'url' => '/news.html'],
                 ['name' => '荣誉资质', 'url' => '/about.html'],
             ]],

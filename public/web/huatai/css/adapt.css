@@ -80,132 +80,40 @@
 
 
 
-/* ===== 首页轮播图空态提示 ===== */
-.hero-carousel-empty {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: linear-gradient(135deg, #eef5ff 0%, #f7fbff 60%, #eaf2ff 100%);
-}
-.hero-carousel-empty-card {
-  max-width: 460px;
-  width: 100%;
-  padding: 28px 26px;
-  background: #fff;
-  border-radius: 14px;
-  box-shadow: 0 12px 36px rgba(20, 70, 140, .12);
-  text-align: center;
-}
-.hero-carousel-empty-card strong { display: block; font-size: 19px; color: #10233f; }
-.hero-carousel-empty-card p { margin: 10px 0 18px; color: #6b7a90; font-size: 13px; line-height: 1.9; }
-.hero-carousel-empty-card a {
-  display: inline-block;
-  padding: 10px 24px;
-  border-radius: 8px;
-  background: #0057fe;
-  color: #fff;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-/* ===== 首页轮播图空态（后台未配置 banner 时） ===== */
-.hero-empty { min-height: 420px; }
-.hero-empty .hero-carousel-empty {
-  position: relative;
-  inset: auto;
-  min-height: 420px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #eef5ff 0%, #f7fbff 60%, #eaf2ff 100%);
-}
-.hero-empty .hero-carousel-empty-card { margin: 40px auto; }
-.hero-empty .hero-copy,
-.hero-empty .hero-tabs,
-.hero-empty .hero-arrow,
-.hero-empty .hero-playback,
-.hero-empty .hero-mobile-index { display: none !important; }
-
-/* ===== 轮播图空态：不要跟随 hero 视差层固定，正常随页面滚动 ===== */
-.hero-empty {
-  position: relative !important;
-  min-height: 0 !important;
-}
-.hero-empty .hero-backdrop {
-  position: relative !important;
-  inset: auto !important;
-  height: auto !important;
-  transform: none !important;
-  background: none !important;
-}
-.hero-empty .hero-carousel-empty {
-  position: static !important;
-  inset: auto !important;
-  padding: 56px 24px 40px;
-  background: linear-gradient(135deg, #eef5ff 0%, #f7fbff 60%, #eaf2ff 100%);
-}
-.hero-empty .hero-carousel-empty-card { margin: 0 auto; }
-
-/* ===== 轮播图空态：折叠 hero 高度，避免大块空白 ===== */
-.hero-empty {
-  min-height: 0 !important;
-  height: auto !important;
-  padding: 0 !important;
-}
-.hero-empty .hero-inner,
-.hero-empty .hero-content,
-.hero-empty .hero-tabs-wrap,
-.hero-empty .hero-mobile-index {
-  display: none !important;
-}
-.hero-empty .hero-backdrop {
-  min-height: 0 !important;
-  height: auto !important;
-}
-.hero-empty .hero-carousel-empty {
-  min-height: 0 !important;
-  padding: 84px 24px 30px !important;
-}
-.hero-empty .hero-carousel-empty-card {
-  margin: 0 auto !important;
-  padding: 22px 24px !important;
-}
-
-
 /* ===== 侧边浮窗（后台「侧边浮窗管理」数据渲染） ===== */
 .ht-side-tools {
   position: fixed;
-  right: 16px;
+  right: 14px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 950;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  padding: 6px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(20, 70, 140, .14);
+  border: 1px solid #eef2f9;
   align-items: center;
 }
 .ht-side-tool { position: relative; }
+.ht-side-tool + .ht-side-tool { border-top: 1px solid #f2f6fc; }
 .ht-side-tool-link {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 6px 20px rgba(20, 70, 140, .16);
-  color: #3a4a63;
+  gap: 3px;
+  width: 52px;
+  height: 50px;
+  border-radius: 13px;
+  color: #5a6b85;
   text-decoration: none;
-  transition: transform .18s ease;
+  transition: background .18s ease;
 }
-.ht-side-tool-link:hover { transform: translateY(-2px); }
-.ht-side-tool-link img { width: 22px; height: 22px; object-fit: contain; }
-.ht-side-tool-name { font-size: 10px; line-height: 1.2; color: #6b7a90; }
+.ht-side-tool-link:hover { background: #eef4ff; color: #0057fe; }
+.ht-side-tool-link img { width: 20px; height: 20px; object-fit: contain; opacity: .9; }
+.ht-side-tool-name { font-size: 10px; line-height: 1.2; }
 .ht-side-tool-pop {
   position: absolute;
   right: 66px;
@@ -240,32 +148,18 @@
 }
 
 /* ===== 有轮播图时：浅色图片上 hero 文案改为深色，避免白字看不清 ===== */
-.hero-has-banner .hero-copy,
-.hero-has-banner .hero-copy h1,
-.hero-has-banner .hero-copy p { color: #0b2545 !important; }
-.hero-has-banner .hero-copy p { color: #41536e !important; }
-.hero-has-banner .hero-tab-item { color: #41536e !important; }
-.hero-has-banner .hero-tab-item.is-active,
-.hero-has-banner .hero-tab-item:hover { color: #0057fe !important; }
-
-/* 浅色 banner 上 hero 标题不要用白色渐变字（会不可见） */
-.hero-has-banner .hero-copy h1,
-.hero-has-banner .hero-copy .eyebrow,
-.hero-has-banner .hero-copy p {
+.hero-has-banner .hero-copy h1 {
+  color: #0b2545 !important;
   -webkit-text-fill-color: currentColor !important;
   background-image: none !important;
 }
 
-/* show hero copy when banner present */
-.hero-has-banner .hero-copy .eyebrow,
 .hero-has-banner .hero-copy h1,
-.hero-has-banner .hero-copy .hero-description,
 .hero-has-banner .hero-copy .hero-actions {
   opacity: 1 !important;
   transform: none !important;
   visibility: visible !important;
 }
-.hero-has-banner .hero-progress { display: none !important; }
 
 /* ===== 轮播图/hero 背景改为随页面滚动（主题原本是 fixed，会一直固定在视口） ===== */
 .hero-backdrop {
@@ -275,13 +169,35 @@
 }
 .page-transition-view:has(.hero-backdrop) { transform: none !important; }
 
-/* 有轮播图时隐藏底部黑色进度条（视觉上像一条黑线） */
-.hero-has-banner .hero-tab-progress { display: none !important; }
+.brand-link img { width: auto; max-width: 150px; height: 34px; object-fit: contain; }
+.mobile-brand-link img { width: auto; max-width: 100%; height: 30px; object-fit: contain; }
+.ht-brand-name { max-width: 140px; font-size: 18px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+img + .ht-brand-name { display: none; }
 
-/* ===== 侧边浮窗胶囊样式（替换 4 个独立小圆） ===== */
-.ht-side-tools { right: 14px; gap: 0; padding: 6px; background: #fff; border-radius: 18px; box-shadow: 0 10px 30px rgba(20, 70, 140, .14); border: 1px solid #eef2f9; }
-.ht-side-tool + .ht-side-tool { border-top: 1px solid #f2f6fc; }
-.ht-side-tool-link { width: 52px; height: 50px; border-radius: 13px; background: transparent; box-shadow: none; gap: 3px; color: #5a6b85; }
-.ht-side-tool-link:hover { background: #eef4ff; color: #0057fe; transform: none; }
-.ht-side-tool-link img { width: 20px; height: 20px; opacity: .9; }
-.ht-side-tool-name { font-size: 10px; color: inherit; }
+.mobile-menu[hidden], .application-card[hidden], .detail-meta[hidden] { display: none !important; }
+.site-content { padding-top: var(--website-header-offset); }
+.site-content .sr-page-nav { top: var(--website-header-offset); }
+.site-content .site-rich-page section[id] { scroll-margin-top: calc(var(--website-header-offset) + 76px); }
+.site-content .site-rich-page h1, .site-content .site-rich-page h2 { letter-spacing: 0; }
+.site-content .sr-hero h1 { font-size: 42px; }
+.site-content .core-product-purchase { flex-wrap: wrap; }
+.site-content .core-product-price strong, .site-content .core-product-card { overflow-wrap: anywhere; }
+.site-content .core-product-header p { white-space: pre-line; }
+.site-content .core-product-body .core-product-purchase { margin-top: auto; }
+.site-content .ht-activity-more { margin-top: 20px; }
+.site-content .ht-activity-more[hidden] { display: none; }
+.site-content #help-groups a { overflow-wrap: anywhere; }
+.site-content #help-groups .support-topic-content { align-items: start; }
+.footer-contact .contact-info a { color: inherit; overflow-wrap: anywhere; }
+@media (min-width: 821px) and (max-width: 1080px) {
+  .website-shell { --website-scroll-header-height: 64px; }
+}
+@media (max-width: 820px) {
+  .website-shell { --website-scroll-header-height: 54px; }
+  .site-content .sr-hero h1 { font-size: 30px; }
+  .news-section .news-layout { display: block; }
+  .news-layout .terms-card, .news-list .news-tag { display: none; }
+  .news-list .news-row { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 0 14px; }
+  .news-list .news-title { font-size: 14px; }
+  .news-list .news-row time { font-size: 12px; }
+}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" theme="{$clientarea_theme_color}" id="addons_js" addons_js='{:json_encode($addons)}'>
+<html lang="{$lang_home|default='zh-cn'}" theme="{$clientarea_theme_color}" id="addons_js" addons_js='{:json_encode($addons, JSON_HEX_APOS | JSON_HEX_AMP)}'>
 
 <head>
     <meta charset="UTF-8">
@@ -25,7 +25,7 @@
     <script src="/{$template_catalog}/template/{$themes}/theme/index.js"></script>
 
     <link rel="stylesheet" href="/{$template_catalog}/template/{$public_themes}/css/common/common.css">
-    <link rel="stylesheet" href="/{$template_catalog}/template/{$public_themes}/css/shell.css?v=ht20261023">
+    <link rel="stylesheet" href="/{$template_catalog}/template/{$public_themes}/css/shell.css?v=2.0.0">
     <link rel="stylesheet" href="/upload/common/iconfont/iconfont.css">
 
 

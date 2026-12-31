@@ -1,92 +1,587 @@
-{include file="header"}
-<link rel="stylesheet" href="/web/huatai/css/mirror-embed.css?v=1.8.1">
-</head>
-
-<body>
-<div class="website-shell">{include file="public/header"}<div class="website-page-content"><div class="page-transition-view"><div class="mirror-embed-wrap"><iframe id="mirror-frame" src="/web/huatai/mirror/site-support/index.html?v=m5w-mvi7v5uu" title="支持与服务" scrolling="no" frameborder="0" loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></div></div>
-
-<script>
-/* 1) 主题头部是 position:fixed 的，iframe 内容会被压住，这里按实际头部高度补上顶部间距
-   2) 接收镜像页上报的内容高度 */
-(function () {
-  'use strict';
-  var frame = document.getElementById('mirror-frame');
-  var wrap = document.querySelector('.mirror-embed-wrap');
-  if (!frame) return;
-  function headerHeight() {
-    var h = 0;
-    var list = document.querySelectorAll('.website-header, .mobile-header');
-    for (var i = 0; i < list.length; i++) {
-      var el = list[i];
-      var st = window.getComputedStyle(el);
-      if (!st || st.display === 'none' || st.visibility === 'hidden') continue;
-      var b = el.getBoundingClientRect().height || 0;
-      if (b > h) h = b;
-    }
-    return Math.round(h);
-  }
-  function syncOffset() {
-    if (!wrap) return;
-    var h = headerHeight();
-    if (h > 0 && Math.abs(h - parseInt(wrap.style.paddingTop || '0', 10)) > 1) wrap.style.paddingTop = h + 'px';
-  }
-  function setHeight(h) {
-    h = parseInt(h, 10);
-    if (!h || h < 400) return;
-    if (Math.abs(h + 2 - parseInt(frame.style.height || '0', 10)) > 2) frame.style.height = (h + 2) + 'px';
-  }
-  window.addEventListener('message', function (e) {
-    var d = e && e.data;
-    if (d && d.type === 'mirror-height') setHeight(d.height);
-  });
-  frame.addEventListener('load', function () {
-    try {
-      var d = frame.contentDocument;
-      if (!d || !d.body) return;
-      setHeight(Math.max(d.body.scrollHeight, d.documentElement ? d.documentElement.scrollHeight : 0));
-    } catch (err) {}
-  });
-  syncOffset();
-  window.addEventListener('load', syncOffset);
-  window.addEventListener('resize', syncOffset);
-  setTimeout(syncOffset, 300);
-})();
-</script>
-
-<script>
-(function () {
-  'use strict';
-  var frame = document.getElementById('mirror-frame');
-  if (!frame) return;
-  var last = 0;
-  function innerHeight() {
-    try {
-      var d = frame.contentDocument;
-      if (!d) return 0;
-      var content = d.querySelector('.website-page-content') || d.body;
-      var max = 0;
-      var kids = content.children;
-      for (var i = 0; i < kids.length; i++) {
-        var r = kids[i].getBoundingClientRect();
-        if (!r.height) continue;
-        var st = d.defaultView.getComputedStyle(kids[i]);
-        if (st.position === 'fixed') continue;
-        var b = r.bottom + (d.documentElement.scrollTop || d.body.scrollTop || 0);
-        if (b > max) max = b;
-      }
-      var m = d.querySelector('main');
-      if (m) { var mb = m.getBoundingClientRect().bottom + (d.documentElement.scrollTop || 0); if (mb > max) max = mb; }
-      if (!max) max = d.body.scrollHeight;
-      return Math.max(max, 400) + 16;
-    } catch (e) { return 0; }
-  }
-  function apply() {
-    var h = innerHeight();
-    if (h > 400 && Math.abs(last - h) > 2) { last = h; frame.style.height = h + 'px'; }
-  }
-  frame.addEventListener('load', function () { apply(); setTimeout(apply, 600); setTimeout(apply, 1800); setTimeout(apply, 3500); });
-  window.addEventListener('resize', apply);
-  setInterval(apply, 2000);
-})();
-</script>
-{include file="footer"}
+{include file="public/site-header"}
+<main id="top" class="site-rich-page support-rich">
+  <section class="sr-hero">
+    <div class="sr-scene">
+      <div class="sr-scene-panorama">
+        <picture class="sr-scene-picture">
+          <source
+            media="(max-width: 640px)"
+            srcset="/web/huatai/mirror/assets/site-assets/banners/support-security-mobile.webp"
+          />
+          <img
+            src="/web/huatai/mirror/assets/site-assets/banners/support-security.webp"
+            alt="蓝白色安全盾牌与云端服务设备组成的支持服务概念插画"
+            width="3072"
+            height="1024"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+        <div class="sr-scene-effects" data-motion="scan" aria-hidden="true">
+          <svg class="sr-scene-circuit" viewBox="0 0 1920 640" fill="none">
+            <g class="sr-scene-tracks">
+              <path d="M980 547 1160 448 1310 530 1624 358 1760 432"></path>
+              <path d="M1100 590 1300 480 1430 552 1740 383"></path>
+            </g>
+            <g class="sr-scene-flow">
+              <path pathLength="100" d="M980 547 1160 448 1310 530 1624 358 1760 432"></path>
+              <path pathLength="100" d="M1100 590 1300 480 1430 552 1740 383"></path>
+            </g>
+            <g class="sr-scene-signals">
+              <circle cx="1190" cy="155" r="4"></circle>
+              <circle cx="1690" cy="258" r="3"></circle>
+              <circle cx="1590" cy="113" r="3"></circle>
+            </g>
+          </svg>
+          <span class="sr-scene-scan"></span>
+          <span class="sr-scene-halo"></span>
+        </div>
+      </div>
+      <div class="sr-scene-wash" aria-hidden="true"></div>
+      <button class="sr-scene-control" type="button" aria-label="暂停背景动态效果" aria-pressed="false">
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M3.5 2v8M8.5 2v8" stroke="currentColor" stroke-width="1.5"></path>
+        </svg>
+        暂停动态
+      </button>
+    </div>
+    <div class="sr-container sr-hero-layout">
+      <div class="sr-hero-copy">
+        <p class="sr-eyebrow">支持与服务</p>
+        <h1>持续响应的企业服务支持</h1>
+        <p class="sr-hero-description">通过帮助中心、公告、工单和服务条款，为客户提供明确可追踪的支持流程。</p>
+        <div class="sr-hero-actions">
+          <form class="support-search" role="search" action="/document.html">
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-search"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              aria-hidden="true"
+            >
+              <path
+                d="M33.072 33.071c6.248-6.248 6.248-16.379 0-22.627-6.249-6.249-16.38-6.249-22.628 0-6.248 6.248-6.248 16.379 0 22.627 6.248 6.248 16.38 6.248 22.628 0Zm0 0 8.485 8.485"
+              ></path>
+            </svg>
+            <input
+              value=""
+              type="search"
+              name="keywords"
+              autocomplete="off"
+              aria-label="搜索帮助文档"
+              placeholder="搜索帮助文档、常见问题…"
+            />
+            <button type="submit">搜索</button>
+          </form>
+        </div>
+        <ul class="sr-hero-tags">
+          <li>
+            <span aria-hidden="true">✓</span>
+            自助文档
+          </li>
+          <li>
+            <span aria-hidden="true">✓</span>
+            工单跟进
+          </li>
+          <li>
+            <span aria-hidden="true">✓</span>
+            服务通知
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <nav class="sr-page-nav" aria-label="本页导航">
+    <div class="sr-container sr-page-nav-list">
+      <a href="#service-entries" class="is-active" aria-current="location">服务入口</a>
+      <a href="#help-topics">使用指引</a>
+      <a href="#issue-preparation">问题准备</a>
+      <a href="#service-process">服务流程</a>
+      <a href="#support-faq">常见问题</a>
+    </div>
+  </nav>
+  <section id="service-entries" class="sr-section">
+    <div class="sr-container">
+      <header class="sr-heading">
+        <p class="sr-eyebrow">SUPPORT CENTER</p>
+        <h2>找到适合你的服务入口</h2>
+        <p>从一份操作文档，到一次问题跟进，让每一步都有清晰的方向。</p>
+      </header>
+      <div class="sr-grid sr-grid-4 support-entry-grid">
+        <a href="/document.html" class="support-entry">
+          <div class="support-entry-top">
+            <span class="support-entry-icon">
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-question-circle"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+                aria-hidden="true"
+              >
+                <path d="M42 24c0 9.941-8.059 18-18 18S6 33.941 6 24 14.059 6 24 6s18 8.059 18 18Z"></path>
+                <path
+                  d="M24.006 31v4.008m0-6.008L24 28c0-3 3-4 4.78-6.402C30.558 19.195 28.288 15 23.987 15c-4.014 0-5.382 2.548-5.388 4.514v.465"
+                ></path>
+              </svg>
+            </span>
+            <span class="support-entry-label">自助查阅</span>
+          </div>
+          <h3>帮助中心</h3>
+          <p>从产品入门到日常管理，查找操作说明与常见问题。</p>
+          <span class="support-entry-action">
+            查阅文档
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-arrow-right"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              aria-hidden="true"
+            >
+              <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+            </svg>
+          </span>
+        </a>
+        <a href="/home.htm" class="support-entry" data-ticket-link="">
+          <div class="support-entry-top">
+            <span class="support-entry-icon">
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-message"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+                aria-hidden="true"
+              >
+                <path
+                  d="M15 20h18m-18 9h9M7 41h17.63C33.67 41 41 33.67 41 24.63V24c0-9.389-7.611-17-17-17S7 14.611 7 24v17Z"
+                ></path>
+              </svg>
+            </span>
+            <span class="support-entry-label">问题跟进</span>
+          </div>
+          <h3>提交工单</h3>
+          <p>集中说明产品、订单或技术问题，保留完整沟通记录。</p>
+          <span class="support-entry-action">
+            发起工单
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-arrow-right"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              aria-hidden="true"
+            >
+              <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+            </svg>
+          </span>
+        </a>
+        <a href="/announce.html" class="support-entry">
+          <div class="support-entry-top">
+            <span class="support-entry-icon">
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-notification"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+                aria-hidden="true"
+              >
+                <path d="M24 9c7.18 0 13 5.82 13 13v13H11V22c0-7.18 5.82-13 13-13Zm0 0V4M6 35h36m-25 7h14"></path>
+              </svg>
+            </span>
+            <span class="support-entry-label">服务动态</span>
+          </div>
+          <h3>网站公告</h3>
+          <p>关注平台动态、产品调整以及重要的服务通知。</p>
+          <span class="support-entry-action">
+            查看公告
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-arrow-right"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              aria-hidden="true"
+            >
+              <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+            </svg>
+          </span>
+        </a>
+        <a href="/download.html" class="support-entry">
+          <div class="support-entry-top">
+            <span class="support-entry-icon">
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="currentColor"
+                class="arco-icon arco-icon-download"
+                stroke-width="4"
+                stroke-linecap="butt"
+                stroke-linejoin="miter"
+                aria-hidden="true"
+              >
+                <path d="m33.072 22.071-9.07 9.071-9.072-9.07M24 5v26m16 4v6H8v-6"></path>
+              </svg>
+            </span>
+            <span class="support-entry-label">资料工具</span>
+          </div>
+          <h3>下载中心</h3>
+          <p>按需查找可用的工具、文件与产品相关资料。</p>
+          <span class="support-entry-action">
+            获取资料
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-arrow-right"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              aria-hidden="true"
+            >
+              <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section id="help-topics" class="sr-section sr-band">
+    <div class="sr-container">
+      <header class="sr-heading">
+        <p class="sr-eyebrow">GET STARTED</p>
+        <h2>围绕你的问题，快速开始</h2>
+        <p>先了解排查方向，再查阅操作说明或发起工单。</p>
+      </header>
+      <div class="support-topic-layout" id="help-groups">
+        <a class="sr-button" href="/document.html">查看帮助文档</a>
+      </div>
+    </div>
+  </section>
+  <section id="issue-preparation" class="sr-section">
+    <div class="sr-container sr-split support-preparation">
+      <div class="support-preparation-copy">
+        <p class="sr-eyebrow">A CLEARER CONVERSATION</p>
+        <h2>
+          把问题说清楚，
+          <br />
+          让沟通更高效
+        </h2>
+        <p>一份完整的问题描述，能减少来回确认。提交工单前，可以按右侧清单整理信息。</p>
+        <ul class="sr-checks">
+          <li>描述实际现象，以及你期望发生什么</li>
+          <li>保留必要的截图、报错信息与排查记录</li>
+          <li>敏感信息先脱敏，不发送密码或密钥</li>
+        </ul>
+        <a href="/home.htm" class="sr-button is-secondary" data-ticket-link="">
+          准备好了，提交工单
+          <svg
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            class="arco-icon arco-icon-arrow-right"
+            stroke-width="4"
+            stroke-linecap="butt"
+            stroke-linejoin="miter"
+            aria-hidden="true"
+          >
+            <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="support-ticket-preview">
+        <div class="support-ticket-heading">
+          <span class="support-ticket-symbol">
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-file"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              aria-hidden="true"
+            >
+              <path d="M16 21h16m-16 8h10m11 13H11a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h21l7 7v27a2 2 0 0 1-2 2Z"></path>
+            </svg>
+          </span>
+          <div>
+            <strong>问题描述清单</strong>
+            <span>提交前，快速检查这 4 项</span>
+          </div>
+          <span class="support-ticket-badge">GUIDE</span>
+        </div>
+        <div class="support-ticket-row">
+          <span class="support-ticket-check">
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-check"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              aria-hidden="true"
+            >
+              <path d="M41.678 11.05 19.05 33.678 6.322 20.95"></path>
+            </svg>
+          </span>
+          <div>
+            <h3>关联资源</h3>
+            <p>产品名称、实例标识或订单编号。</p>
+          </div>
+          <span class="support-ticket-index">01</span>
+        </div>
+        <div class="support-ticket-row">
+          <span class="support-ticket-check">
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-check"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              aria-hidden="true"
+            >
+              <path d="M41.678 11.05 19.05 33.678 6.322 20.95"></path>
+            </svg>
+          </span>
+          <div>
+            <h3>问题现象</h3>
+            <p>发生了什么，预期结果是什么。</p>
+          </div>
+          <span class="support-ticket-index">02</span>
+        </div>
+        <div class="support-ticket-row">
+          <span class="support-ticket-check">
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-check"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              aria-hidden="true"
+            >
+              <path d="M41.678 11.05 19.05 33.678 6.322 20.95"></path>
+            </svg>
+          </span>
+          <div>
+            <h3>发生时间</h3>
+            <p>首次出现时间、频率和影响范围。</p>
+          </div>
+          <span class="support-ticket-index">03</span>
+        </div>
+        <div class="support-ticket-row">
+          <span class="support-ticket-check">
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              stroke="currentColor"
+              class="arco-icon arco-icon-check"
+              stroke-width="4"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              aria-hidden="true"
+            >
+              <path d="M41.678 11.05 19.05 33.678 6.322 20.95"></path>
+            </svg>
+          </span>
+          <div>
+            <h3>排查记录</h3>
+            <p>已尝试的步骤、脱敏截图与报错。</p>
+          </div>
+          <span class="support-ticket-index">04</span>
+        </div>
+        <p class="support-ticket-footer">
+          <svg
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            class="arco-icon arco-icon-lock"
+            stroke-width="4"
+            stroke-linecap="butt"
+            stroke-linejoin="miter"
+            aria-hidden="true"
+          >
+            <rect x="7" y="21" width="34" height="20" rx="1"></rect>
+            <path d="M15 21v-6a9 9 0 1 1 18 0v6M24 35v-8"></path>
+          </svg>
+          截图与日志中的个人信息请先脱敏。
+        </p>
+      </div>
+    </div>
+  </section>
+  <section id="service-process" class="sr-section sr-band">
+    <div class="sr-container">
+      <header class="sr-heading">
+        <p class="sr-eyebrow">SERVICE JOURNEY</p>
+        <h2>服务处理流程</h2>
+        <p>让每个问题有入口、有记录、有跟进。</p>
+      </header>
+      <ol class="support-process-list">
+        <li>
+          <div class="support-process-marker">
+            <span>01</span>
+            <i></i>
+          </div>
+          <h3>发起问题</h3>
+          <p>选择相关服务类型，提交问题描述与必要信息。</p>
+          <span class="support-process-hint">明确问题与影响范围</span>
+        </li>
+        <li>
+          <div class="support-process-marker">
+            <span>02</span>
+            <i></i>
+          </div>
+          <h3>沟通排查</h3>
+          <p>在工单中补充信息，按照建议逐项确认问题。</p>
+          <span class="support-process-hint">保留上下文与操作记录</span>
+        </li>
+        <li>
+          <div class="support-process-marker">
+            <span>03</span>
+            <i></i>
+          </div>
+          <h3>验证结果</h3>
+          <p>根据处理建议复测，反馈问题是否已经解决。</p>
+          <span class="support-process-hint">确认实际使用状态</span>
+        </li>
+        <li>
+          <div class="support-process-marker">
+            <span>04</span>
+            <i></i>
+          </div>
+          <h3>后续参考</h3>
+          <p>保留工单记录，结合帮助文档完善日常操作。</p>
+          <span class="support-process-hint">让经验可回顾、可复用</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <section id="support-faq" class="sr-section sr-faq-section">
+    <div class="sr-container sr-faq-layout">
+      <div class="sr-faq-intro">
+        <p class="sr-eyebrow">QUESTIONS &amp; ANSWERS</p>
+        <h2>常见问题</h2>
+        <p>快速了解账户、资源与服务的常见处理方式。</p>
+      </div>
+      <div class="sr-faq-list">
+        <details open="">
+          <summary>
+            如何开通第一台云服务器？
+            <span aria-hidden="true" class="sr-faq-toggle"></span>
+          </summary>
+          <p>
+            在产品页选择地域、规格、系统与购买周期，核对订单后完成支付。认证要求、开通状态和可用配置以页面实际提示为准，开通后可在控制台管理产品。
+          </p>
+        </details>
+        <details>
+          <summary>
+            忘记控制台密码怎么办？
+            <span aria-hidden="true" class="sr-faq-toggle"></span>
+          </summary>
+          <p>
+            请使用登录页提供的找回密码入口，按照页面支持的验证方式操作。如无法完成验证，可通过网站提供的支持渠道寻求协助，请勿向他人提供验证码。
+          </p>
+        </details>
+        <details>
+          <summary>
+            服务器无法远程连接如何排查？
+            <span aria-hidden="true" class="sr-faq-toggle"></span>
+          </summary>
+          <p>
+            先确认产品运行状态与到期时间，再核对访问地址、端口、安全规则和本地网络。仍无法解决时，可在工单中附上资源标识、发生时间、报错和已尝试的步骤。
+          </p>
+        </details>
+        <details>
+          <summary>
+            订单已付款，页面状态还没有变化怎么办？
+            <span aria-hidden="true" class="sr-faq-toggle"></span>
+          </summary>
+          <p>
+            请先核对支付记录与订单编号，刷新订单页面确认状态。若仍不一致，请通过工单提供相关信息进行核查，不建议重复支付。
+          </p>
+        </details>
+        <details>
+          <summary>
+            产品到期后还能恢复吗？
+            <span aria-hidden="true" class="sr-faq-toggle"></span>
+          </summary>
+          <p>
+            不同产品的暂停、保留与释放规则可能不同，请以订单、产品说明和到期通知为准。重要数据请提前备份，计划继续使用的资源应及时续费。
+          </p>
+        </details>
+        <details>
+          <summary>
+            如何查看工单的处理进展？
+            <span aria-hidden="true" class="sr-faq-toggle"></span>
+          </summary>
+          <p>
+            登录控制台查看工单回复，并按需要补充信息。响应与处理安排以实际服务约定为准；问题影响范围变化时，请在原工单中及时说明，便于连续跟进。
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="sr-cta">
+    <div class="sr-container">
+      <div>
+        <h2>遇到问题需要协助？</h2>
+        <p>通过工单提交问题，我们会按服务流程协助处理。</p>
+      </div>
+      <a href="/home.htm" class="sr-button" data-ticket-link="">
+        提交工单
+        <svg
+          viewBox="0 0 48 48"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          stroke="currentColor"
+          class="arco-icon arco-icon-arrow-right"
+          stroke-width="4"
+          stroke-linecap="butt"
+          stroke-linejoin="miter"
+          aria-hidden="true"
+        >
+          <path d="m27.728 11.27 12.728 12.728-12.728 12.728M5 24h34.295"></path>
+        </svg>
+      </a>
+    </div>
+  </section>
+</main>
+{include file="public/site-footer"}
